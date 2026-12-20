@@ -13,10 +13,13 @@ Chrome and not on a real iPad.
 **Trial of a new model in real time (since 2026-12-20).** Page, model and tools are already new. The
 sections "The model", "Measured results" and "Known weaknesses" below, `README.md`, `about/` and
 `tutorial/` still describe the old one (commit 2b35673). The user wants to try it first: adapt them
-only when the user has agreed. Measured with the new one: 20 of 20 runs of 40 minutes without
-extinction, hares 184 to 1,697 and lynxes 26 to 149 (5 to 95 %), period 358 s (median). After
-a thunderstorm the hares are back first in 84 % of 128 cases, after 74 s, the lynxes after 193 s.
-Trapping of 38 % per minute: 804 instead of 734 hares, 31 instead of 76 lynxes.
+only when the user has agreed. Measured with the new one: 80 of 80 runs of 40 minutes without
+extinction. The hares peak every 318 s (median), 95 % of the peaks are between 1,000 and 2,200, the
+lynxes peak 88 s later. Per minute, 655 hares are eaten, hardly any starve, and 48 lynxes starve.
+Without lynxes, the hares eat the meadow bare at about 2,500, then 1,500 to 1,900 remain. After
+a thunderstorm the hares are back first in 77 % of 128 cases, after 114 s, the lynxes after 174 s;
+if it comes while the hares increase, after 37 s and 111 s. Trapping of 38 % per minute: 1,030
+instead of 779 hares, 23 instead of 167 lynxes.
 
 ## Files
 
@@ -54,7 +57,7 @@ Node.js 18.14 or newer, but no packages:
 npm start                  # web server at http://localhost:8000
 npm run start:wlan         # also for an iPad in the same network, shows the address
 npm test                   # tests the model without a browser, 10 s
-npm run stability -- 20 immigrants=0     # survival during 40 minutes, about 7 waves, 30 s
+npm run stability -- 20 immigrants=0     # survival during 40 minutes, about 7 waves, 40 s
 npm run period -- 2 trapping=0.003       # period, delay of the peaks, causes of death, 40 s
 npm run speed              # computing time for different numbers of animals, without drawing
 ```
@@ -81,8 +84,8 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
    purpose.
 6. **After every change of the model run `npm run stability -- 20`.** The system tips over easily,
    small changes let species die out.
-7. **Draw with `InstancedMesh`.** At the moment 21 to 25 draw calls and 0.42 to 0.52 million
-   triangles with up to 1,600 animals. The number of triangles decides about the speed.
+7. **Draw with `InstancedMesh`.** At the moment 20 to 25 draw calls and 0.41 to 0.62 million
+   triangles with up to 2,100 animals. The number of triangles decides about the speed.
 8. **iPadOS 16.4 is the oldest that has to work,** because Three.js 0.187 needs Safari 16.4
    (`static { }` blocks). Decided by the user: no changes to Three.js for older ones. No CSS
    `light-dark()`.

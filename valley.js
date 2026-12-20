@@ -591,7 +591,7 @@ const SLIDER_GROUPS = [
     sliders: [
       {
         key: 'grassTime', label: 'Eaten grass grows again in',
-        min: 20, max: 400, step: 5, text: secondsText,
+        min: 20, max: 400, step: 10, text: secondsText,
       },
       {
         key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second

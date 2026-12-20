@@ -22,31 +22,31 @@ const CASES = [
     name: 'Defaults',
     seed: 1,
     changes: {},
-    expected: [[985, 64], [1464, 266], [400, 108], [679, 49]],
+    expected: [[724, 58], [893, 299], [391, 98], [1592, 105]],
   },
   {
     name: 'Defaults',
     seed: 5,
     changes: {},
-    expected: [[896, 69], [1107, 267], [330, 91], [1278, 55]],
+    expected: [[690, 53], [1149, 297], [295, 126], [1429, 71]],
   },
   {
     name: 'Trapping',
     seed: 2,
     changes: { trapping: 0.003 },
-    expected: [[860, 62], [1481, 178], [336, 110], [497, 19]],
+    expected: [[658, 49], [1433, 159], [288, 195], [813, 30]],
   },
   {
     name: 'Small valley with immigrants',
     seed: 3,
     changes: { size: 150, haresAtStart: 100, lynxesAtStart: 4, immigrants: 4 },
-    expected: [[301, 6], [561, 37], [107, 64], [286, 30]],
+    expected: [[307, 8], [506, 43], [85, 102], [144, 19]],
   },
   {
     name: 'No bushes, no immigrants',
     seed: 4,
     changes: { bushShare: 0, immigrants: 0 },
-    expected: [[840, 66], [177, 301], [0, 0], [0, 0]],
+    expected: [[667, 61], [39, 264], [0, 0], [0, 0]],
   },
 ];
 

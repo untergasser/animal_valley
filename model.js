@@ -13,10 +13,10 @@
 // All settings. Lengths are in hare lengths, times in seconds.
 const DEFAULTS = {
   size: 300,                  // edge length of the meadow
-  haresAtStart: 400,
-  lynxesAtStart: 44,
+  haresAtStart: 320,
+  lynxesAtStart: 40,
   bushShare: 0.065,           // share of the plots of 5 x 5 with a bush, where hares can hide
-  grassTime: 55,              // grass needs this time to grow again completely
+  grassTime: 60,              // grass needs this time to grow again completely
   leafTime: 15,               // the leaves of a bush, which hidden hares eat
 
   // Hare
@@ -46,10 +46,10 @@ const DEFAULTS = {
   lynxMealEvery: 5,           // it would like to eat a hare so often
   lynxDigestTime: 12,
   lynxEnough: 0.5,            // only after several hares in a row it looks for a mate
-  lynxStarveTime: 60,
+  lynxStarveTime: 80,         // it survives for a long time, but hungry lynxes have no young
   lynxPregnancy: 6,
   lynxLitter: 2,              // at most. The more she has eaten, the more young she has
-  lynxPause: 12,
+  lynxPause: 4,
   lynxAdultAge: 14,           // they have to multiply as fast as the hares to limit them
   lynxMaxAge: 180,            // it dies of old age. Otherwise there would soon be far too many
   lynxSpacing: 40,            // it wants to be so far away from other lynxes
