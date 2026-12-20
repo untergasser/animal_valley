@@ -28,12 +28,13 @@ body {
   --on-accent: #ffffff;
   --hare: #257de0;
   --lynx: #f47230;
+  --storm: #7a4fd6;               /* thunderstorms in the curves */
   --bottom-height: 100px;         /* toolbar and footer, set by valley.js */
 
   height: 100vh;
   padding: 0;
   overflow: hidden;
-  background: #b9d3dc;            /* like the sky in valley.js */
+  background: #cfe0e6;            /* like HORIZON in landscape.js */
   color: var(--text);
   font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI", Ubuntu, Roboto, sans-serif;
 }
@@ -49,6 +50,7 @@ body {
     --on-accent: #0f1a15;
     --hare: #338ced;
     --lynx: #e76624;
+    --storm: #ab8cff;
   }
 }
 
@@ -177,7 +179,7 @@ body {
   letter-spacing: -0.01em;
 }
 
-#date {
+#clock {
   margin: 2px 0 8px;
   color: var(--muted);
   font-variant-numeric: tabular-nums;

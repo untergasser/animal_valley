@@ -2,20 +2,21 @@
 /*
  * Measures the period of the cycles, the delay between hares and lynxes, and causes of death.
  *
- *     npm run period -- 6 trapping=0.001
+ *     npm run period -- 6 trapping=0.003
  *
- * First the number of runs of 100 years, then settings from DEFAULTS in model.js.
+ * First the number of runs of 40 minutes, then settings from DEFAULTS in model.js.
  */
 'use strict';
 
-const { Model } = require('../model.js');
+const { Model, STEP_TIME } = require('../model.js');
 const { readSettings } = require('./read_settings.js');
 
-const YEARS = 100;
-const READING_EVERY = 30;     // days
+const DURATION = 40 * 60;     // seconds of the model
+const STEPS_PER_READING = 20;
+const READING_TIME = STEPS_PER_READING * STEP_TIME;
 const FIRST_SEED = 100;
-const SMOOTHING = 12;         // readings before and after each one
-const FIRST_READING = 60;     // the first 5 years are restless and do not count
+const SMOOTHING = 6;          // readings before and after each one
+const FIRST_READING = 60;     // the first 2 minutes are restless and do not count
 
 const mean = (numbers) => numbers.reduce((sum, number) => sum + number, 0) / numbers.length;
 
@@ -32,11 +33,11 @@ function findPeaks(readings) {
   const peaks = [];
   let highest = null;         // of the current time above the mean
   for (let i = FIRST_READING; i < readings.length; i += 1) {
-    if (readings[i] > average * 1.1) {
+    if (readings[i] > average * 1.15) {
       if (highest === null || readings[i] > readings[highest]) {
         highest = i;
       }
-    } else if (highest !== null && readings[i] < average * 0.95) {
+    } else if (highest !== null && readings[i] < average * 0.75) {
       peaks.push(highest);
       highest = null;
     }
@@ -44,22 +45,20 @@ function findPeaks(readings) {
   return peaks;
 }
 
-const inYears = (readings) => (readings * READING_EVERY) / 365;
-
-function describe(years) {
-  if (years.length === 0) {
+function describe(readings) {
+  if (readings.length === 0) {
     return 'no clear peaks';
   }
-  const sorted = [...years].sort((a, b) => a - b);
-  const at = (share) => sorted[Math.floor(sorted.length * share)].toFixed(1);
-  return `median ${at(0.5)} years, 10 to 90 %: ${at(0.1)} to ${at(0.9)} (n=${years.length})`;
+  const sorted = [...readings].sort((a, b) => a - b);
+  const at = (share) => Math.round(sorted[Math.floor(sorted.length * share)] * READING_TIME);
+  return `median ${at(0.5)} s, 10 to 90 %: ${at(0.1)} to ${at(0.9)} s (n=${readings.length})`;
 }
 
 function main() {
   const [runsText = '6', ...words] = process.argv.slice(2);
   const runs = Number(runsText);
   if (!Number.isInteger(runs) || runs < 1) {
-    throw new Error('First comes the number of runs: npm run period -- 6 trapping=0.001');
+    throw new Error('First comes the number of runs: npm run period -- 6 trapping=0.003');
   }
   const changes = readSettings(words);
   const periods = [];
@@ -71,10 +70,10 @@ function main() {
     const model = new Model(changes, FIRST_SEED + run);
     const hares = [];
     const lynxes = [];
-    while (model.day < YEARS * 365) {
+    while (model.time < DURATION) {
       model.step();
       mostAnimals = Math.max(mostAnimals, model.hares.count + model.lynxes.count);
-      if (model.day % READING_EVERY === 0) {
+      if (model.steps % STEPS_PER_READING === 0) {
         hares.push(model.hares.count);
         lynxes.push(model.lynxes.count);
       }
@@ -86,23 +85,23 @@ function main() {
     const harePeaks = findPeaks(smooth(hares));
     const lynxPeaks = findPeaks(smooth(lynxes));
     for (let i = 1; i < harePeaks.length; i += 1) {
-      periods.push(inYears(harePeaks[i] - harePeaks[i - 1]));
+      periods.push(harePeaks[i] - harePeaks[i - 1]);
     }
     for (const harePeak of harePeaks) {
       const nextLynxPeak = lynxPeaks.find((lynxPeak) => lynxPeak > harePeak);
       if (nextLynxPeak !== undefined) {
-        delays.push(inYears(nextLynxPeak - harePeak));
+        delays.push(nextLynxPeak - harePeak);
       }
     }
   }
 
-  const perYear = (number) => Math.round(number / YEARS / runs);
+  const perMinute = (number) => Math.round((number * 60) / DURATION / runs);
   console.log('Period of the hares:        ', describe(periods));
   console.log('Lynx peak after hare peak:  ', describe(delays));
   console.log('Most animals at one time:   ', mostAnimals);
-  console.log(`Deaths per year:             eaten ${perYear(deaths.eaten)}, `
-    + `hares starved ${perYear(deaths.haresStarved)}, `
-    + `lynxes starved ${perYear(deaths.lynxesStarved)}`);
+  console.log(`Deaths per minute:           eaten ${perMinute(deaths.eaten)}, `
+    + `hares starved ${perMinute(deaths.haresStarved)}, `
+    + `lynxes starved ${perMinute(deaths.lynxesStarved)}`);
 }
 
 try {

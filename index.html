@@ -14,11 +14,11 @@
 <body class="simulation">
 
   <canvas id="view" role="img" data-label
-    aria-label="3D view of the valley. Drag to turn it, use two fingers to zoom."></canvas>
+    aria-label="3D view of the valley. Drag to turn it, use two fingers to move and zoom."></canvas>
 
   <header>
     <h1 data-text>Hare and Lynx</h1>
-    <p id="date" data-text>The valley is being built …</p>
+    <p id="clock" data-text>The valley is being built …</p>
     <div class="counts">
       <div class="count">
         <span><i class="dot hare"></i><span data-text>Hares</span></span>
@@ -75,6 +75,13 @@
         </svg>
       </button>
       <div id="speeds" class="group" role="group" aria-label="Speed" data-label></div>
+      <button id="storm" class="symbol" type="button" data-label
+        title="Thunderstorm: lightning kills half of all hares and half of all lynxes"
+        aria-label="Thunderstorm: lightning kills half of all hares and half of all lynxes">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M 13.5 2 L 5 13.5 H 11 L 9.5 22 L 19 9.5 H 12.5 Z" />
+        </svg>
+      </button>
       <button id="toggle_curves" type="button" aria-pressed="false"></button>
       <button id="toggle_settings" type="button" aria-pressed="false" data-text>Settings</button>
       <select id="language" aria-label="Language" data-label autocomplete="off">
@@ -134,7 +141,13 @@
   <script src="translations.js"></script>
   <script src="three.js"></script>
   <script src="model.js"></script>
+  <script src="shapes.js"></script>
+  <script src="landscape.js"></script>
+  <script src="plants.js"></script>
+  <script src="faces.js"></script>
   <script src="animals.js"></script>
+  <script src="movement.js"></script>
+  <script src="storm.js"></script>
   <script src="valley.js"></script>
 
 </body>

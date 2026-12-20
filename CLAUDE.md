@@ -10,13 +10,27 @@ Repository: https://github.com/untergasser/animal_valley (GPL-3.0)
 Status (2026-12-20): prototype. Tested in Firefox 161 and in WebKit (WebKitGTK 2.52), not yet in
 Chrome and not on a real iPad.
 
+**Trial of a new model in real time (since 2026-12-20).** Page, model and tools are already new. The
+sections "The model", "Measured results" and "Known weaknesses" below, `README.md`, `about/` and
+`tutorial/` still describe the old one (commit 2b35673). The user wants to try it first: adapt them
+only when the user has agreed. Measured with the new one: 20 of 20 runs of 40 minutes without
+extinction, hares 184 to 1,697 and lynxes 26 to 149 (5 to 95 %), period 358 s (median). After
+a thunderstorm the hares are back first in 84 % of 128 cases, after 74 s, the lynxes after 193 s.
+Trapping of 38 % per minute: 804 instead of 734 hares, 31 instead of 76 lynxes.
+
 ## Files
 
 - `index.html`: the page with its texts in English, loads the scripts
 - `base.css`: look of all pages
 - `model.js`: the model without any graphics. `DEFAULTS` has all settings with explanation
-- `animals.js`: bodies of hare, lynx and their young, spruce and bush, made of simple shapes
-- `valley.js`: scene, time, curves, settings, device test
+- `shapes.js`: tools to build bodies from simple shapes and from soft parts that melt together
+- `landscape.js`: sky, light, meadow, mountains
+- `plants.js`: forest, bushes, grass and flowers, with painted pictures of leaves and blades
+- `faces.js`: faces and eyes, painted with a canvas and projected onto the heads
+- `animals.js`: bodies of hare, lynx, their young and the skeleton, and how their parts move
+- `movement.js`: turns the places of the model into hops and steps, draws all animals
+- `storm.js`: the thunderstorm: darkness, rain and lightning
+- `valley.js`: camera, time, curves, settings, device test
 - `translations.js`: German, Spanish, French and Chinese, number formats, choice of the language
 - `three.js`: Three.js 0.187.0 with OrbitControls as one ordinary script. Never edit it, it is
   written by `tools/build_three.js`. `three.LICENSE.txt` (MIT) has to stay next to it
@@ -40,8 +54,8 @@ Node.js 18.14 or newer, but no packages:
 npm start                  # web server at http://localhost:8000
 npm run start:wlan         # also for an iPad in the same network, shows the address
 npm test                   # tests the model without a browser, 10 s
-npm run stability -- 20 size=50 haresAtStart=1000 lynxesAtStart=50   # survival, 100 years, 30 s
-npm run period -- 6 trapping=0.001       # period, delay of the peaks, causes of death
+npm run stability -- 20 immigrants=0     # survival during 40 minutes, about 7 waves, 30 s
+npm run period -- 2 trapping=0.003       # period, delay of the peaks, causes of death, 40 s
 npm run speed              # computing time for different numbers of animals, without drawing
 ```
 
@@ -67,8 +81,8 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
    purpose.
 6. **After every change of the model run `npm run stability -- 20`.** The system tips over easily,
    small changes let species die out.
-7. **Draw with `InstancedMesh`.** At the moment about 10 draw calls and 1.2 to 1.35 million
-   triangles with 2,500 to 3,000 animals.
+7. **Draw with `InstancedMesh`.** At the moment about 22 draw calls and 0.45 to 0.65 million
+   triangles with up to 1,900 animals. The number of triangles decides about the speed.
 8. **iPadOS 16.4 is the oldest that has to work,** because Three.js 0.187 needs Safari 16.4
    (`static { }` blocks). Decided by the user: no changes to Three.js for older ones. No CSS
    `light-dark()`.
@@ -92,6 +106,20 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Three.js, settings can be changed, for students. Has to run on iPads.
 - Valley surrounded by mountains, with plenty of meadows and a few trees. It is in Canada.
 - Hares and lynxes have to meet, are then pregnant for a while and have x young.
+- New mechanics, 1 day = about 1 second. Hares: see mates as far as they run in 20 s and approach
+  each other; pregnant for 8 s, then out of the search for 7 s; want grass every 3 s, starve after
+  30 s. Lynxes: three times as fast, see hares as far as they run in 30 s, go to the nearest, are
+  full for 3 s, starve after 30 s. Hares notice them 2 s before and flee. Starved animals stay as
+  animals, eaten ones as skeletons, both for 15 s. Added with the user's consent: bushes as refuge,
+  4 young instead of 8, lynxes have young as well, immigrants, time in minutes instead of years.
+- Both species are loners and keep their distance. A goal (grass, prey, mate) belongs to the nearest
+  one, the others take the next best.
+- Mainly young and pregnant hares hide, and only in danger. Hunger drives them out. Hungry hares do
+  not mate. Lynxes run around bushes, not through them.
+- Green grass is edible, eaten ground is brown.
+- Interventions can be shown: a thunderstorm kills half of both species (Volterra's third law). The
+  whole picture must never flash, because flickering light can cause seizures.
+- Animals never glide: hares sit and leap, lynxes put their paws down without sliding.
 - The curves are measured and only shown on demand.
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
@@ -177,7 +205,8 @@ To clarify with the user:
 npm test
 npx html-validate@9 --preset standard index.html about/*.html tutorial/*.html legal/*.html
 LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' index.html base.css \
-  model.js animals.js valley.js tools/*.js
+  model.js shapes.js landscape.js plants.js faces.js animals.js movement.js storm.js valley.js \
+  tools/*.js
 ```
 
 Then test in the browser, **by double-click and via the web server**: start, pause, reset (also

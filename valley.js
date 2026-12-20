@@ -1,11 +1,9 @@
 /*
- * The page: landscape, animals, time, curves, settings and device test.
+ * The page: camera, time, curves, settings and device test.
  *
- * The calculation is in model.js, the bodies of the animals are in animals.js, the languages in
- * translations.js. THREE is Three.js, a library for 3D graphics, see three.js.
- *
- * In the valley, x goes to the right, z towards the camera and y up. The model has its corner
- * at 0, the drawing has its center there: that is why HALF is subtracted so often.
+ * The calculation is in model.js, the landscape in landscape.js and plants.js, the bodies of the
+ * animals are in animals.js and their movement in movement.js, the languages in translations.js.
+ * THREE is Three.js, a library for 3D graphics, see three.js.
  */
 'use strict';
 
@@ -16,18 +14,15 @@ function setPressed(button, isPressed) {
   button.setAttribute('aria-pressed', isPressed ? 'true' : 'false');
 }
 
-const SIZE = DEFAULTS.size;   // the landscape is made for a valley of this size
-const HALF = SIZE / 2;
-
 let model = null;             // the valley that is shown, see model.js
 let changes = {};             // settings that differ from DEFAULTS
 let seed = 1;                 // another seed gives another run
-let speed = 10;               // days per second
+let speed = 1;                // 2 = the time of the model runs twice as fast as the clock
 let isRunning = false;        // does the time run?
 let isHalted = false;         // for tests: isHalted = true in the console stops the pictures
 
 
-// ----- Scene: camera and light -----
+// ----- Camera -----
 
 let renderer = null;
 try {
@@ -37,411 +32,125 @@ try {
     powerPreference: 'high-performance',
   });
 } catch (error) {
-  byId('date').dataset.text = 'This device does not support WebGL. The 3D view needs it.';
+  byId('clock').dataset.text = 'This device does not support WebGL. The 3D view needs it.';
   translatePage();
   throw error;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.autoUpdate = false;  // only bushes and trees have such shadows, see restart()
 
-const SKY_COLOR = new THREE.Color('#b9d3dc');
-const scene = new THREE.Scene();
-scene.background = SKY_COLOR;
-scene.fog = new THREE.Fog(SKY_COLOR, 90, 260);
+// It starts at a place where one soon sees lynxes hunting, at least in the run with seed 1
+const camera = new THREE.PerspectiveCamera(46, 1, 0.5, 2000);
+camera.position.set(40, 11, 122);
 
-const camera = new THREE.PerspectiveCamera(42, 1, 0.5, 400);
-camera.position.set(6, 21, 60);
-
-// Turning and zooming with mouse or fingers
+// Turning, moving and zooming with mouse or fingers
 const orbit = new THREE.OrbitControls(camera, byId('view'));
-orbit.target.set(0, 5, 0);
-orbit.maxPolarAngle = 1.45;   // not below the ground
-orbit.minDistance = 5;
-orbit.maxDistance = 95;
+orbit.target.set(40, 1, 85);
+orbit.maxPolarAngle = 1.53;   // not below the ground
+orbit.minDistance = 6;
+orbit.maxDistance = 260;
+orbit.screenSpacePanning = false;       // moving goes along the ground
 orbit.enableDamping = true;
 orbit.saveState();            // the reset comes back to this view
 
-scene.add(new THREE.HemisphereLight('#e8f3f7', '#6b6a45', 1.9));
-const sun = new THREE.DirectionalLight('#fff0d2', 2.6);
-sun.position.set(-50, 45, 25);
-scene.add(sun);
+/** Keeps the place at which the camera looks on the meadow, and the camera above the ground. */
+function holdCamera() {
+  const { target } = orbit;
+  const x = Math.max(-HALF, Math.min(HALF, target.x));
+  const z = Math.max(-HALF, Math.min(HALF, target.z));
+  camera.position.x += x - target.x;
+  camera.position.z += z - target.z;
+  target.x = x;
+  target.z = z;
+  const lowest = landscapeHeight(camera.position.x, camera.position.z) + 1.2;
+  camera.position.y = Math.max(lowest, camera.position.y);
 
-const edgyMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
-const smoothMaterial = new THREE.MeshLambertMaterial({ vertexColors: true });
-
-
-// ----- Landscape -----
-
-/** Irregular waves, for mountains and their colors. */
-function waves(x, z) {
-  return Math.sin(x * 0.21 + 1.3) * Math.cos(z * 0.17)
-    + 0.5 * Math.sin(x * 0.47 + z * 0.39)
-    + 0.25 * Math.sin(x * 0.9 - z * 1.1);
+  // Grass grows around a place between the camera and its target
+  const distance = camera.position.distanceTo(target);
+  moveGroundCover(between(x, camera.position.x, 0.35), between(z, camera.position.z, 0.35),
+    distance);
 }
 
-/** Height of the valley floor, which is slightly wavy. */
-function floorHeight(x, z) {
-  return 0.35 * Math.sin(x * 0.13) * Math.cos(z * 0.11) + 0.22 * Math.sin(x * 0.31 + z * 0.23);
+// If the pictures come too slowly, they get coarser, step by step
+const QUALITIES = [
+  { pixelRatio: Math.min(window.devicePixelRatio, 2), plants: 1 },
+  { pixelRatio: Math.min(window.devicePixelRatio, 1.5), plants: 0.75 },
+  { pixelRatio: Math.min(window.devicePixelRatio, 1), plants: 0.5 },
+];
+const SLOW_PICTURE = 0.04;    // seconds
+let quality = 0;
+let slowPictures = 0;
+
+function fitToWindow() {
+  const { innerWidth, innerHeight } = window;
+  renderer.setPixelRatio(QUALITIES[quality].pixelRatio);
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = innerWidth < innerHeight ? 60 : 46;
+  // The place at which the camera looks is a bit below the middle, so that one sees the mountains
+  camera.setViewOffset(innerWidth, innerHeight, 0, -0.14 * innerHeight, innerWidth, innerHeight);
+  thinOut(QUALITIES[quality].plants);
+  drawChart();
 }
 
-/** Height of the whole landscape: the floor and around it the mountains. */
-function landscapeHeight(x, z) {
-  const outsideX = Math.max(0, Math.abs(x) - HALF);
-  const outsideZ = Math.max(0, Math.abs(z) - HALF);
-  const distance = Math.max(0, Math.hypot(outsideX, outsideZ) - 0.5);       // from the valley
-
-  // From 0 at the valley to 1 in the mountains, without an edge at either end
-  const part = Math.min(1, distance / 48);
-  const rise = part * part * (3 - 2 * part);
-
-  let lowering = 1;
-  if (z < 0) {
-    lowering -= 0.62 * Math.exp(-(((x - 14) / 11) ** 2));                   // pass in the north
-  } else {
-    lowering -= 0.45 * Math.min(1, z / HALF);                  // lower in front of the camera
+/** Makes the pictures coarser when most of them have taken too long. */
+function watchQuality(seconds) {
+  slowPictures = seconds > SLOW_PICTURE ? slowPictures + 1 : Math.max(0, slowPictures - 2);
+  if (slowPictures > 45 && quality < QUALITIES.length - 1) {
+    quality += 1;
+    slowPictures = 0;
+    fitToWindow();
   }
-  const mountains = 30 + 9 * waves(x * 0.8, z * 0.8)
-    + 5 * Math.abs(waves(x * 2.3 + 5, z * 2.1));
-  const rocks = 0.9 * Math.min(1, distance / 8) * Math.abs(waves(x * 2, z * 2));
-  return floorHeight(x, z) + rise * mountains * lowering + rocks;
-}
-
-function slopeColor(height) {
-  if (height > 25) {
-    return '#f6fafb';         // snow
-  }
-  if (height > 17) {
-    return '#8d8f92';         // rock
-  }
-  if (height > 12) {
-    return '#78796f';
-  }
-  if (height > 6) {
-    return '#5c6f4c';
-  }
-  return '#748447';           // meadow
-}
-
-function buildMountains() {
-  const shape = new THREE.PlaneGeometry(250, 250, 124, 124).rotateX(-Math.PI / 2).toNonIndexed();
-  const corners = shape.attributes.position;
-  for (let i = 0; i < corners.count; i += 1) {
-    const x = corners.getX(i);
-    const z = corners.getZ(i);
-    const isInValley = Math.abs(x) < HALF && Math.abs(z) < HALF;
-    corners.setY(i, isInValley ? -2 : landscapeHeight(x, z));       // -2: hidden by the floor
-  }
-
-  // Every triangle has one color, which depends on its height
-  const colors = new Float32Array(corners.count * 3);
-  for (let i = 0; i < corners.count; i += 3) {
-    const height = (corners.getY(i) + corners.getY(i + 1) + corners.getY(i + 2)) / 3;
-    const variation = 2.5 * waves(corners.getX(i), corners.getZ(i));
-    const color = new THREE.Color(slopeColor(height + variation));
-    for (let corner = i; corner < i + 3; corner += 1) {
-      colors.set([color.r, color.g, color.b], corner * 3);
-    }
-  }
-  shape.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-  shape.computeVertexNormals();
-  scene.add(new THREE.Mesh(shape, edgyMaterial));
-}
-
-// The floor is covered by a picture with one pixel per square: red, green, blue, opacity
-const floorPixels = new Uint8Array(SIZE * SIZE * 4);
-const floorPicture = new THREE.DataTexture(floorPixels, SIZE, SIZE, THREE.RGBAFormat);
-floorPicture.magFilter = THREE.LinearFilter;
-floorPicture.minFilter = THREE.LinearFilter;
-floorPicture.colorSpace = THREE.SRGBColorSpace;
-
-function buildFloor() {
-  const shape = new THREE.PlaneGeometry(SIZE + 1.5, SIZE + 1.5, 60, 60).rotateX(-Math.PI / 2);
-  const corners = shape.attributes.position;
-  const placesInPicture = shape.attributes.uv;
-  for (let i = 0; i < corners.count; i += 1) {
-    const x = corners.getX(i);
-    const z = corners.getZ(i);
-    corners.setY(i, floorHeight(x, z));
-    placesInPicture.setXY(i, (x + HALF) / SIZE, (z + HALF) / SIZE);
-  }
-  shape.computeVertexNormals();
-  scene.add(new THREE.Mesh(shape, new THREE.MeshLambertMaterial({ map: floorPicture })));
-}
-
-/** Green where many plants stand, yellowish brown where the hares have eaten them. */
-function colorFloor() {
-  for (let square = 0; square < SIZE * SIZE; square += 1) {
-    const plants = model.plants[square];
-    const pixel = square * 4;
-    floorPixels[pixel] = 190 - 92 * plants;
-    floorPixels[pixel + 1] = 160 - 14 * plants;
-    floorPixels[pixel + 2] = 92 - 34 * plants;
-    floorPixels[pixel + 3] = 255;
-  }
-  floorPicture.needsUpdate = true;
-}
-
-
-// ----- Crowds: many copies of one body, drawn in one go -----
-
-/** limit: room for so many copies. count says how many of them are drawn. */
-function addCrowd(body, material, limit) {
-  const crowd = new THREE.InstancedMesh(body, material, limit);
-  crowd.count = 0;
-  crowd.frustumCulled = false;
-  crowd.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  scene.add(crowd);
-  return crowd;
-}
-
-const roomIn = (crowd) => crowd.instanceMatrix.count;
-
-/** Puts copy number i at (x, y, z). The other numbers say where its side, its top and its front
-    point to, and how long they are. The graphics card needs them as a matrix of 16 numbers. */
-function setMatrix(crowd, i, sideX, sideY, sideZ, topX, topY, topZ, frontX, frontY, frontZ,
-  x, y, z) {
-  const matrix = crowd.instanceMatrix.array;
-  const start = i * 16;
-  matrix[start] = sideX;
-  matrix[start + 1] = sideY;
-  matrix[start + 2] = sideZ;
-  matrix[start + 3] = 0;
-  matrix[start + 4] = topX;
-  matrix[start + 5] = topY;
-  matrix[start + 6] = topZ;
-  matrix[start + 7] = 0;
-  matrix[start + 8] = frontX;
-  matrix[start + 9] = frontY;
-  matrix[start + 10] = frontZ;
-  matrix[start + 11] = 0;
-  matrix[start + 12] = x;
-  matrix[start + 13] = y;
-  matrix[start + 14] = z;
-  matrix[start + 15] = 1;
-}
-
-/** Puts a copy upright. sin and cos belong to the direction in which it looks. */
-function putUpright(crowd, i, x, y, z, sin, cos, width, height, length) {
-  setMatrix(crowd, i, cos * width, 0, -sin * width, 0, height, 0, sin * length, 0, cos * length,
-    x, y, z);
-}
-
-/** Lays a copy on its side. */
-function layDown(crowd, i, x, y, z, sin, cos, size) {
-  setMatrix(crowd, i, 0, size, 0, -cos * size, 0, sin * size, sin * size, 0, cos * size, x, y, z);
-}
-
-
-// ----- Trees and bushes -----
-
-/** Spruces on the slopes and a few in the valley. They always stand at the same places. */
-function plantTrees() {
-  const TREES = 820;
-  const trees = addCrowd(buildSpruce(), edgyMaterial, TREES);
-  let state = 1;
-  const chance = () => {      // the next random number between 0 and 1, not those of the model
-    state = (state * 16807) % 2147483647;
-    return state / 2147483647;
-  };
-
-  while (trees.count < TREES) {
-    const x = (chance() - 0.5) * 130;
-    const z = (chance() - 0.5) * 130;
-    const y = landscapeHeight(x, z);
-    const isInValley = Math.abs(x) < HALF + 0.5 && Math.abs(z) < HALF + 0.5;
-    const blocksView = z > HALF + 5 && Math.abs(x) < 22;
-    let isGoodPlace = y <= 15 && !blocksView;
-    if (isInValley) {
-      isGoodPlace = chance() <= 0.05;
-    }
-    if (isGoodPlace) {
-      const size = 0.9 + chance() * 0.9;
-      const direction = chance() * 6.3;
-      const height = size * (1 + chance() * 0.4);
-      putUpright(trees, trees.count, x, y - 0.1, z, Math.sin(direction), Math.cos(direction),
-        size, height, size);
-      trees.count += 1;
-    }
-  }
-}
-
-const bushes = addCrowd(buildBush(), edgyMaterial, SIZE * SIZE);
-
-/** Puts the bushes on the squares where the model has them. */
-function plantBushes() {
-  let planted = 0;
-  for (let square = 0; square < SIZE * SIZE; square += 1) {
-    if (!model.hasBush[square]) {
-      continue;
-    }
-    const x = (square % SIZE) - HALF + 0.5;
-    const z = Math.floor(square / SIZE) - HALF + 0.5;
-    const size = 0.8 + ((square * 7919) % 100) / 220;
-    const direction = square * 2.4;
-    putUpright(bushes, planted, x, floorHeight(x, z), z, Math.sin(direction), Math.cos(direction),
-      size, size, size);
-    planted += 1;
-  }
-  bushes.count = planted;
-  bushes.instanceMatrix.needsUpdate = true;
-}
-
-
-// ----- Animals -----
-
-const deadMaterial = new THREE.MeshLambertMaterial({ vertexColors: true, color: '#8b8580' });
-
-/** Everything that is needed to draw one species. The limits: so many can be drawn. */
-function addSpecies(size, adultBody, youngBody, limit, deadLimit) {
-  return {
-    size,
-    adults: addCrowd(adultBody, smoothMaterial, limit),
-    young: addCrowd(youngBody, smoothMaterial, limit),
-    deadAdults: addCrowd(adultBody, deadMaterial, deadLimit),
-    deadYoung: addCrowd(youngBody, deadMaterial, deadLimit),
-  };
-}
-const hareCrowds = addSpecies(0.8, buildHare(), buildYoungHare(), 20000, 6000);
-const lynxCrowds = addSpecies(1, buildLynx(), buildYoungLynx(), 2500, 800);
-
-const shadows = addCrowd(
-  new THREE.CircleGeometry(0.34, 8).rotateX(-Math.PI / 2),
-  new THREE.MeshBasicMaterial({
-    color: '#1c2a17', transparent: true, opacity: 0.28, depthWrite: false,
-  }),
-  22500,
-);
-
-/** A value on the way from last to now; part goes from 0 to 1. */
-const between = (last, now, part) => last + (now - last) * part;
-
-/** Draws the living animals of one species, part of a day after their last step. */
-function drawLiving(animals, crowds, adultAge, part, hopHeight) {
-  const { size, adults, young } = crowds;
-  const roomForAdults = roomIn(adults);
-  const roomForYoung = roomIn(young);
-  const roomForShadows = roomIn(shadows);
-  const time = model.day + part;
-  let adultCount = 0;
-  let youngCount = 0;
-  let shadowCount = shadows.count;      // the other species may already have some
-  for (let i = 0; i < animals.count; i += 1) {
-    const x = between(animals.lastX[i], animals.x[i], part) - HALF;
-    const z = between(animals.lastY[i], animals.y[i], part) - HALF;
-    const y = floorHeight(x, z);
-
-    // It looks where it goes. Newborns have not gone anywhere yet, they look anywhere.
-    let sin = between(animals.lastStepX[i], animals.stepX[i], part);
-    let cos = between(animals.lastStepY[i], animals.stepY[i], part);
-    const length = Math.hypot(sin, cos);
-    if (length > 1e-6) {
-      sin /= length;
-      cos /= length;
-    } else {
-      sin = Math.sin(animals.id[i]);
-      cos = Math.cos(animals.id[i]);
-    }
-
-    let hop = 0;
-    if (hopHeight > 0 && !animals.isHidden[i]) {
-      hop = Math.abs(Math.sin(time * 9 + animals.id[i])) * hopHeight;
-    }
-    const isYoung = animals.age[i] < adultAge;
-    if (isYoung && youngCount < roomForYoung) {
-      putUpright(young, youngCount, x, y + hop * 0.7, z, sin, cos, size, size, size);
-      youngCount += 1;
-    } else if (!isYoung && adultCount < roomForAdults) {
-      const isPregnant = animals.pregnant[i] > 0;              // pregnant females are rounder
-      const width = isPregnant ? size * 1.4 : size;
-      const height = isPregnant ? size * 1.06 : size;
-      putUpright(adults, adultCount, x, y + hop, z, sin, cos, width, height, size);
-      adultCount += 1;
-    }
-
-    if (shadowCount < roomForShadows) {
-      const shadow = size * (isYoung ? 0.7 : 1) * (hopHeight > 0 ? 1 : 1.6);
-      putUpright(shadows, shadowCount, x, y + 0.04, z, sin, cos, shadow, 1, shadow * 1.4);
-      shadowCount += 1;
-    }
-  }
-  adults.count = adultCount;
-  young.count = youngCount;
-  shadows.count = shadowCount;
-  adults.instanceMatrix.needsUpdate = true;
-  young.instanceMatrix.needsUpdate = true;
-}
-
-/** Draws the starved animals. They lie on their side and shrink before they disappear. */
-function drawCarcasses() {
-  const crowds = [
-    hareCrowds.deadAdults, hareCrowds.deadYoung, lynxCrowds.deadAdults, lynxCrowds.deadYoung,
-  ];
-  for (const crowd of crowds) {
-    crowd.count = 0;
-    crowd.instanceMatrix.needsUpdate = true;
-  }
-  for (const carcass of model.carcasses) {
-    const species = carcass.species === 'hare' ? hareCrowds : lynxCrowds;
-    const crowd = carcass.isYoung ? species.deadYoung : species.deadAdults;
-    if (crowd.count >= roomIn(crowd)) {
-      continue;
-    }
-    const timeLeft = 1 - (model.day - carcass.day) / (model.settings.carcassDays + 1);
-    const size = species.size * Math.min(1, 0.35 + timeLeft * 3);
-    const length = Math.hypot(carcass.stepX, carcass.stepY) || 1;
-    const x = carcass.x - HALF;
-    const z = carcass.y - HALF;
-    layDown(crowd, crowd.count, x, floorHeight(x, z) + 0.16 * size, z,
-      carcass.stepX / length, carcass.stepY / length, size);
-    crowd.count += 1;
-  }
-}
-
-function drawAnimals(part) {
-  const { hareAdultAge, lynxAdultAge } = model.settings;
-  const hopHeight = speed <= 10 ? 0.22 : 0;        // when time runs faster, hops only flicker
-  shadows.count = 0;
-  drawLiving(model.hares, hareCrowds, hareAdultAge, part, hopHeight);
-  drawLiving(model.lynxes, lynxCrowds, lynxAdultAge, part, 0);
-  shadows.instanceMatrix.needsUpdate = true;
-  drawCarcasses();
 }
 
 
 // ----- Time -----
 
-const READING_EVERY = 10;     // days between two points of the curves
-let readings = [];            // the points: { day, hares, lynxes }
-let partOfDay = 0;            // so much of the next day has passed, from 0 to 1
-let extinction = null;        // the first species that has died out: { isLynx, years }
+const STEPS_PER_READING = 10; // every second there is a new point of the curves
+let readings = [];            // the points: { time, hares, lynxes }
+let stormTimes = [];          // when thunderstorms have begun, in seconds
+let partOfStep = 0;           // so much of the next step has passed, from 0 to 1
+let extinction = null;        // the first species that has died out: { isLynx, time }
+let animalTime = 0;           // for small movements like breathing, stands still during a pause
 let lastFrame = 0;            // time of the last picture in ms
 let frameNumber = 0;
 
 function addReading() {
   readings.push({
-    day: model.day, hares: model.hares.count, lynxes: model.lynxes.count,
+    time: Math.round(model.time), hares: model.hares.count, lynxes: model.lynxes.count,
   });
 }
 
 /** Starts again with the chosen settings. The same seed gives the same run. */
 function restart() {
   model = new Model(changes, seed);
+  prepareAnimals(model);
+  stopStorm();
   readings = [];
+  stormTimes = [];
   addReading();
-  partOfDay = 0;
+  partOfStep = 0;
   extinction = null;
   byId('message').hidden = true;
-  plantBushes();
-  colorFloor();
+  showMeadow();
   showNumbers();
   drawChart();
 }
 
-/** Calculates so many days, but fewer if that takes too long for a smooth picture. */
-function runDays(days) {
+/** Plants bushes and grass where the model has them. */
+function showMeadow() {
+  plantMeadow(model);
+  showGrass(model);
+  renderer.shadowMap.needsUpdate = true;
+}
+
+/** Calculates so many steps, but fewer if that takes too long for a smooth picture. */
+function runSteps(steps) {
   const latestEnd = performance.now() + 14;
-  for (let i = 0; i < days; i += 1) {
+  for (let i = 0; i < steps; i += 1) {
     model.step();
-    if (model.day % READING_EVERY === 0) {
+    if (model.steps % STEPS_PER_READING === 0) {
       addReading();
     }
     noticeExtinction();
@@ -456,22 +165,26 @@ function noticeExtinction() {
   if (extinction !== null || !oneIsGone || model.settings.immigrants > 0) {
     return;
   }
-  extinction = { isLynx: model.lynxes.count === 0, years: Math.round(model.day / 365) };
+  extinction = { isLynx: model.lynxes.count === 0, time: model.time };
   byId('message').hidden = false;
   showMessage();
+}
+
+/** Seconds as minutes and seconds, for example 3:25. */
+function clockText(seconds) {
+  const whole = Math.round(seconds * 10) / 10;              // without tiny errors like 59.99999
+  const minutes = Math.floor(whole / 60);
+  return minutes + ':' + String(Math.floor(whole % 60)).padStart(2, '0');
 }
 
 function showMessage() {
   if (extinction === null) {
     return;
   }
-  let text = countText(extinction.years,
-    'The hares died out after {number} year.', 'The hares died out after {number} years.');
-  if (extinction.isLynx) {
-    text = countText(extinction.years,
-      'The lynxes died out after {number} year.', 'The lynxes died out after {number} years.');
-  }
-  byId('message_text').textContent = text;
+  const time = clockText(extinction.time);
+  byId('message_text').textContent = extinction.isLynx
+    ? translate('The lynxes died out after {time} minutes.', { time })
+    : translate('The hares died out after {time} minutes.', { time });
 }
 
 /** For example "512 young, 87 pregnant". */
@@ -492,13 +205,10 @@ function detailsText(animals, adultAge) {
   });
 }
 
-/** Shows date and numbers of animals at the top left. */
+/** Shows time and numbers of animals at the top left. */
 function showNumbers() {
   const { hares, lynxes, settings } = model;
-  byId('date').textContent = translate('Year {year}, day {day}', {
-    year: Math.floor(model.day / 365) + 1,
-    day: (model.day % 365) + 1,
-  });
+  byId('clock').textContent = translate('{time} minutes', { time: clockText(model.time) });
   byId('hare_count').textContent = numberText(hares.count);
   byId('hare_details').textContent = detailsText(hares, settings.hareAdultAge);
   byId('lynx_count').textContent = numberText(lynxes.count);
@@ -507,23 +217,33 @@ function showNumbers() {
 
 /** Lets so many seconds pass and draws the valley. */
 function showNextPicture(seconds) {
+  let animalSeconds = 0;
   if (isRunning) {
-    partOfDay += seconds * speed;
-    const days = Math.floor(partOfDay);
-    partOfDay -= days;
-    runDays(days);
+    animalSeconds = seconds;
+    partOfStep += (seconds * speed) / STEP_TIME;
+    const steps = Math.floor(partOfStep);
+    partOfStep -= steps;
+    runSteps(steps);
   }
-  drawAnimals(partOfDay);
-
   frameNumber += 1;
   if (frameNumber % 12 === 0) {         // that is often enough for the rest
-    colorFloor();
+    showGrass(model);
     showNumbers();
     if (isRunning) {
       drawChart();
     }
   }
+  drawValley(seconds, animalSeconds, speed);
+}
+
+/** seconds: for wind and camera, animalSeconds: for the animals, 0 during a pause. */
+function drawValley(seconds, animalSeconds, shownSpeed) {
+  windTime.value += seconds;
+  animalTime += animalSeconds;
   orbit.update();
+  holdCamera();
+  showAnimals(model, camera, animalSeconds, shownSpeed, partOfStep, animalTime);
+  showStorm(model, animalSeconds);
   renderer.render(scene, camera);
 }
 
@@ -535,6 +255,7 @@ function drawFrame(now) {
   if (isHalted) {
     return;
   }
+  watchQuality(seconds);
   if (deviceTest === null) {
     showNextPicture(seconds);
   } else {
@@ -542,19 +263,10 @@ function drawFrame(now) {
   }
 }
 
-function fitToWindow() {
-  const { innerWidth, innerHeight } = window;
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.fov = innerWidth < innerHeight ? 60 : 46;
-  camera.updateProjectionMatrix();
-  drawChart();
-}
-
 
 // ----- Curves -----
 
-const YEARS_SHOWN = 40;       // the time course shows the last 40 years, but at least 10
+const TIME_SHOWN = 1200;      // the time course shows the last 20 minutes, but at least 5
 const AXIS_WIDTH = 46;        // room for the numbers on the left
 let chartKind = 'time';       // 'time': time course, 'phase': phase diagram
 let pointerX = null;          // where the finger or the mouse reads the curve
@@ -569,7 +281,7 @@ function roundUp(number) {
 function chartColors() {
   const style = getComputedStyle(document.body);
   const colors = {};
-  for (const name of ['hare', 'lynx', 'text', 'muted', 'line', 'surface', 'accent']) {
+  for (const name of ['hare', 'lynx', 'text', 'muted', 'line', 'surface', 'accent', 'storm']) {
     colors[name] = style.getPropertyValue('--' + name).trim();
   }
   return colors;
@@ -614,16 +326,16 @@ function drawChart() {
 
 /** Hares and lynxes in two fields, one above the other: no chart with two different y axes. */
 function drawTimeCourse(pen, width, height, colors) {
-  const lastDay = Math.max(readings.at(-1).day, 3650);
-  const firstDay = Math.max(0, lastDay - YEARS_SHOWN * 365);
-  const shown = readings.filter((reading) => reading.day >= firstDay);
-  const daysPerPixel = (lastDay - firstDay) / (width - AXIS_WIDTH - 8);
-  const xOf = (day) => AXIS_WIDTH + (day - firstDay) / daysPerPixel;
+  const end = Math.max(readings.at(-1).time, 300);
+  const start = Math.max(0, end - TIME_SHOWN);
+  const shown = readings.filter((reading) => reading.time >= start);
+  const secondsPerPixel = (end - start) / (width - AXIS_WIDTH - 8);
+  const xOf = (time) => AXIS_WIDTH + (time - start) / secondsPerPixel;
 
   let marked = null;          // the reading at the finger or the mouse
   if (pointerX !== null) {
-    const day = firstDay + (pointerX - AXIS_WIDTH) * daysPerPixel;
-    const number = Math.round((day - shown[0].day) / READING_EVERY);
+    const time = start + (pointerX - AXIS_WIDTH) * secondsPerPixel;
+    const number = Math.round(time - shown[0].time);
     marked = shown[Math.max(0, Math.min(shown.length - 1, number))];
   }
 
@@ -631,8 +343,30 @@ function drawTimeCourse(pen, width, height, colors) {
   const axis = { pen, colors, shown, marked, xOf, right: width - 8 };
   drawSpeciesCurve(axis, 'hares', 'Hares', colors.hare, 20, fieldHeight - 4);
   drawSpeciesCurve(axis, 'lynxes', 'Lynxes', colors.lynx, fieldHeight + 20, 2 * fieldHeight - 4);
-  drawYears(pen, colors, firstDay, lastDay, xOf, height - 4);
+  drawMinutes(pen, colors, start, end, xOf, height - 4);
+  for (const time of stormTimes.filter((storm) => storm >= start)) {
+    drawStormMark(pen, colors, xOf(time), 2 * fieldHeight - 4);
+  }
   showReading(marked);
+}
+
+/** A dashed line with a flash at the top: here a thunderstorm has begun. */
+function drawStormMark(pen, colors, x, bottom) {
+  pen.save();
+  pen.strokeStyle = colors.storm;
+  pen.fillStyle = colors.storm;
+  pen.lineWidth = 1.5;
+  pen.setLineDash([4, 3]);
+  drawLine(pen, [[x, 18], [x, bottom]]);
+  pen.beginPath();
+  for (const [toRight, down] of [[2, 0], [-5, 9], [0, 9], [-2, 16], [5, 6], [1, 6]]) {
+    pen.lineTo(x + toRight, down);
+  }
+  pen.fill();
+  pen.textAlign = 'left';
+  pen.textBaseline = 'middle';
+  pen.fillText(translate('Thunderstorm'), x + 9, 9);
+  pen.restore();
 }
 
 /** One of the two fields, from top to bottom, with axis, name and curve. */
@@ -665,10 +399,10 @@ function drawSpeciesCurve(axis, species, name, color, top, bottom) {
   const points = shown.filter((reading, i) => i % step === 0 || i === shown.length - 1);
   pen.lineWidth = 2;
   pen.strokeStyle = color;
-  drawLine(pen, points.map((reading) => [xOf(reading.day), yOf(reading[species])]));
+  drawLine(pen, points.map((reading) => [xOf(reading.time), yOf(reading[species])]));
 
   if (marked !== null) {
-    const x = xOf(marked.day);
+    const x = xOf(marked.time);
     pen.lineWidth = 1;
     pen.strokeStyle = colors.muted;
     drawLine(pen, [[x, top], [x, bottom]]);
@@ -680,22 +414,26 @@ function drawSpeciesCurve(axis, species, name, color, top, bottom) {
   }
 }
 
-/** The years below the time course. */
-function drawYears(pen, colors, firstDay, lastDay, xOf, y) {
-  const years = (lastDay - firstDay) / 365;
-  const step = Math.ceil(years / 40) * 5;
+/** The minutes below the time course. */
+function drawMinutes(pen, colors, start, end, xOf, y) {
+  const minutes = (end - start) / 60;
+  let step = 5;
+  if (minutes <= 12) {
+    step = minutes <= 6 ? 1 : 2;
+  }
   pen.fillStyle = colors.muted;
   pen.textAlign = 'center';
   pen.textBaseline = 'alphabetic';
-  for (let year = Math.ceil(firstDay / 365 / step) * step; year * 365 <= lastDay; year += step) {
-    const text = year === 0 ? translate('Year 0') : year;
-    pen.fillText(text, Math.max(xOf(year * 365), AXIS_WIDTH + 12), y);
+  const first = Math.ceil(start / 60 / step) * step;
+  for (let minute = first; minute * 60 <= end; minute += step) {
+    const text = minute === first ? translate('{number} min', { number: minute }) : minute;
+    pen.fillText(text, Math.max(xOf(minute * 60), AXIS_WIDTH + 14), y);
   }
 }
 
 /** Hares to the right, lynxes upwards: a cycle becomes a loop. */
 function drawPhaseDiagram(pen, width, height, colors) {
-  const shown = readings.slice(-YEARS_SHOWN * 365 / READING_EVERY);
+  const shown = readings.slice(-TIME_SHOWN);
   const mostHares = roundUp(Math.max(4, ...shown.map((reading) => reading.hares)));
   const mostLynxes = roundUp(Math.max(4, ...shown.map((reading) => reading.lynxes)));
   const right = width - 16;
@@ -723,9 +461,9 @@ function drawPhaseDiagram(pen, width, height, colors) {
   pen.textAlign = 'right';
   pen.fillText(translate('Hares'), right, height - 9);
 
-  // The last 9 years strong, everything before pale
+  // The last 6 minutes strong, everything before pale
   const points = shown.map((reading) => [xOf(reading.hares), yOf(reading.lynxes)]);
-  const firstStrong = Math.max(0, points.length - 330);
+  const firstStrong = Math.max(0, points.length - 360);
   pen.lineWidth = 2;
   pen.strokeStyle = colors.accent;
   pen.globalAlpha = 0.28;
@@ -739,15 +477,15 @@ function drawPhaseDiagram(pen, width, height, colors) {
   drawDot(pen, x, y, 6);
   pen.stroke();
   byId('reading').textContent =
-    translate('The dot is today, the strong line shows the last 9 years.');
+    translate('The dot is now, the strong line shows the last 6 minutes.');
 }
 
 /** Shows the numbers of a reading above the time course, or how to get them. */
 function showReading(marked) {
   let text = translate('Tap the curve to read it.');
   if (marked !== null) {
-    text = translate('Year {year}: {hares} hares, {lynxes} lynxes', {
-      year: numberText(marked.day / 365, 1),
+    text = translate('{time} minutes: {hares} hares, {lynxes} lynxes', {
+      time: clockText(marked.time),
       hares: numberText(marked.hares),
       lynxes: numberText(marked.lynxes),
     });
@@ -781,13 +519,9 @@ byId('phase_diagram').addEventListener('click', () => chooseChart('phase'));
 function readingsTable() {
   const usesComma = numberText(0.5, 1).includes(',');
   const separator = usesComma ? ';' : ',';
-  const rows = [[translate('Year'), translate('Hares'), translate('Lynxes')]];
-  for (const { day, hares, lynxes } of readings) {
-    let year = (day / 365).toFixed(2);
-    if (usesComma) {
-      year = year.replace('.', ',');
-    }
-    rows.push([year, hares, lynxes]);
+  const rows = [[translate('Time in s'), translate('Hares'), translate('Lynxes')]];
+  for (const { time, hares, lynxes } of readings) {
+    rows.push([time, hares, lynxes]);
   }
   return rows.map((row) => row.join(separator)).join('\n');
 }
@@ -808,43 +542,39 @@ byId('copy').addEventListener('click', async () => {
 
 // ----- Settings -----
 
-const yearlyText = (number) => translate('{number} per year', { number });
-const squaresText = (value) => countText(value, '{number} square', '{number} squares', 1);
+const secondsText = (value) => translate('{number} s', { number: numberText(value) });
+const perMinuteText = (number) => translate('{number} per minute', { number });
+const plainText = (value) => numberText(value);
 
 // key: the name in DEFAULTS, see model.js. text: how the value is shown.
 const SLIDER_GROUPS = [
   {
     heading: 'Hare',
     sliders: [
+      { key: 'hareLitter', label: 'Young per litter', min: 1, max: 8, step: 1, text: plainText },
       {
-        key: 'hareLitter', label: 'Young per litter',
-        min: 1, max: 6, step: 0.5, text: (value) => numberText(value, 1),
+        key: 'hareMateSight', label: 'Sees a mate up to',
+        min: 1, max: 40, step: 1, text: secondsText,
+        hint: 'As far as it runs in this time',
       },
       {
-        key: 'hareMateRadius', label: 'Search radius for a mate',
-        min: 0.5, max: 8, step: 0.5, text: squaresText,
+        key: 'hareStarveTime', label: 'Starves without grass after',
+        min: 10, max: 60, step: 1, text: secondsText,
       },
     ],
   },
   {
     heading: 'Lynx',
     sliders: [
+      { key: 'lynxLitter', label: 'Young per litter', min: 1, max: 8, step: 1, text: plainText },
       {
-        key: 'lynxLitter', label: 'Young per litter when well fed',
-        min: 1, max: 6, step: 0.1, text: (value) => numberText(value, 1),
+        key: 'lynxSight', label: 'Sees hares up to',
+        min: 1, max: 60, step: 1, text: secondsText,
+        hint: 'As far as it runs in this time',
       },
       {
-        key: 'huntSuccess', label: 'Hunting success per day',
-        min: 0.01, max: 0.2, step: 0.005, text: (value) => percentText(value, 1),
-      },
-      {
-        key: 'lynxMateRadius', label: 'Search radius for a mate',
-        min: 2, max: 40, step: 1, text: squaresText,
-      },
-      {
-        key: 'otherPrey', label: 'Emergency food when hungry',
-        min: 0, max: 0.9, step: 0.05, text: (value) => percentText(value),
-        hint: 'Share of its need, for example squirrels',
+        key: 'lynxStarveTime', label: 'Starves without hares after',
+        min: 10, max: 60, step: 1, text: secondsText,
       },
     ],
   },
@@ -852,20 +582,23 @@ const SLIDER_GROUPS = [
     heading: 'Valley',
     sliders: [
       {
-        key: 'trapping', label: 'Intervention: trapping',     // the model needs it per day
-        min: 0, max: 0.003, step: 0.0001,
-        text: (value) => yearlyText(percentText(1 - (1 - value) ** 365)),
+        key: 'grassTime', label: 'Eaten grass grows again in',
+        min: 50, max: 600, step: 10, text: secondsText,
+      },
+      {
+        key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second
+        min: 0, max: 0.02, step: 0.0005,
+        text: (value) => perMinuteText(percentText(1 - (1 - value) ** 60)),
         hint: 'Affects hares and lynxes equally',
       },
       {
         key: 'immigrants', label: 'Immigrants over the pass',
-        min: 0, max: 20, step: 1, text: (value) => yearlyText(numberText(value)),
+        min: 0, max: 10, step: 1, text: (value) => perMinuteText(numberText(value)),
         hint: 'For each species',
       },
       {
-        key: 'carcassDays', label: 'Starved animals stay for',
-        min: 0, max: 365, step: 5,
-        text: (value) => countText(value, '{number} day', '{number} days'),
+        key: 'carcassTime', label: 'Dead animals and skeletons stay for',
+        min: 3, max: 60, step: 1, text: secondsText,
       },
     ],
   },
@@ -875,15 +608,16 @@ const SLIDER_GROUPS = [
     sliders: [
       {
         key: 'haresAtStart', label: 'Hares at the start',
-        min: 100, max: 4000, step: 50, text: (value) => numberText(value),
+        min: 50, max: 2000, step: 50, text: plainText,
       },
       {
         key: 'lynxesAtStart', label: 'Lynxes at the start',
-        min: 2, max: 400, step: 2, text: (value) => numberText(value),
+        min: 2, max: 100, step: 2, text: plainText,
       },
       {
-        key: 'bushShare', label: 'Squares with a bush (hiding place)',
-        min: 0, max: 0.7, step: 0.05, text: (value) => percentText(value),
+        key: 'bushShare', label: 'Bushes to hide in',         // the model needs a share of plots
+        min: 0, max: 0.4, step: 0.02,
+        text: (value) => numberText(Math.round(value * (SIZE / BUSH_PLOT) ** 2)),
       },
     ],
   },
@@ -964,28 +698,27 @@ byId('defaults').addEventListener('click', () => {
 
 // ----- Toolbar -----
 
-const SPEEDS = [1, 10, 60, 240];        // days per second
+const SPEEDS = [1, 2, 5, 10];            // so many times faster than the clock
 
 function createSpeedButtons() {
-  for (const days of SPEEDS) {
+  for (const factor of SPEEDS) {
     const button = document.createElement('button');
     button.type = 'button';
+    button.textContent = factor + '×';
     button.addEventListener('click', () => {
-      speed = days;
+      speed = factor;
       showSpeed();
     });
     byId('speeds').append(button);
   }
 }
 
-/** Marks the chosen speed. Only the first button has a unit, for the others there is no room. */
+/** Marks the chosen speed. */
 function showSpeed() {
-  SPEEDS.forEach((days, i) => {
+  SPEEDS.forEach((factor, i) => {
     const button = byId('speeds').children[i];
-    button.textContent = i === 0 ? translate('{number} day/s', { number: days }) : days;
-    button.setAttribute('aria-label',
-      countText(days, '{number} day per second', '{number} days per second'));
-    setPressed(button, days === speed);
+    button.setAttribute('aria-label', translate('{number} times as fast', { number: factor }));
+    setPressed(button, factor === speed);
   });
 }
 
@@ -997,6 +730,14 @@ function setRunning(shouldRun) {
 }
 byId('play').addEventListener('click', () => setRunning(true));
 byId('pause').addEventListener('click', () => setRunning(!isRunning));  // a second click goes on
+
+byId('storm').addEventListener('click', () => {
+  if (deviceTest === null && startStorm(model)) {
+    stormTimes.push(model.time);
+    setRunning(true);
+    drawChart();
+  }
+});
 
 /** In a narrow window there is only room for the curves or the settings. */
 const isNarrow = () => window.innerWidth < 1000;
@@ -1050,7 +791,7 @@ new ResizeObserver(() => {
 
 // ----- Device test: the same valley, but with a fixed number of animals -----
 
-const TEST_NUMBERS = [1000, 2000, 4000, 8000, 16000];
+const TEST_NUMBERS = [250, 500, 1000, 2000, 4000];
 const WARM_UP = 700;          // ms before it measures
 const TEST_TIME = 2700;       // ms for each number, with the warm-up
 const SMOOTH = 50;            // frames per second
@@ -1060,11 +801,15 @@ let deviceTest = null;        // the running test
 let testResults = [];         // of the last test: { animals, framesPerSecond, computingTime }
 
 byId('start_test').addEventListener('click', () => {
+  stopStorm();
   deviceTest = {
     results: [],
-    model,                    // comes back after the test
-    partOfDay,
+    model,                    // comes back after the test, like the view
+    partOfStep,
+    cameraPlace: camera.position.clone(),
+    target: orbit.target.clone(),
   };
+  orbit.reset();
   byId('start_test').disabled = true;
   byId('message').hidden = true;
   startTestNumber(performance.now());
@@ -1077,7 +822,8 @@ function startTestNumber(now) {
   model = new Model({
     ...changes, haresAtStart: animals * 0.95, lynxesAtStart: animals * 0.05,
   }, 1);
-  plantBushes();
+  prepareAnimals(model);
+  showMeadow();
   showTest();
 }
 
@@ -1098,14 +844,13 @@ function showTestPicture(now) {
 
   const before = performance.now();
   model.step();
-  refillAnimals(model.hares, animals * 0.95, 900);
-  refillAnimals(model.lynxes, animals * 0.05, 1500);
-  drawAnimals(1);
+  refillAnimals(model.hares, animals * 0.95, 60);
+  refillAnimals(model.lynxes, animals * 0.05, 60);
+  const seconds = Math.max(0.001, (now - last) / 1000);
+  drawValley(seconds, seconds, STEP_TIME / seconds);        // one step of the model per picture
   if (isMeasuring) {
     deviceTest.computingTime += performance.now() - before;
   }
-  orbit.update();
-  renderer.render(scene, camera);
 
   if (now - start > TEST_TIME && frameTimes.length > 3) {
     finishTestNumber(now);
@@ -1129,11 +874,12 @@ function finishTestNumber(now) {
 function endTest() {
   testResults = deviceTest.results;
   model = deviceTest.model;
-  partOfDay = deviceTest.partOfDay;
+  partOfStep = deviceTest.partOfStep;
+  camera.position.copy(deviceTest.cameraPlace);
+  orbit.target.copy(deviceTest.target);
   deviceTest = null;
   byId('start_test').disabled = false;
-  plantBushes();
-  colorFloor();
+  showMeadow();
   showTest();
 }
 
@@ -1218,7 +964,7 @@ byId('language').addEventListener('change', showAllTexts);
 function resetAll() {
   changes = {};
   seed = 1;
-  speed = 10;
+  speed = 1;
   deviceTest = null;
   testResults = [];
   byId('start_test').disabled = false;
@@ -1242,13 +988,12 @@ byId('confirm').addEventListener('close', () => {
   }
 });
 
-buildMountains();
-buildFloor();
-plantTrees();
+buildLandscape();
+buildPlants();
 createSliders();
 createSpeedButtons();
-resetAll();
 fitToWindow();
+resetAll();
 requestAnimationFrame((now) => {
   lastFrame = now;
   drawFrame(now);

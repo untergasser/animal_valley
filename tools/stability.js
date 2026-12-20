@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
- * How often do both species survive for 100 years?
+ * How often do both species survive for 40 minutes, about 7 waves?
  *
- *     npm run stability -- 20 size=50 haresAtStart=1000 lynxesAtStart=50
+ *     npm run stability -- 20 bushShare=0.05 immigrants=0
  *
  * First the number of runs, then settings from DEFAULTS in model.js. The runs are spread over
  * all cores of the computer. Needs Node.js 18.14 or newer; nothing to install.
@@ -14,8 +14,8 @@ const { Worker, isMainThread, parentPort, workerData } = require('worker_threads
 const { Model } = require('../model.js');
 const { readSettings } = require('./read_settings.js');
 
-const DAYS = 100 * 365;
-const SETTLING_DAYS = 10 * 365;         // the first years are restless and do not count
+const DURATION = 40 * 60;               // seconds of the model
+const SETTLING_TIME = 5 * 60;           // the first minutes are restless and do not count
 const FIRST_SEED = 100;
 
 /** Mean, smallest and largest of many numbers, without storing them. */
@@ -39,18 +39,17 @@ class Summary {
   }
 }
 
-/** One run. It ends early when a species has died out and nobody can come over the pass. */
+/** One run. It ends as soon as a species has died out, also if animals come over the pass. */
 function simulate(seed, changes) {
   const model = new Model(changes, seed);
   const hares = new Summary();
   const lynxes = new Summary();
-  while (model.day < DAYS) {
+  while (model.time < DURATION) {
     model.step();
-    const oneIsGone = model.hares.count === 0 || model.lynxes.count === 0;
-    if (oneIsGone && model.settings.immigrants === 0) {
-      return { survived: false, years: model.day / 365 };
+    if (model.hares.count === 0 || model.lynxes.count === 0) {
+      return { survived: false, minutes: model.time / 60 };
     }
-    if (model.day > SETTLING_DAYS) {
+    if (model.time > SETTLING_TIME) {
       hares.add(model.hares.count);
       lynxes.add(model.lynxes.count);
     }
@@ -103,7 +102,7 @@ async function main() {
   const [runsText = '20', ...words] = process.argv.slice(2);
   const runs = Number(runsText);
   if (!Number.isInteger(runs) || runs < 1) {
-    throw new Error('First comes the number of runs: npm run stability -- 20 size=50');
+    throw new Error('First comes the number of runs: npm run stability -- 20 immigrants=0');
   }
   const results = await simulateAll(runs, readSettings(words));
   const survived = results.filter((result) => result.survived);
@@ -111,13 +110,13 @@ async function main() {
 
   console.log(`${survived.length} of ${runs} runs without extinction`);
   if (extinct.length > 0) {
-    const years = average(extinct, (result) => result.years);
-    console.log(`The others: extinct after ${years} years on average`);
+    const minutes = average(extinct, (result) => result.minutes);
+    console.log(`The others: extinct after ${minutes} minutes on average`);
   }
   if (survived.length > 0) {
     printSpecies('Hares', survived, 'hares');
     printSpecies('Lynxes', survived, 'lynxes');
-    console.log('(without the first 10 years, only runs without extinction)');
+    console.log('(without the first 5 minutes, only runs without extinction)');
   }
 }
 

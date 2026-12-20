@@ -24,20 +24,16 @@ const TRANSLATIONS = {
     'The valley is being built …': 'Das Tal wird aufgebaut …',
     'This device does not support WebGL. The 3D view needs it.':
       'Dieses Gerät zeigt kein WebGL. Die 3D-Ansicht braucht es.',
-    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
-      '3D-Ansicht des Tals. Ziehen dreht, zwei Finger zoomen.',
+    '3D view of the valley. Drag to turn it, use two fingers to move and zoom.':
+      '3D-Ansicht des Tals. Ziehen dreht, zwei Finger verschieben und zoomen.',
     // Numbers of animals
-    'Year {year}, day {day}': 'Jahr {year}, Tag {day}',
+    '{time} minutes': '{time} Minuten',
     'Hares': 'Hasen',
     'Lynxes': 'Luchse',
     '{young} young, {pregnant} pregnant': '{young} jung, {pregnant} trächtig',
-    'The hares died out after {number} year.': 'Die Hasen sind nach {number} Jahr ausgestorben.',
-    'The hares died out after {number} years.':
-      'Die Hasen sind nach {number} Jahren ausgestorben.',
-    'The lynxes died out after {number} year.':
-      'Die Luchse sind nach {number} Jahr ausgestorben.',
-    'The lynxes died out after {number} years.':
-      'Die Luchse sind nach {number} Jahren ausgestorben.',
+    'The hares died out after {time} minutes.': 'Die Hasen sind nach {time} Minuten ausgestorben.',
+    'The lynxes died out after {time} minutes.':
+      'Die Luchse sind nach {time} Minuten ausgestorben.',
     // Toolbar
     'Controls': 'Steuerung',
     'Playback': 'Wiedergabe',
@@ -50,9 +46,10 @@ const TRANSLATIONS = {
     'Cancel': 'Abbrechen',
     'Reset': 'Zurücksetzen',
     'Speed': 'Tempo',
-    '{number} day/s': '{number} Tag/s',
-    '{number} day per second': '{number} Tag pro Sekunde',
-    '{number} days per second': '{number} Tage pro Sekunde',
+    '{number} times as fast': '{number}-mal so schnell',
+    'Thunderstorm: lightning kills half of all hares and half of all lynxes':
+      'Gewitter: Blitze töten die Hälfte der Hasen und die Hälfte der Luchse',
+    'Thunderstorm': 'Gewitter',
     'Show curves': 'Kurven zeigen',
     'Hide curves': 'Kurven ausblenden',
     'Settings': 'Regler',
@@ -70,35 +67,34 @@ const TRANSLATIONS = {
     'Copied': 'Kopiert',
     'Copying is not allowed': 'Kopieren nicht erlaubt',
     'Tap the curve to read it.': 'Zum Ablesen auf die Kurve tippen.',
-    'Year {year}: {hares} hares, {lynxes} lynxes': 'Jahr {year}: {hares} Hasen, {lynxes} Luchse',
-    'The dot is today, the strong line shows the last 9 years.':
-      'Der Punkt ist heute, die kräftige Linie zeigt die letzten 9 Jahre.',
-    'Year 0': 'Jahr 0',
-    'Year': 'Jahr',
+    '{time} minutes: {hares} hares, {lynxes} lynxes':
+      '{time} Minuten: {hares} Hasen, {lynxes} Luchse',
+    'The dot is now, the strong line shows the last 6 minutes.':
+      'Der Punkt ist jetzt, die kräftige Linie zeigt die letzten 6 Minuten.',
+    '{number} min': '{number} min',
+    'Time in s': 'Zeit in s',
     // Settings
     'Hare': 'Hase',
     'Lynx': 'Luchs',
     'Valley': 'Tal',
     'After a restart': 'Beim Neustart',
     'Young per litter': 'Junge pro Wurf',
-    'Young per litter when well fed': 'Junge pro Wurf, wenn satt',
-    'Search radius for a mate': 'Suchradius für Partner',
-    'Hunting success per day': 'Jagderfolg pro Tag',
-    'Emergency food when hungry': 'Notnahrung bei Hunger',
-    'Share of its need, for example squirrels': 'Anteil am Bedarf, zum Beispiel Eichhörnchen',
+    'Sees a mate up to': 'Sieht Partner bis',
+    'Sees hares up to': 'Sieht Hasen bis',
+    'As far as it runs in this time': 'So weit, wie er in dieser Zeit läuft',
+    'Starves without grass after': 'Verhungert ohne Gras nach',
+    'Starves without hares after': 'Verhungert ohne Hasen nach',
+    'Eaten grass grows again in': 'Gefressenes Gras wächst nach in',
     'Intervention: trapping': 'Eingriff: Fallenjagd',
     'Affects hares and lynxes equally': 'Trifft Hasen und Luchse gleich stark',
     'Immigrants over the pass': 'Einwanderer über den Pass',
     'For each species': 'Je Tierart',
-    'Starved animals stay for': 'Verhungerte bleiben liegen',
+    'Dead animals and skeletons stay for': 'Tote Tiere und Skelette bleiben',
     'Hares at the start': 'Hasen am Anfang',
     'Lynxes at the start': 'Luchse am Anfang',
-    'Squares with a bush (hiding place)': 'Felder mit Busch (Versteck)',
-    '{number} square': '{number} Feld',
-    '{number} squares': '{number} Felder',
-    '{number} day': '{number} Tag',
-    '{number} days': '{number} Tage',
-    '{number} per year': '{number} pro Jahr',
+    'Bushes to hide in': 'Büsche als Versteck',
+    '{number} s': '{number} s',
+    '{number} per minute': '{number} pro Minute',
     'Restart': 'Neu starten',
     'Another random run': 'Anderer Zufall',
     'Default values': 'Standardwerte',
@@ -126,20 +122,16 @@ const TRANSLATIONS = {
     'The valley is being built …': 'Se está creando el valle…',
     'This device does not support WebGL. The 3D view needs it.':
       'Este dispositivo no admite WebGL. La vista 3D lo necesita.',
-    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
-      'Vista 3D del valle. Arrastrar para girarla, usar dos dedos para ampliarla.',
-    'Year {year}, day {day}': 'Año {year}, día {day}',
+    '3D view of the valley. Drag to turn it, use two fingers to move and zoom.':
+      'Vista 3D del valle. Arrastrar para girarla, usar dos dedos para moverla y ampliarla.',
+    '{time} minutes': '{time} minutos',
     'Hares': 'Liebres',
     'Lynxes': 'Linces',
     '{young} young, {pregnant} pregnant': 'crías:\u00a0{young}, preñadas:\u00a0{pregnant}',
-    'The hares died out after {number} year.':
-      'Las liebres se extinguieron después de {number} año.',
-    'The hares died out after {number} years.':
-      'Las liebres se extinguieron después de {number} años.',
-    'The lynxes died out after {number} year.':
-      'Los linces se extinguieron después de {number} año.',
-    'The lynxes died out after {number} years.':
-      'Los linces se extinguieron después de {number} años.',
+    'The hares died out after {time} minutes.':
+      'Las liebres se extinguieron después de {time} minutos.',
+    'The lynxes died out after {time} minutes.':
+      'Los linces se extinguieron después de {time} minutos.',
     'Controls': 'Controles',
     'Playback': 'Reproducción',
     'Start': 'Iniciar',
@@ -151,9 +143,10 @@ const TRANSLATIONS = {
     'Cancel': 'Cancelar',
     'Reset': 'Restablecer',
     'Speed': 'Velocidad',
-    '{number} day/s': '{number} día/s',
-    '{number} day per second': '{number} día por segundo',
-    '{number} days per second': '{number} días por segundo',
+    '{number} times as fast': '{number} veces más rápido',
+    'Thunderstorm: lightning kills half of all hares and half of all lynxes':
+      'Tormenta: los rayos matan a la mitad de las liebres y a la mitad de los linces',
+    'Thunderstorm': 'Tormenta',
     'Show curves': 'Mostrar curvas',
     'Hide curves': 'Ocultar curvas',
     'Settings': 'Ajustes',
@@ -170,34 +163,33 @@ const TRANSLATIONS = {
     'Copied': 'Copiado',
     'Copying is not allowed': 'Copia no permitida',
     'Tap the curve to read it.': 'Tocar la curva para leer los valores.',
-    'Year {year}: {hares} hares, {lynxes} lynxes': 'Año {year}: {hares} liebres, {lynxes} linces',
-    'The dot is today, the strong line shows the last 9 years.':
-      'El punto es hoy; la línea intensa muestra los últimos 9 años.',
-    'Year 0': 'Año 0',
-    'Year': 'Año',
+    '{time} minutes: {hares} hares, {lynxes} lynxes':
+      '{time} minutos: {hares} liebres, {lynxes} linces',
+    'The dot is now, the strong line shows the last 6 minutes.':
+      'El punto es ahora; la línea intensa muestra los últimos 6 minutos.',
+    '{number} min': '{number} min',
+    'Time in s': 'Tiempo en s',
     'Hare': 'Liebre',
     'Lynx': 'Lince',
     'Valley': 'Valle',
     'After a restart': 'Al reiniciar',
     'Young per litter': 'Crías por camada',
-    'Young per litter when well fed': 'Crías por camada (madre bien alimentada)',
-    'Search radius for a mate': 'Radio de búsqueda de pareja',
-    'Hunting success per day': 'Éxito de caza por día',
-    'Emergency food when hungry': 'Alimento de emergencia en caso de hambre',
-    'Share of its need, for example squirrels': 'Parte de su necesidad, por ejemplo, ardillas',
+    'Sees a mate up to': 'Ve parejas hasta',
+    'Sees hares up to': 'Ve liebres hasta',
+    'As far as it runs in this time': 'Tan lejos como corre en ese tiempo',
+    'Starves without grass after': 'Muere de hambre sin hierba tras',
+    'Starves without hares after': 'Muere de hambre sin liebres tras',
+    'Eaten grass grows again in': 'La hierba comida vuelve a crecer en',
     'Intervention: trapping': 'Intervención: caza con trampas',
     'Affects hares and lynxes equally': 'Afecta por igual a liebres y linces',
     'Immigrants over the pass': 'Inmigrantes por el paso de montaña',
     'For each species': 'Por especie',
-    'Starved animals stay for': 'Los muertos por inanición permanecen',
+    'Dead animals and skeletons stay for': 'Animales muertos y esqueletos permanecen',
     'Hares at the start': 'Liebres al inicio',
     'Lynxes at the start': 'Linces al inicio',
-    'Squares with a bush (hiding place)': 'Casillas con arbusto (escondite)',
-    '{number} square': '{number} casilla',
-    '{number} squares': '{number} casillas',
-    '{number} day': '{number} día',
-    '{number} days': '{number} días',
-    '{number} per year': '{number} al año',
+    'Bushes to hide in': 'Arbustos como escondite',
+    '{number} s': '{number} s',
+    '{number} per minute': '{number} por minuto',
     'Restart': 'Reiniciar',
     'Another random run': 'Otra serie al azar',
     'Default values': 'Valores predeterminados',
@@ -224,18 +216,17 @@ const TRANSLATIONS = {
     'The valley is being built …': 'La vallée se construit…',
     'This device does not support WebGL. The 3D view needs it.':
       'Cet appareil ne prend pas en charge WebGL. La vue 3D en a besoin.',
-    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
-      'Vue 3D de la vallée. Glisser pour la tourner, utiliser deux doigts pour zoomer.',
-    'Year {year}, day {day}': 'Année {year}, jour {day}',
+    '3D view of the valley. Drag to turn it, use two fingers to move and zoom.':
+      'Vue 3D de la vallée. Glisser pour la tourner, deux doigts pour la déplacer et zoomer.',
+    '{time} minutes': '{time} minutes',
     'Hares': 'Lièvres',
     'Lynxes': 'Lynx',
     '{young} young, {pregnant} pregnant':
       'jeunes\u00a0:\u00a0{young}, gestantes\u00a0:\u00a0{pregnant}',
-    'The hares died out after {number} year.': 'Les lièvres ont disparu au bout de {number} an.',
-    'The hares died out after {number} years.':
-      'Les lièvres ont disparu au bout de {number} ans.',
-    'The lynxes died out after {number} year.': 'Les lynx ont disparu au bout de {number} an.',
-    'The lynxes died out after {number} years.': 'Les lynx ont disparu au bout de {number} ans.',
+    'The hares died out after {time} minutes.':
+      'Les lièvres ont disparu au bout de {time} minutes.',
+    'The lynxes died out after {time} minutes.':
+      'Les lynx ont disparu au bout de {time} minutes.',
     'Controls': 'Commandes',
     'Playback': 'Lecture',
     'Start': 'Démarrer',
@@ -247,9 +238,10 @@ const TRANSLATIONS = {
     'Cancel': 'Annuler',
     'Reset': 'Réinitialiser',
     'Speed': 'Vitesse',
-    '{number} day/s': '{number} jour/s',
-    '{number} day per second': '{number} jour par seconde',
-    '{number} days per second': '{number} jours par seconde',
+    '{number} times as fast': '{number} fois plus vite',
+    'Thunderstorm: lightning kills half of all hares and half of all lynxes':
+      'Orage\u00a0: la foudre tue la moitié des lièvres et la moitié des lynx',
+    'Thunderstorm': 'Orage',
     'Show curves': 'Afficher les courbes',
     'Hide curves': 'Masquer les courbes',
     'Settings': 'Réglages',
@@ -266,35 +258,33 @@ const TRANSLATIONS = {
     'Copied': 'Copié',
     'Copying is not allowed': 'Copie non autorisée',
     'Tap the curve to read it.': 'Toucher la courbe pour lire les valeurs.',
-    'Year {year}: {hares} hares, {lynxes} lynxes':
-      'Année {year}\u00a0: {hares} lièvres, {lynxes} lynx',
-    'The dot is today, the strong line shows the last 9 years.':
-      'Le point est aujourd’hui, le trait soutenu montre les 9 dernières années.',
-    'Year 0': 'Année 0',
-    'Year': 'Année',
+    '{time} minutes: {hares} hares, {lynxes} lynxes':
+      '{time} minutes\u00a0: {hares} lièvres, {lynxes} lynx',
+    'The dot is now, the strong line shows the last 6 minutes.':
+      'Le point est maintenant, le trait soutenu montre les 6 dernières minutes.',
+    '{number} min': '{number} min',
+    'Time in s': 'Temps en s',
     'Hare': 'Lièvre',
     'Lynx': 'Lynx',
     'Valley': 'Vallée',
     'After a restart': 'Au redémarrage',
     'Young per litter': 'Petits par portée',
-    'Young per litter when well fed': 'Petits par portée (mère bien nourrie)',
-    'Search radius for a mate': 'Rayon de recherche d’un partenaire',
-    'Hunting success per day': 'Succès de chasse par jour',
-    'Emergency food when hungry': 'Nourriture de secours en cas de faim',
-    'Share of its need, for example squirrels': 'Part de ses besoins, par exemple des écureuils',
+    'Sees a mate up to': 'Voit un partenaire jusqu’à',
+    'Sees hares up to': 'Voit les lièvres jusqu’à',
+    'As far as it runs in this time': 'Aussi loin qu’il court pendant ce temps',
+    'Starves without grass after': 'Meurt de faim sans herbe après',
+    'Starves without hares after': 'Meurt de faim sans lièvre après',
+    'Eaten grass grows again in': 'L’herbe broutée repousse en',
     'Intervention: trapping': 'Intervention\u00a0: piégeage',
     'Affects hares and lynxes equally': 'Touche autant les lièvres que les lynx',
     'Immigrants over the pass': 'Immigrants par le col',
     'For each species': 'Par espèce',
-    'Starved animals stay for': 'Les animaux morts de faim restent',
+    'Dead animals and skeletons stay for': 'Animaux morts et squelettes restent',
     'Hares at the start': 'Lièvres au début',
     'Lynxes at the start': 'Lynx au début',
-    'Squares with a bush (hiding place)': 'Cases avec un buisson (cachette)',
-    '{number} square': '{number} case',
-    '{number} squares': '{number} cases',
-    '{number} day': '{number} jour',
-    '{number} days': '{number} jours',
-    '{number} per year': '{number} par an',
+    'Bushes to hide in': 'Buissons pour se cacher',
+    '{number} s': '{number} s',
+    '{number} per minute': '{number} par minute',
     'Restart': 'Redémarrer',
     'Another random run': 'Autre tirage au hasard',
     'Default values': 'Valeurs par défaut',
@@ -321,16 +311,14 @@ const TRANSLATIONS = {
     'The valley is being built …': '正在生成山谷……',
     'This device does not support WebGL. The 3D view needs it.':
       '此设备不支持 WebGL，而三维视图需要它。',
-    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
-      '山谷的三维视图。拖动可旋转，用两根手指可缩放。',
-    'Year {year}, day {day}': '第 {year} 年，第 {day} 天',
+    '3D view of the valley. Drag to turn it, use two fingers to move and zoom.':
+      '山谷的三维视图。拖动可旋转，用两根手指可移动和缩放。',
+    '{time} minutes': '{time} 分钟',
     'Hares': '雪兔',
     'Lynxes': '猞猁',
     '{young} young, {pregnant} pregnant': '幼崽 {young}，怀孕 {pregnant}',
-    'The hares died out after {number} year.': '雪兔在 {number} 年后灭绝了。',
-    'The hares died out after {number} years.': '雪兔在 {number} 年后灭绝了。',
-    'The lynxes died out after {number} year.': '猞猁在 {number} 年后灭绝了。',
-    'The lynxes died out after {number} years.': '猞猁在 {number} 年后灭绝了。',
+    'The hares died out after {time} minutes.': '雪兔在 {time} 分钟后灭绝了。',
+    'The lynxes died out after {time} minutes.': '猞猁在 {time} 分钟后灭绝了。',
     'Controls': '控制',
     'Playback': '播放',
     'Start': '开始',
@@ -342,9 +330,10 @@ const TRANSLATIONS = {
     'Cancel': '取消',
     'Reset': '重置',
     'Speed': '速度',
-    '{number} day/s': '{number} 天/秒',
-    '{number} day per second': '每秒 {number} 天',
-    '{number} days per second': '每秒 {number} 天',
+    '{number} times as fast': '{number} 倍速',
+    'Thunderstorm: lightning kills half of all hares and half of all lynxes':
+      '雷暴：闪电杀死一半雪兔和一半猞猁',
+    'Thunderstorm': '雷暴',
     'Show curves': '显示曲线',
     'Hide curves': '隐藏曲线',
     'Settings': '设置',
@@ -361,35 +350,33 @@ const TRANSLATIONS = {
     'Copied': '已复制',
     'Copying is not allowed': '不允许复制',
     'Tap the curve to read it.': '点按曲线可读取数值。',
-    'Year {year}: {hares} hares, {lynxes} lynxes':
-      '第 {year} 年：雪兔 {hares} 只，猞猁 {lynxes} 只',
-    'The dot is today, the strong line shows the last 9 years.':
-      '圆点表示今天，醒目的线表示最近 9 年。',
-    'Year 0': '第 0 年',
-    'Year': '年',
+    '{time} minutes: {hares} hares, {lynxes} lynxes':
+      '{time} 分钟：雪兔 {hares} 只，猞猁 {lynxes} 只',
+    'The dot is now, the strong line shows the last 6 minutes.':
+      '圆点表示现在，醒目的线表示最近 6 分钟。',
+    '{number} min': '{number} 分',
+    'Time in s': '时间（秒）',
     'Hare': '雪兔',
     'Lynx': '猞猁',
     'Valley': '山谷',
     'After a restart': '重新开始后生效',
     'Young per litter': '每胎幼崽数',
-    'Young per litter when well fed': '吃饱时每胎幼崽数',
-    'Search radius for a mate': '寻找配偶的半径',
-    'Hunting success per day': '每天捕猎成功率',
-    'Emergency food when hungry': '饥饿时的替代食物',
-    'Share of its need, for example squirrels': '占需求的比例，例如松鼠',
+    'Sees a mate up to': '能看到配偶的距离',
+    'Sees hares up to': '能看到雪兔的距离',
+    'As far as it runs in this time': '相当于它在这段时间内跑的距离',
+    'Starves without grass after': '没有草时饿死所需时间',
+    'Starves without hares after': '没有雪兔时饿死所需时间',
+    'Eaten grass grows again in': '被吃掉的草重新长出所需时间',
     'Intervention: trapping': '人为干预：陷阱捕猎',
     'Affects hares and lynxes equally': '对雪兔和猞猁的影响相同',
     'Immigrants over the pass': '经山口迁入的动物',
     'For each species': '每个物种',
-    'Starved animals stay for': '饿死的动物保留',
+    'Dead animals and skeletons stay for': '死亡动物和骨架保留',
     'Hares at the start': '开始时的雪兔',
     'Lynxes at the start': '开始时的猞猁',
-    'Squares with a bush (hiding place)': '有灌木（藏身处）的格子',
-    '{number} square': '{number} 格',
-    '{number} squares': '{number} 格',
-    '{number} day': '{number} 天',
-    '{number} days': '{number} 天',
-    '{number} per year': '每年 {number}',
+    'Bushes to hide in': '可藏身的灌木',
+    '{number} s': '{number} 秒',
+    '{number} per minute': '每分钟 {number}',
     'Restart': '重新开始',
     'Another random run': '换一组随机数',
     'Default values': '默认值',
@@ -439,13 +426,6 @@ function percentText(share, digits = 0) {
   });
 }
 
-/** A number with a word after it. Languages differ: 1.5 squares, but in French 1,5 case. */
-function countText(number, singular, plural, digits = 0) {
-  const form = new Intl.PluralRules(LANGUAGES[language].numbers).select(number);
-  const english = form === 'one' ? singular : plural;
-  return translate(english, { number: numberText(number, digits) });
-}
-
 
 // ----- Choosing the language -----
 
@@ -465,6 +445,9 @@ function translatePage() {
       element.dataset.label = element.getAttribute('aria-label').replace(/\s+/g, ' ');
     }
     element.setAttribute('aria-label', translate(element.dataset.label));
+    if (element.title !== '') {         // the mouse shows the same text
+      element.title = translate(element.dataset.label);
+    }
   }
   for (const link of document.querySelectorAll('[data-folder]')) {        // about/de.html, ...
     link.href = link.dataset.folder + '/' + language + '.html';
