@@ -2,7 +2,8 @@
  * The page: camera, time, curves, settings and device test.
  *
  * The calculation is in model.js, the landscape in landscape.js and plants.js, the bodies of the
- * animals are in animals.js and their movement in movement.js, the languages in translations.js.
+ * animals are in animals.js and their movement in movement.js, the languages in translations.js,
+ * the buttons that move the view in navigation.js and the hunting mode in hunting.js.
  * THREE is Three.js, a library for 3D graphics, see three.js.
  */
 'use strict';
@@ -160,12 +161,15 @@ function runSteps(steps) {
   }
 }
 
+/** A species that was not there at the start cannot die out. */
 function noticeExtinction() {
-  const oneIsGone = model.hares.count === 0 || model.lynxes.count === 0;
+  const areHaresGone = model.hares.count === 0 && readings[0].hares > 0;
+  const areLynxesGone = model.lynxes.count === 0 && readings[0].lynxes > 0;
+  const oneIsGone = areHaresGone || areLynxesGone;
   if (extinction !== null || !oneIsGone || model.settings.immigrants > 0) {
     return;
   }
-  extinction = { isLynx: model.lynxes.count === 0, time: model.time };
+  extinction = { isLynx: areLynxesGone, time: model.time };
   byId('message').hidden = false;
   showMessage();
 }
@@ -207,12 +211,16 @@ function detailsText(animals, adultAge) {
 
 /** Shows time and numbers of animals at the top left. */
 function showNumbers() {
-  const { hares, lynxes, settings } = model;
+  const { hares, lynxes, settings, deaths } = model;
   byId('clock').textContent = translate('{time} minutes', { time: clockText(model.time) });
   byId('hare_count').textContent = numberText(hares.count);
   byId('hare_details').textContent = detailsText(hares, settings.hareAdultAge);
   byId('lynx_count').textContent = numberText(lynxes.count);
   byId('lynx_details').textContent = detailsText(lynxes, settings.lynxAdultAge);
+  byId('shot_count').textContent = translate('Shot: hares {hares}, lynxes {lynxes}', {
+    hares: numberText(deaths.haresShot),
+    lynxes: numberText(deaths.lynxesShot),
+  });
 }
 
 /** Lets so many seconds pass and draws the valley. */
@@ -233,6 +241,7 @@ function showNextPicture(seconds) {
       drawChart();
     }
   }
+  moveCamera(camera, orbit, seconds);
   drawValley(seconds, animalSeconds, speed);
 }
 
@@ -611,6 +620,20 @@ const SLIDER_GROUPS = [
     ],
   },
   {
+    heading: 'Hunting',
+    isHunting: true,
+    sliders: [
+      {
+        key: 'hareHunting', label: 'Hunters shoot hares',
+        min: 0, max: 300, step: 20, text: (value) => perMinuteText(numberText(value)),
+      },
+      {
+        key: 'lynxHunting', label: 'Hunters shoot lynxes',
+        min: 0, max: 60, step: 5, text: (value) => perMinuteText(numberText(value)),
+      },
+    ],
+  },
+  {
     heading: 'After a restart',
     needsRestart: true,
     sliders: [
@@ -620,7 +643,7 @@ const SLIDER_GROUPS = [
       },
       {
         key: 'lynxesAtStart', label: 'Lynxes at the start',
-        min: 2, max: 100, step: 2, text: plainText,
+        min: 0, max: 100, step: 2, text: plainText,
       },
       {
         key: 'bushShare', label: 'Bushes to hide in',         // the model needs a share of plots
@@ -671,12 +694,47 @@ function createSlider({ key, label, min, max, step, text, hint }, needsRestart) 
   return row;
 }
 
+/** The switch for the hunting mode. Only when it is on, the sliders below it appear. */
+function createHuntingSwitch() {
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.id = 'hunting_mode';
+  box.addEventListener('change', () => setHunting(box.checked));
+  const name = document.createElement('label');
+  name.className = 'switch';
+  name.append(box, createText('span', 'Hunting mode'));
+  return name;
+}
+
 function createSliders() {
-  for (const { heading, sliders, needsRestart } of SLIDER_GROUPS) {
+  for (const { heading, sliders, needsRestart, isHunting } of SLIDER_GROUPS) {
     byId('sliders').append(createText('h2', heading));
+    const group = document.createElement('div');
     for (const slider of sliders) {
-      byId('sliders').append(createSlider(slider, needsRestart));
+      group.append(createSlider(slider, needsRestart));
     }
+    if (isHunting) {
+      group.id = 'hunting_sliders';
+      const hint = createText('small', 'Tap an animal to shoot it');
+      byId('sliders').append(createHuntingSwitch(), hint);
+    }
+    byId('sliders').append(group);
+  }
+}
+
+/** Switched off, as at the start, tapping an animal does nothing and there are no hunters. */
+function setHunting(isOn) {
+  hunting.isOn = isOn;
+  byId('hunting_mode').checked = isOn;
+  byId('hunting_sliders').hidden = !isOn;
+  byId('shot_count').hidden = !isOn;
+  byId('view').style.cursor = isOn ? 'crosshair' : 'auto';     // OrbitControls uses 'auto'
+  if (!isOn) {
+    for (const key of ['hareHunting', 'lynxHunting']) {
+      delete changes[key];
+      model.settings[key] = DEFAULTS[key];
+    }
+    showSettings();
   }
 }
 
@@ -699,7 +757,7 @@ byId('other_run').addEventListener('click', () => {
 });
 byId('defaults').addEventListener('click', () => {
   changes = {};
-  showSettings();
+  setHunting(false);
   restart();
 });
 
@@ -983,6 +1041,7 @@ function resetAll() {
   // Whoever wants less motion presses start
   setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   restart();
+  setHunting(false);
   showAllTexts();
 }
 
@@ -1000,6 +1059,9 @@ buildLandscape();
 buildPlants();
 createSliders();
 createSpeedButtons();
+listenToPad(byId('pad'));
+listenToKeys();
+listenToShots(byId('view'), () => (deviceTest === null ? { model, camera } : null));
 fitToWindow();
 resetAll();
 requestAnimationFrame((now) => {

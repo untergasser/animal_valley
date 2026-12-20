@@ -21,6 +21,21 @@
 
     <h1>Prédateur et proie</h1>
 
+    <h2>Ce que montre la simulation</h2>
+    <p>
+      Des lièvres d’Amérique et des lynx du Canada vivent dans une vallée du Canada. Chaque animal
+      cherche pour lui-même de la nourriture et un partenaire, chasse ou fuit, a des petits et
+      meurt. Seules deux choses sont programmées&nbsp;: comment l’herbe pousse et comment se
+      comporte chaque animal. Aucune règle ne dit combien il y a d’animaux ni que leurs nombres
+      montent et descendent. Cela apparaît tout seul.
+    </p>
+    <p>
+      Toutes les règles avec leurs valeurs se trouvent au
+      <a href="../tutorial/fr.html#programmed">début du tutoriel</a>&nbsp;: comment l’herbe pousse,
+      quand les animaux mangent, fuient et chassent, comment ils se multiplient et de quoi ils
+      meurent.
+    </p>
+
     <h2>Le lièvre d’Amérique et le lynx du Canada</h2>
     <p>
       Le <strong>lièvre d’Amérique</strong> (<i lang="la">Lepus americanus</i>) vit dans les forêts
@@ -98,6 +113,11 @@
       </li>
     </ol>
     <p>
+      Après une intervention unique, comme un orage, c’est le plus souvent la proie qui se rétablit
+      la première&nbsp;: elle a moins d’ennemis et se multiplie plus vite. Le prédateur, lui, trouve
+      d’abord peu à manger.
+    </p>
+    <p>
       La troisième loi explique aussi l’observation de D’Ancona&nbsp;: la pêche réduit les
       prédateurs et les proies. Si l’on pêche moins, l’effet s’inverse, et les poissons prédateurs
       augmentent. De même, des poisons contre les ravageurs peuvent avoir l’effet contraire s’ils
@@ -120,102 +140,119 @@
     </p>
     <p>
       La reproduction varie elle aussi&nbsp;: selon la phase, une femelle a en moyenne de 6,9 à 18,9
-      petits par an.
+      petits par an. Les femelles lynx ont quatre à cinq petits par portée quand il y a beaucoup de
+      lièvres, et presque aucun pendant deux ans environ au moment du creux. C’est pourquoi, dans la
+      simulation aussi, la satiété de la mère décide du nombre de petits.
     </p>
 
     <h2>La vallée</h2>
     <p>
-      La vallée de la simulation est inventée. Le sol est vert là où il y a beaucoup de plantes, et
-      brun jaunâtre là où les lièvres les ont mangées. Un lièvre peut se cacher dans chaque buisson.
-      Les jeunes animaux sont petits et ont une grande tête et de grands yeux, les femelles
-      gestantes sont plus rondes. Les animaux morts de faim sont couchés sur le côté et gris.
+      La vallée de la simulation est inventée. Le sol est vert là où il y a beaucoup d’herbe, et
+      brun là où les lièvres l’ont mangée. Ce sont surtout les jeunes lièvres et les femelles
+      gestantes qui se cachent dans les buissons, tant qu’un lynx est proche. Les jeunes animaux
+      sont petits et ont une grande tête et de grands yeux, les femelles gestantes sont plus rondes.
+      Des lièvres mangés, il reste un squelette&nbsp;; les animaux morts de faim sont couchés sur le
+      côté et gris.
     </p>
     <p>
       La simulation tourne dès le début. «&nbsp;Pause&nbsp;» l’arrête&nbsp;; un deuxième clic sur ce
-      bouton ou «&nbsp;Démarrer&nbsp;» la fait continuer. Le bouton à la flèche circulaire demande
-      d’abord confirmation, puis ramène tout au départ, les curseurs aussi.
-      «&nbsp;Redémarrer&nbsp;», dans les réglages, recommence également, mais garde les réglages.
+      bouton ou «&nbsp;Démarrer&nbsp;» la fait continuer. Avec 2×, 5× et 10×, le temps passe plus
+      vite. Le bouton à l’éclair déclenche un orage qui tue la moitié des lièvres et la moitié des
+      lynx. Le bouton à la flèche circulaire demande d’abord confirmation, puis ramène tout au
+      départ, les curseurs aussi. «&nbsp;Redémarrer&nbsp;», dans les réglages, recommence également,
+      mais garde les réglages.
     </p>
     <p>
-      Les courbes sont d’abord masquées. «&nbsp;Évolution&nbsp;» montre les nombres en fonction du
-      temps, «&nbsp;Portrait de phase&nbsp;» les lynx en fonction des lièvres. «&nbsp;Copier les
-      mesures&nbsp;» place toutes les valeurs dans le presse-papiers, par exemple pour un tableur.
+      Les six boutons en bas à droite déplacent la vue&nbsp;: avancer, reculer, tourner et zoomer.
+      Les touches fléchées et les touches + et − font de même. Le «&nbsp;Mode chasse&nbsp;» est
+      désactivé au départ. Quand on l’active dans les réglages, on abat un animal en le touchant, et
+      deux curseurs envoient des chasseurs qui n’abattent que des lièvres ou que des lynx.
+    </p>
+    <p>
+      Les courbes et les réglages sont d’abord masqués. «&nbsp;Évolution&nbsp;» montre les nombres
+      des 20 dernières minutes, «&nbsp;Portrait de phase&nbsp;» les lynx en fonction des lièvres.
+      «&nbsp;Copier les mesures&nbsp;» place toutes les valeurs depuis le départ dans le
+      presse-papiers, par exemple pour un tableur.
     </p>
 
-    <h2>Comment la simulation calcule</h2>
+    <h2 id="calculation">Comment la simulation calcule</h2>
     <ul>
       <li>
         Elle n’utilise pas les équations de Lotka et Volterra. Chaque animal a sa place, son âge et
-        son énergie, et les courbes sont obtenues en comptant. Les hauts et les bas ne sont pas
-        fixés d’avance.
+        sa satiété, et les courbes sont obtenues en comptant.
       </li>
       <li>
-        Un pas est un jour. La vallée mesure 70 × 70 cases. Dans chaque case, les plantes repoussent
-        de façon logistique.
+        Dix fois par seconde, chaque animal décide ce qui est le plus important pour lui à ce moment
+        et parcourt un petit bout de chemin. Toutes les demi-secondes, il cherche du regard de
+        l’herbe, des proies et des animaux de son espèce. À chaque pas, il tourne de 40 degrés au
+        plus, sans but de 10 degrés au plus.
       </li>
       <li>
-        Un lièvre se promène au hasard et mange ce qui pousse sur sa case. Plus il y en a, plus il
-        gagne d’énergie. Dans un buisson, aucun lynx ne le trouve. S’il est rassasié, il n’y bouge
-        presque pas.
-      </li>
-      <li>
-        Un lynx se promène lui aussi au hasard. Si un lièvre sans cachette est proche, il l’attrape
-        avec une probabilité de 4,5&nbsp;% par jour. Les lynx rassasiés ne chassent pas. Ceux qui
-        ont faim couvrent 75&nbsp;% de leurs besoins avec d’autres proies, par exemple des
-        écureuils.
-      </li>
-      <li>
-        Une femelle devient gestante si elle a assez d’énergie et si un mâle adulte est proche. La
-        gestation dure 37 jours chez le lièvre et 63 chez le lynx. Une portée compte 3 levrauts, ou
-        au plus 2,4 petits lynx en moyenne&nbsp;; plus la mère a faim, moins il y en a.
-      </li>
-      <li>
-        Les animaux meurent quand leur énergie est épuisée, quand ils sont mangés, au hasard pour
-        d’autres raisons ou parce qu’ils sont trop vieux.
+        Pour la carte intérieure, chacune des 2&nbsp;500 parcelles de la prairie a une force
+        d’attraction. Pour les lièvres, elle va de −1 (sol nu) à +1 (pleine). Pour les lynx, chaque
+        lièvre compte +1, et chaque lynx retire autant qu’il y a de lièvres par lynx en moyenne. Dix
+        fois par seconde, chaque parcelle transmet 98&nbsp;% de sa valeur à ses quatre voisines. Un
+        animal sent ainsi un bon endroit même de loin, mais plus faiblement. Sans but, il suit la
+        carte deux fois moins fortement que sa direction actuelle.
       </li>
       <li>
         Le hasard provient d’une règle de calcul. C’est pourquoi la simulation se déroule de la même
         façon après chaque réinitialisation. «&nbsp;Autre tirage au hasard&nbsp;» change cela.
+      </li>
+      <li>
+        Il n’y a une limite que pour des raisons techniques&nbsp;: il y a de la place pour
+        8&nbsp;000 animaux de chaque espèce. En 40 essais avec les valeurs par défaut, il n’y a
+        jamais eu plus de 2&nbsp;409 lièvres et 518 lynx.
       </li>
     </ul>
 
     <h2>Simplifications</h2>
     <ul>
       <li>
-        Il y a beaucoup trop de lynx&nbsp;: en moyenne un pour huit lièvres environ. Dans la nature,
+        Les valeurs ont été trouvées par essais&nbsp;: les deux espèces doivent survivre à la
+        longue, et les lynx doivent limiter les lièvres avant que l’herbe ne manque. L’existence de
+        hauts et de bas ne prouve donc rien sur la nature.
+      </li>
+      <li>
+        Il y a beaucoup trop de lynx&nbsp;: en moyenne un pour cinq lièvres environ. Dans la nature,
         il y a des centaines à des milliers de lièvres pour un lynx. Les lynx de la simulation
-        représentent tous les prédateurs à la fois et mangent peu en contrepartie&nbsp;: un lièvre
-        leur suffit pour un mois. Un vrai lynx en a besoin d’un tous les deux jours environ.
+        représentent tous les prédateurs à la fois.
       </li>
       <li>
-        Les lynx suivent les lièvres environ quatre ans plus tard&nbsp;; dans la nature, c’est un à
-        deux ans.
+        La prairie est minuscule. Un lièvre d’Amérique mesure de 41 à 52 cm, donc 300 longueurs de
+        lièvre ne font qu’environ 140 m. Même avec 2&nbsp;300 lièvres par kilomètre carré, il n’y en
+        vivrait que 45 environ, et un seul lynx a besoin d’un territoire d’au moins 8 kilomètres
+        carrés.
       </li>
       <li>
-        Les réglages ont été choisis pour que le rythme dure environ dix ans. Il ne prouve donc
-        rien. Seules la durée de la gestation et, à peu près, le nombre de petits et de portées
-        viennent de la nature.
+        Le temps passe en accéléré, mais pas tout à la même vitesse. Un haut et un bas durent un peu
+        plus de cinq minutes au lieu de dix ans. Une hase est gestante pendant 8 s au lieu de 37
+        jours, une femelle lynx pendant 6 s au lieu de 63 jours.
+      </li>
+      <li>
+        Les lynx suivent les lièvres après un bon quart de la période, dans la nature après un
+        dixième à un cinquième.
+      </li>
+      <li>
+        Un lynx est trois fois plus rapide qu’un lièvre et attrape tous ceux qui n’atteignent pas un
+        buisson. Dans la nature, seules 19 à 57&nbsp;% de ses poursuites réussissent. Quand les
+        lièvres se font rares, il y mange aussi plus souvent d’autres animaux, par exemple des
+        écureuils roux.
       </li>
       <li>
         Il n’y a pas de saisons. Dans la nature, les lièvres n’ont des petits que pendant la moitié
         chaude de l’année, et en hiver leur pelage devient blanc.
       </li>
       <li>
-        Les jeunes animaux vivent seuls dès le premier jour, et les jeunes lynx chassent aussitôt.
-        Dans la nature, les lièvres sont allaités environ quatre semaines, et les jeunes lynx
-        restent neuf à dix mois avec leur mère.
+        Les jeunes animaux vivent aussitôt seuls, et les jeunes lynx chassent tout de suite. Dans la
+        nature, les lièvres sont allaités environ quatre semaines, et les jeunes lynx restent neuf à
+        dix mois avec leur mère.
       </li>
+      <li>Les lièvres ne meurent jamais de maladie ni de vieillesse.</li>
       <li>
-        La vallée est fermée. Des animaux n’arrivent de l’extérieur que si l’on monte le curseur
-        «&nbsp;Immigrants par le col&nbsp;».
-      </li>
-      <li>
-        Tous les animaux commencent en même temps. C’est pourquoi les nombres font des bonds pendant
-        les deux ou trois premières années.
-      </li>
-      <li>
-        Par rapport à la vallée, les animaux sont dessinés beaucoup trop grands, pour qu’on les
-        voie.
+        En moyenne, un lièvre et un lynx par minute arrivent par le col. Le curseur
+        «&nbsp;Immigrants par le col&nbsp;» permet de fermer la vallée. Les deux espèces ont alors
+        survécu 40 minutes dans 19 essais sur 20, avec des immigrants dans 40 sur 40.
       </li>
     </ul>
 
@@ -244,6 +281,11 @@
         par an. <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
       </li>
       <li>
+        G. Mowat, K. G. Poole, M. O’Donoghue (2000)&nbsp;: Ecology of Lynx in Northern Canada and
+        Alaska, p. 265–306 (en anglais). Petits des lynx, succès à la chasse, autres proies.
+        <a href="https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/Mowat%20et%20al.%202000.pdf">PDF</a>
+      </li>
+      <li>
         US Forest Service, Fire Effects Information System (en anglais)&nbsp;:
         <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
         canadensis</a>, gestation, portées, densité, élevage des petits&nbsp;;
@@ -252,9 +294,9 @@
       </li>
       <li>
         Wikipédia (en anglais)&nbsp;: <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada
-        lynx</a>, besoin en lièvres et densité des lièvres&nbsp;;
-        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, nourriture, pelage
-        et ennemis
+        lynx</a>, taille de son territoire et densité des lièvres&nbsp;;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, nourriture, taille,
+        pelage et ennemis
       </li>
       <li>
         V. Volterra (1926)&nbsp;: Fluctuations in the Abundance of a Species considered
@@ -266,7 +308,8 @@
         <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
         equations</a> (en anglais), équations, hypothèses et histoire&nbsp;;
         <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (en
-        allemand), les trois lois et la lutte contre les ravageurs
+        allemand), les trois lois, le rétablissement plus rapide de la proie et la lutte contre les
+        ravageurs
       </li>
     </ul>
 

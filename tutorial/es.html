@@ -21,10 +21,10 @@
 
     <h1>Tutorial: depredador y presa</h1>
     <p>
-      Este tutorial recorre la simulación en 9 experimentos: primero el valle y sus animales,
-      después las subidas y bajadas de liebres y linces, las leyes de Volterra y la pregunta de qué
-      necesitan ambas especies para sobrevivir. Lo mejor es medir y resolver los ejercicios primero,
-      y abrir el resultado después.
+      Este tutorial recorre la simulación en 10 experimentos. Empieza con todas las reglas que están
+      programadas. Después trata de las subidas y bajadas de liebres y linces, de las leyes de
+      Volterra y de la pregunta de qué necesitan ambas especies para sobrevivir. Lo mejor es medir y
+      resolver los ejercicios primero, y abrir el resultado después.
     </p>
     <ul>
       <li>
@@ -36,12 +36,17 @@
         Después, todos los controles vuelven al inicio y la serie empieza de nuevo.
       </li>
       <li>
-        Primero ajustar los controles y después pulsar <strong>Reiniciar</strong> (debajo de los
-        controles). Así el ajuste vale desde el primer día.
+        Los controles aparecen con el botón «Ajustes». Primero ajustarlos y después pulsar
+        <strong>Reiniciar</strong> (debajo de los controles). Así el ajuste vale desde el primer
+        segundo.
       </li>
       <li>
         Con los mismos ajustes la simulación transcurre siempre igual. Por eso las mediciones
         propias coinciden con el resultado, salvo pequeñas diferencias de lectura.
+      </li>
+      <li>
+        El azar tiene mucha influencia. Por eso, junto a la serie propia figura a menudo la media de
+        20 series con distinto azar.
       </li>
       <li>
         Las partes con la marca <span class="level">nivel avanzado</span> son solo para el curso
@@ -52,67 +57,394 @@
     <nav class="contents" aria-label="Contenido">
       <p>Parte 1: el valle</p>
       <ul>
-        <li><a href="#page">1 La simulación</a></li>
-        <li><a href="#food-chain">2 ¿Quién se come a quién?</a></li>
+        <li><a href="#programmed">1 Qué está programado</a></li>
+        <li><a href="#page">2 La página</a></li>
+        <li><a href="#food-chain">3 ¿Quién se come a quién?</a></li>
       </ul>
       <p>Parte 2: subidas y bajadas</p>
       <ul>
-        <li><a href="#prediction">3 Primero predecir, después medir</a></li>
-        <li><a href="#feedback">4 ¿Por qué suben y bajan los números?</a></li>
-        <li><a href="#phases">5 El diagrama de fases</a></li>
-        <li><a href="#furs">6 Liebre y lince en Canadá</a></li>
+        <li><a href="#prediction">4 Primero predecir, después medir</a></li>
+        <li><a href="#feedback">5 ¿Por qué suben y bajan los números?</a></li>
+        <li><a href="#phases">6 El diagrama de fases</a></li>
+        <li><a href="#furs">7 Liebre y lince en Canadá</a></li>
       </ul>
       <p>Parte 3: las leyes de Volterra</p>
       <ul>
-        <li><a href="#rules">7 Tres leyes</a></li>
-        <li><a href="#trapping">8 Intervenciones humanas</a></li>
+        <li><a href="#rules">8 Tres leyes</a></li>
+        <li><a href="#storm">9 Una tormenta</a></li>
+        <li><a href="#trapping">10 Intervenciones humanas</a></li>
       </ul>
       <p>Parte 4: qué necesitan ambas especies</p>
       <ul>
-        <li><a href="#hiding">9 Escondites</a></li>
-        <li><a href="#other-prey">10 Otras presas</a></li>
+        <li><a href="#hiding">11 Escondites</a></li>
+        <li><a href="#litters">12 Más crías</a></li>
         <li>
-          <a href="#growth">11 Liebres sin linces</a> <span class="level">nivel avanzado</span>
+          <a href="#growth">13 Liebres sin linces</a> <span class="level">nivel avanzado</span>
         </li>
       </ul>
       <p>Parte 5: azar y modelo</p>
       <ul>
-        <li><a href="#chance">12 El azar</a></li>
-        <li><a href="#limits">13 Límites del modelo</a></li>
+        <li><a href="#chance">14 El azar</a></li>
+        <li><a href="#limits">15 Límites del modelo</a></li>
       </ul>
     </nav>
 
 
     <h2>Parte 1: el valle</h2>
 
-    <h3 id="page">1 La simulación</h3>
+    <h3 id="programmed">1 Qué está programado</h3>
     <p>
-      El valle está en Canadá y rodeado de montañas. En él viven <strong>liebres americanas</strong>
-      y <strong>linces canadienses</strong>. Cada animal se calcula por separado: camina, come,
-      encuentra pareja, tiene crías y muere.
+      El valle está en Canadá y rodeado de montañas. En su pradera viven <strong>liebres
+      americanas</strong> y <strong>linces canadienses</strong>. Cada animal se calcula por
+      separado, diez veces por segundo.
+    </p>
+    <p>
+      Solo está programado cómo crece la hierba y qué hace cada animal. Todas esas reglas figuran en
+      este capítulo. Después ya nadie interviene: el valle se desarrolla libremente, y las curvas
+      muestran lo que resulta.
+    </p>
+    <p>
+      Los tiempos valen para la velocidad 1×. Una longitud es el largo de una liebre. Los valores
+      con asterisco* se pueden cambiar con los controles.
+    </p>
+    <h4>El comienzo</h4>
+    <p>
+      La pradera mide 300 × 300 longitudes. La hierba está en todas partes en los niveles 3 a 5
+      (véase más abajo), y unos 234* arbustos, cada uno de 4 longitudes de ancho, ofrecen escondite
+      en lugares al azar. Al principio viven allí 320* liebres y 40* linces en lugares al azar.
+      Tienen como máximo 60 s de edad y una saciedad del 80&nbsp;%, y más o menos la mitad son
+      hembras.
+    </p>
+    <h4>Cómo crece la hierba</h4>
+    <ul>
+      <li>
+        La pradera se compone de 2500 parcelas de 6 × 6 longitudes. Cada una tiene un nivel de 0
+        (pelada) a 5 (llena). Una comida cuesta un nivel.
+      </li>
+      <li>
+        La hierba crece siempre igual de deprisa: un nivel cada 12 s, es decir, de pelada a llena en
+        unos 60 s*.
+      </li>
+      <li>
+        El suelo pelado suele necesitar más tiempo para el primer nivel, de 5 a 31 s. Cuánto
+        exactamente, lo decide el azar.
+      </li>
+      <li>Cada arbusto tiene hojas para cinco comidas. Cada 3 s vuelve a crecer una.</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 620 176" role="img" aria-label="
+        Seis cuadrados del nivel 0 (pardo) al nivel 5 (verde). Encima pone cuánto tarda la
+        hierba de un nivel al siguiente; debajo, qué liebres comen allí y si atrae a las
+        liebres saciadas.">
+        <rect x="36" y="34" width="60" height="60" rx="4" fill="#8f7b60" stroke="#3a4750" />
+        <text x="66" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">0</text>
+        <path class="axis" d="M 101 64 H 122" />
+        <path fill="#3a4750" d="M 129 64 l -9 -5 v 10 Z" />
+        <text x="115" y="22" text-anchor="middle">5–31 s</text>
+        <rect x="134" y="34" width="60" height="60" rx="4" fill="#8b805d" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 142 85.6 l -3 -8 M 146 85.6 v -12 M 150 85.6 l 3 -8" />
+        <text x="164" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">1</text>
+        <path class="axis" d="M 199 64 H 220" />
+        <path fill="#3a4750" d="M 227 64 l -9 -5 v 10 Z" />
+        <text x="213" y="22" text-anchor="middle">12 s</text>
+        <rect x="232" y="34" width="60" height="60" rx="4" fill="#88865a" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 240 85.6 l -3 -8 M 244 85.6 v -12 M 248 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 276 85.6 l -3 -8 M 280 85.6 v -12 M 284 85.6 l 3 -8" />
+        <text x="262" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">2</text>
+        <path class="axis" d="M 297 64 H 318" />
+        <path fill="#3a4750" d="M 325 64 l -9 -5 v 10 Z" />
+        <text x="311" y="22" text-anchor="middle">12 s</text>
+        <rect x="330" y="34" width="60" height="60" rx="4" fill="#848b58" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 338 85.6 l -3 -8 M 342 85.6 v -12 M 346 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 374 85.6 l -3 -8 M 378 85.6 v -12 M 382 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 356 90.4 l -3 -8 M 360 90.4 v -12 M 364 90.4 l 3 -8" />
+        <text x="360" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">3</text>
+        <path class="axis" d="M 395 64 H 416" />
+        <path fill="#3a4750" d="M 423 64 l -9 -5 v 10 Z" />
+        <text x="409" y="22" text-anchor="middle">12 s</text>
+        <rect x="428" y="34" width="60" height="60" rx="4" fill="#819155" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 436 85.6 l -3 -8 M 440 85.6 v -12 M 444 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 472 85.6 l -3 -8 M 476 85.6 v -12 M 480 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 454 90.4 l -3 -8 M 458 90.4 v -12 M 462 90.4 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 431.2 61.6 l -3 -8 M 435.2 61.6 v -12 M 439.2 61.6 l 3 -8" />
+        <text x="458" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">4</text>
+        <path class="axis" d="M 493 64 H 514" />
+        <path fill="#3a4750" d="M 521 64 l -9 -5 v 10 Z" />
+        <text x="507" y="22" text-anchor="middle">12 s</text>
+        <rect x="526" y="34" width="60" height="60" rx="4" fill="#7d9652" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 534 85.6 l -3 -8 M 538 85.6 v -12 M 542 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 570 85.6 l -3 -8 M 574 85.6 v -12 M 578 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 552 90.4 l -3 -8 M 556 90.4 v -12 M 560 90.4 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 529.2 61.6 l -3 -8 M 533.2 61.6 v -12 M 537.2 61.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 574.8 61.6 l -3 -8 M 578.8 61.6 v -12 M 582.8 61.6 l 3 -8" />
+        <text x="556" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">5</text>
+        <path class="axis" d="M 36 104 v 6 H 96 v -6" />
+        <text x="66" y="127" text-anchor="middle">pelado</text>
+        <path class="axis" d="M 134 104 v 6 H 292 v -6" />
+        <text x="213" y="127" text-anchor="middle">solo las hambrientas</text>
+        <path class="axis" d="M 330 104 v 6 H 586 v -6" />
+        <text x="458" y="127" text-anchor="middle">todas las liebres</text>
+        <path class="axis" d="M 36 144 v 6 H 194 v -6" />
+        <text x="115" y="167" text-anchor="middle">repele</text>
+        <path class="axis" d="M 232 144 v 6 H 390 v -6" />
+        <text x="311" y="167" text-anchor="middle">neutral</text>
+        <path class="axis" d="M 428 144 v 6 H 586 v -6" />
+        <text x="507" y="167" text-anchor="middle">atrae</text>
+      </svg>
+      <figcaption>
+        Figura 1: Los niveles de la hierba. Arriba: cuánto se tarda de un nivel al siguiente. Abajo:
+        quién come allí y si el lugar atrae a las liebres saciadas.
+      </figcaption>
+    </figure>
+    <h4>Los valores de los animales</h4>
+    <table>
+      <thead>
+        <tr><td></td><th scope="col">Liebre</th><th scope="col">Lince</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">come</th><td>hierba y, en el escondite, hojas</td><td>liebres</td></tr>
+        <tr>
+          <th scope="row">corre por segundo</th>
+          <td>2 longitudes; sin meta, 1</td>
+          <td>6 longitudes; buscando liebres, 3; saciado, 2</td>
+        </tr>
+        <tr>
+          <th scope="row">ve el alimento</th>
+          <td>hasta 40 longitudes</td>
+          <td>hasta 180 longitudes* (30 s de camino)</td>
+        </tr>
+        <tr>
+          <th scope="row">ve a una pareja</th>
+          <td>hasta 40 longitudes* (20 s de camino)</td>
+          <td>hasta 180 longitudes*</td>
+        </tr>
+        <tr>
+          <th scope="row">mantiene distancia con los de su especie</th>
+          <td>8 longitudes</td>
+          <td>40 longitudes</td>
+        </tr>
+        <tr><th scope="row">tarda en una comida</th><td>0,8 s</td><td>1,5 s</td></tr>
+        <tr>
+          <th scope="row">vuelve a buscar alimento</th>
+          <td>3 s después de la última comida</td>
+          <td>3 s después de la última comida</td>
+        </tr>
+        <tr>
+          <th scope="row">muere de hambre</th>
+          <td>después de 30 s* sin alimento</td>
+          <td>después de 80 s* sin alimento</td>
+        </tr>
+        <tr><th scope="row">es adulto</th><td>a los 14 s</td><td>a los 14 s</td></tr>
+        <tr><th scope="row">está preñada</th><td>8 s</td><td>6 s</td></tr>
+        <tr>
+          <th scope="row">tiene crías</th>
+          <td>como máximo 8* por camada</td>
+          <td>como máximo 2* por camada</td>
+        </tr>
+        <tr><th scope="row">hace una pausa tras el parto</th><td>de 7 s</td><td>de 4 s</td></tr>
+        <tr><th scope="row">muere de vejez</th><td>nunca</td><td>a los 180 s</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Las distancias de visión valen hacia delante. Hacia los lados un animal ve el 40&nbsp;% de esa
+      distancia; hacia atrás, el 25&nbsp;%. Si dos animales quieren la misma hierba, la misma liebre
+      o la misma pareja, se la queda el más cercano. El otro toma la siguiente mejor. Un animal ha
+      alcanzado a otro cuando está a menos de 0,9 longitudes. En el borde de la pradera todos dan la
+      vuelta.
+    </p>
+    <h4>Saciado o hambriento</h4>
+    <p>
+      Cada animal tiene una <strong>saciedad</strong>. Es del 100&nbsp;% si una liebre come cada 3 s
+      y un lince cada 5 s. Si comen solo la mitad de veces, es del 50&nbsp;%. Se calcula exactamente
+      así: cada comida aumenta la saciedad de la liebre en 37,5 puntos porcentuales y la del lince
+      en 42. Sin alimento baja a algo más de un tercio, en 8 s la de la liebre y en 12 s la del
+      lince.
+    </p>
+    <h4>Qué hace una liebre, lo más importante primero</h4>
+    <ol>
+      <li>
+        <strong>Huir:</strong> Percibe a un lince que está a menos de 12 longitudes. El lince
+        recorre esa distancia en 2 s. Las liebres jóvenes y las hembras preñadas corren entonces a
+        un arbusto que esté a 10 longitudes como máximo; todas las demás, solo a uno que esté a 4
+        longitudes como máximo. Lo hacen solo si llegan antes que el lince. Si no, simplemente se
+        alejan de él. En el arbusto ningún lince las encuentra. La que lleva 15 s sin comer nada ya
+        no presta atención a los linces.
+      </li>
+      <li>
+        <strong>Comer:</strong> Come la hierba en la que está o corre a la parcela más cercana. Las
+        liebres saciadas son exigentes y solo comen a partir del nivel 3. Con menos del 15&nbsp;% de
+        saciedad, una liebre come también los niveles 1 y 2.
+      </li>
+      <li><strong>Buscar pareja</strong>, si está lo bastante saciada (véase más abajo).</li>
+      <li>
+        <strong>Seguir adelante:</strong> Sin meta va despacio hacia donde la hierba está en el
+        nivel 4 o 5, y evita los lugares pelados. Para eso tiene un mapa interior de toda la
+        pradera.
+      </li>
+    </ol>
+    <h4>Qué hace un lince, lo más importante primero</h4>
+    <ol>
+      <li><strong>Buscar pareja</strong>, si está lo bastante saciado.</li>
+      <li><strong>Descansar:</strong> Después de una comida no caza durante 3 s.</li>
+      <li>
+        <strong>Cazar:</strong> Corre hacia la liebre más cercana que ve y se la come en cuanto la
+        alcanza. No ve a las liebres que están en arbustos, y rodea los arbustos. Las liebres que ya
+        huyen de otro lince se las deja a este.
+      </li>
+      <li>
+        <strong>Buscar:</strong> Si no ve ninguna liebre libre, trota hacia donde hay muchas liebres
+        y pocos linces. También tiene un mapa interior de toda la pradera.
+      </li>
+    </ol>
+    <p>
+      Cómo giran los animales y cómo se calcula el mapa interior se explica en la página
+      <a href="../about/es.html#calculation">Fundamentos</a>.
+    </p>
+    <h4>Cómo se multiplican</h4>
+    <p>
+      Una hembra busca pareja si es adulta y no está preñada, si ha terminado su pausa y si su
+      saciedad es al menos del 50&nbsp;%. El macho también tiene que ser adulto y estar igual de
+      saciado. Ambos corren el uno hacia el otro. Cuando se encuentran, la hembra queda preñada.
+    </p>
+    <p>Cuántas crías tiene depende de lo saciada que está en el parto:</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Saciedad de la madre</th>
+          <th scope="col">Crías de liebre</th>
+          <th scope="col">Crías de lince</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>50&nbsp;% o menos</td><td>0</td><td>0</td></tr>
+        <tr><td>75&nbsp;%</td><td>4</td><td>1</td></tr>
+        <tr><td>100&nbsp;% o más</td><td>8*</td><td>2*</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Entre esos valores el número aumenta de forma uniforme. Si no es entero, decide el azar: 2,5
+      se convierte en dos o tres crías. Por tanto, para tener crías, una hembra de liebre necesita
+      alimento cada 6 s en promedio, como mínimo, y una de lince cada 10 s. A menudo solo alcanza
+      para camadas pequeñas: en promedio de muchas series son 2,3 crías de liebre y 0,7 de lince.
+    </p>
+    <p>
+      Las crías empiezan con un 50&nbsp;% de saciedad y viven solas enseguida. Las liebres recién
+      nacidas primero se alejan de su madre durante 1,5 s. Si una cría es hembra o macho, lo decide
+      el azar.
     </p>
     <figure>
+      <svg viewBox="0 0 620 234" role="img" aria-label="
+        Dos líneas de tiempo de 0 a 60 segundos. La hembra de liebre es cría hasta los 14 s;
+        después se alternan 8 s de gestación y 7 s de pausa, con partos a los 24, 41 y 58 s.
+        La hembra de lince está preñada 6 s y tiene 4 s de pausa, con partos a los 22, 34,
+        46 y 58 s.">
+        <text x="68" y="57" class="letter" text-anchor="end">Liebre</text>
+        <path class="axis" d="M 78 52 H 606" />
+        <rect x="78" y="38" width="123.2" height="28" fill="#d5ddd8" stroke="#3a4750" />
+        <rect x="218.8" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="289.2" y="38" width="61.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 289.2 36 l -5 -9 h 10 Z" />
+        <text x="289.2" y="22" class="letter" text-anchor="middle">+8</text>
+        <rect x="368.4" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="438.8" y="38" width="61.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 438.8 36 l -5 -9 h 10 Z" />
+        <text x="438.8" y="22" class="letter" text-anchor="middle">+8</text>
+        <rect x="518" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="588.4" y="38" width="17.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 588.4 36 l -5 -9 h 10 Z" />
+        <text x="588.4" y="22" class="letter" text-anchor="middle">+8</text>
+        <text x="68" y="131" class="letter" text-anchor="end">Lince</text>
+        <path class="axis" d="M 78 126 H 606" />
+        <rect x="78" y="112" width="123.2" height="28" fill="#d5ddd8" stroke="#3a4750" />
+        <rect x="218.8" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="271.6" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 271.6 110 l -5 -9 h 10 Z" />
+        <text x="271.6" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="324.4" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="377.2" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 377.2 110 l -5 -9 h 10 Z" />
+        <text x="377.2" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="430" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="482.8" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 482.8 110 l -5 -9 h 10 Z" />
+        <text x="482.8" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="535.6" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="588.4" y="112" width="17.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 588.4 110 l -5 -9 h 10 Z" />
+        <text x="588.4" y="96" class="letter" text-anchor="middle">+2</text>
+        <path class="axis" d="M 78 160 H 606" />
+        <path class="axis" d="M 78 160 v 5" />
+        <text x="78" y="181" text-anchor="middle">0</text>
+        <path class="axis" d="M 166 160 v 5" />
+        <text x="166" y="181" text-anchor="middle">10</text>
+        <path class="axis" d="M 254 160 v 5" />
+        <text x="254" y="181" text-anchor="middle">20</text>
+        <path class="axis" d="M 342 160 v 5" />
+        <text x="342" y="181" text-anchor="middle">30</text>
+        <path class="axis" d="M 430 160 v 5" />
+        <text x="430" y="181" text-anchor="middle">40</text>
+        <path class="axis" d="M 518 160 v 5" />
+        <text x="518" y="181" text-anchor="middle">50</text>
+        <path class="axis" d="M 606 160 v 5" />
+        <text x="606" y="181" text-anchor="middle">60</text>
+        <text x="342" y="201" text-anchor="middle">Segundos</text>
+        <rect x="78" y="213" width="16" height="14" fill="#d5ddd8" stroke="#3a4750" />
+        <text x="101" y="225">cría</text>
+        <rect x="208" y="213" width="16" height="14" fill="#f0a66b" stroke="#3a4750" />
+        <text x="231" y="225">preñada</text>
+        <rect x="338" y="213" width="16" height="14" fill="#bcd5ef" stroke="#3a4750" />
+        <text x="361" y="225">pausa</text>
+        <path fill="#3a4750" d="M 473 225 l -5 -9 h 10 Z" />
+        <text x="486" y="225">parto</text>
+      </svg>
+      <figcaption>
+        Figura 2: Cada cuánto puede tener crías una hembra, como máximo. Se supone que está siempre
+        totalmente saciada y encuentra pareja en 2 s.
+      </figcaption>
+    </figure>
+    <h4>Cómo mueren</h4>
+    <p>
+      Una liebre es devorada o muere de hambre. Un lince muere de hambre o de vejez. No hay otras
+      causas de muerte. De una liebre devorada queda el esqueleto; de los demás animales, el cuerpo;
+      ambos durante 15 s*.
+    </p>
+    <h4>Qué llega de fuera</h4>
+    <p>
+      Por el paso de montaña llegan en promedio una liebre adulta y un lince adulto por minuto*.
+      Así, una especie no se extingue solo porque por azar queden únicamente machos o únicamente
+      hembras. Solo hay tormentas, trampas y cazadores si alguien los activa (capítulos 9 y 10).
+    </p>
+    <p class="key">
+      No está programado cuántas liebres y cuántos linces hay, ni que sus números suban y bajen, ni
+      cuánto dura eso. No hay para ello ninguna ecuación ni ninguna meta. Resulta de las reglas.
+    </p>
+    <p>
+      Los valores se encontraron probando y no se midieron en la naturaleza: ambas especies deben
+      sobrevivir a la larga, y los linces deben limitar a las liebres antes de que escasee la
+      hierba. Qué significa eso se explica en el <a href="#limits">capítulo 15</a>.
+    </p>
+
+    <h3 id="page">2 La página</h3>
+    <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
-        Esquema de la página. Al fondo, el valle con montañas. Arriba a la izquierda hay
-        un recuadro con los números de animales, debajo el recuadro con las curvas y a la
-        derecha el de los ajustes. Abajo hay una barra con botones. Las letras de la A a
-        la F marcan las partes de la tabla siguiente.">
+        Esquema de la página. Al fondo, el valle con montañas. Arriba a la izquierda hay un
+        recuadro con los números de animales, debajo el recuadro con las curvas y a la
+        derecha el de los ajustes. Abajo hay una barra con botones y, encima a la derecha,
+        seis botones para la vista. Las letras de la A a la H marcan las partes de la tabla
+        siguiente.">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
-          M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540
-          132 L 609 76
+          M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540 132 L 609 76
           V 190 H 11 Z" />
         <path fill="#748447" d="M 11 168 H 609 V 306 H 11 Z" />
         <path fill="#2b5544" d="
-          M 270 186 l 10 -30 l 10 30 Z M 306 178 l 9 -26 l 9 26 Z M 396 190 l 10 -30 l 10
-          30 Z
+          M 270 186 l 10 -30 l 10 30 Z M 306 178 l 9 -26 l 9 26 Z M 396 190 l 10 -30 l 10 30 Z
           M 344 212 l 11 -32 l 11 32 Z" />
         <ellipse cx="292" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="318" cy="226" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <ellipse cx="418" cy="232" rx="6" ry="4" fill="#cfa678" />
         <!-- Numbers, curves and settings -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
@@ -124,51 +456,73 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
-        <rect class="box" x="440" y="20" width="158" height="210" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 64 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 64 H 506" />
-        <circle cx="506" cy="64" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 98 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 98 H 486" />
-        <circle cx="486" cy="98" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 132 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 132 H 540" />
-        <circle cx="540" cy="132" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 166 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 166 H 470" />
-        <circle cx="470" cy="166" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 200 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 200 H 556" />
-        <circle cx="556" cy="200" r="6" fill="#53625a" />
+        <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
+        <circle cx="506" cy="52" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
+        <circle cx="486" cy="82" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
+        <circle cx="540" cy="112" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
+        <circle cx="470" cy="142" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
+        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <!-- Buttons that move the view -->
+        <g transform="translate(0 -6)">
+          <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="546" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="572" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="520" y="236" width="24" height="22" rx="4" />
+          <rect class="box" x="546" y="236" width="24" height="22" rx="4" />
+          <rect class="box" x="572" y="236" width="24" height="22" rx="4" />
+          <path fill="#1f5a45" d="
+            M 527 222 H 537 V 224 H 527 Z M 531 218 H 533 V 228 H 531 Z M 579 222 H 589 V 224 H 579 Z
+            M 558 216 L 564 223 H 560 V 230 H 556 V 223 H 552 Z M 558 254 L 552 247 H 556 V 240 H 560
+            V 247 H 564 Z M 525 244 L 531 239 V 249 Z M 591 244 L 585 239 V 249 Z" />
+          <path fill="none" stroke="#1f5a45" stroke-width="2" d="
+            M 538 253 V 249 A 5 5 0 0 0 533 244 H 530 M 578 253 V 249 A 5 5 0 0 1 583 244 H 586" />
+        </g>
         <!-- Toolbar -->
         <rect class="box" x="22" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="124" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="158" y="256" width="26" height="28" rx="4" />
-        <rect class="box" x="184" y="256" width="26" height="28" rx="4" />
-        <rect class="box" x="210" y="256" width="32" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="356" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="430" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
+        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
+        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
+        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z" />
+          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
           M 106 271 A 6 6 0 1 1 100 265" />
+        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
+        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
+        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
+        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
         <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="300" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
-        <text x="389" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
-        <text x="469" y="249" class="letter" text-anchor="middle">F</text>
+        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
+        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
+        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
       </svg>
-      <figcaption>Figura 1: La página con las curvas y los ajustes a la vista.</figcaption>
+      <figcaption>Figura 3: La página con las curvas y los ajustes a la vista.</figcaption>
     </figure>
     <table>
       <thead>
@@ -178,65 +532,103 @@
         <tr>
           <td>A: números</td>
           <td>
-            muestran la fecha en el valle y cuántos animales viven, con crías y hembras preñadas
+            muestran el tiempo en el valle y cuántos animales viven, con crías y hembras preñadas
           </td>
         </tr>
         <tr>
           <td>B: iniciar, pausa, restablecer</td>
           <td>dejan correr el tiempo, lo detienen o empiezan de cero después de una pregunta</td>
         </tr>
-        <tr><td>C: velocidad</td><td>1, 10, 60 o 240 días por segundo</td></tr>
+        <tr><td>C: velocidad</td><td>1, 2, 5 o 10 veces más rápido</td></tr>
         <tr>
-          <td>D: curvas</td>
-          <td>muestran cuántos animales ha habido hasta ahora; ocultas al principio</td>
+          <td>D: tormenta</td>
+          <td>los rayos matan a la mitad de las liebres y a la mitad de los linces</td>
         </tr>
-        <tr><td>E: ajustes</td><td>cambian propiedades de los animales y del valle</td></tr>
-        <tr><td>F: idioma</td><td>cambia el idioma de la página</td></tr>
+        <tr>
+          <td>E: curvas</td>
+          <td>
+            muestran cuántos animales ha habido en los últimos 20 minutos; ocultas al principio
+          </td>
+        </tr>
+        <tr>
+          <td>F: ajustes</td>
+          <td>
+            cambian propiedades de los animales y del valle y activan el modo de caza; ocultos al
+            principio
+          </td>
+        </tr>
+        <tr><td>G: idioma</td><td>cambia el idioma de la página</td></tr>
+        <tr>
+          <td>H: botones de la vista</td>
+          <td>
+            mueven la vista adelante y atrás, la giran y la acercan o alejan mientras se mantiene
+            pulsado un botón
+          </td>
+        </tr>
       </tbody>
     </table>
     <p>
-      La vista se puede girar (arrastrar con el ratón o con un dedo) y ampliar (rueda del ratón o
-      dos dedos).
+      En lugar de estos botones sirven también las teclas de flecha y las teclas + y −. Además, la
+      vista se puede girar (arrastrar con el ratón o con un dedo), ampliar (rueda del ratón o dos
+      dedos) y mover (arrastrar con el botón derecho del ratón o con dos dedos).
     </p>
 
     <section class="experiment" id="experiment-1">
-      <h4>Experimento 1: Observar los animales</h4>
-      <p><strong>Montaje:</strong> Restablecer. Elegir la velocidad 1 día/s.</p>
+      <h4>Experimento 1: Observar las reglas</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elegir la velocidad 1×.</p>
       <ol>
-        <li>Acercarse mucho a los animales y seguir a algunas liebres y linces.</li>
-        <li>Elegir la velocidad 10 y pulsar «Pausa» poco después del día 40. ¿Qué ha cambiado?</li>
-        <li>Continuar con «Iniciar» y detener de nuevo hacia el día 200.</li>
+        <li>
+          Acercarse mucho a los animales. Seguir a una liebre durante medio minuto y anotar qué
+          hace, una cosa tras otra.
+        </li>
+        <li>Seguir a un lince que está cazando.</li>
+        <li>Medir con un cronómetro cuánto tiempo permanece un esqueleto.</li>
+        <li>
+          Restablecer otra vez y elegir la velocidad 10×. Pulsar «Pausa» poco después de 1:15
+          minutos, continuar con «Iniciar» y detener de nuevo después de 3:00 minutos. Anotar cada
+          vez los números de animales.
+        </li>
       </ol>
       <ol class="questions">
         <li>
-          ¿En qué se reconocen las crías, las hembras preñadas y los animales muertos por inanición?
+          ¿En qué se reconocen las crías, las hembras preñadas, los animales devorados y los muertos
+          por inanición?
         </li>
-        <li>¿Dónde están las liebres a salvo de los linces?</li>
+        <li>¿Qué hacen las liebres cuando llega un lince?</li>
         <li>¿Qué revela el color del suelo?</li>
-        <li>¿Por qué mueren de hambre tantas liebres en el primer año?</li>
+        <li>¿Qué reglas del capítulo 1 se pueden observar y cuáles no?</li>
+        <li>¿Por qué las liebres primero aumentan y después vuelven a disminuir?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
         <p>
-          Las crías son pequeñas y tienen la cabeza y los ojos grandes. Las hembras preñadas son más
-          redondas. Los animales muertos por inanición yacen de lado, son grises y desaparecen
-          después de 60 días.
-        </p>
-        <p>Las liebres están a salvo en los arbustos. Pero en cada arbusto solo cabe una.</p>
-        <p>
-          Donde el suelo es verde hay muchas plantas. Donde es pardo amarillento, las liebres se las
-          han comido.
+          Las crías son pequeñas y tienen la cabeza y los ojos grandes. Las hembras preñadas son
+          cada vez más redondas hasta el parto. De una liebre devorada queda el esqueleto. Los
+          animales muertos por inanición yacen de lado y son grises, igual que los linces que han
+          muerto de vejez.
         </p>
         <p>
-          Al principio casi todas las hembras de liebre quedan preñadas al mismo tiempo. Por eso,
-          después de 37 días nacen de golpe unas 2000 crías y el número de liebres se duplica. Las
-          plantas no alcanzan para tantos animales. Por eso los números saltan arriba y abajo en los
-          primeros dos o tres años. Más tarde los nacimientos se reparten a lo largo del año.
+          Las liebres huyen del lince. Sobre todo las liebres jóvenes y las hembras preñadas
+          desaparecen en los arbustos cercanos. Cuando el lince se ha ido, vuelven a salir.
+        </p>
+        <p>
+          Donde el suelo es verde hay mucha hierba. Donde es pardo, las liebres se la han comido.
+        </p>
+        <p>
+          Se ve bien, por ejemplo, que una liebre come más o menos cada 3 s y que un esqueleto
+          permanece 15 s. No se ven la saciedad ni el mapa interior. Solo se reconocen por sus
+          efectos.
+        </p>
+        <p>
+          Después de 1:15 minutos viven en el valle unas 1420 liebres y 130 linces; después de 3:00
+          minutos, solo unas 360 liebres, pero 340 linces. Al principio hay mucha hierba y pocos
+          enemigos, y las hembras de liebre tienen camadas grandes. Después se multiplican también
+          los linces. Pronto comen más liebres de las que nacen.
         </p>
       </details>
     </section>
 
-    <h3 id="food-chain">2 ¿Quién se come a quién?</h3>
+    <h3 id="food-chain">3 ¿Quién se come a quién?</h3>
     <p>
       Las plantas fabrican ellas mismas sustancias ricas en energía. Son
       <strong>productores</strong>. Los animales tienen que comer y por eso se llaman
@@ -253,7 +645,7 @@
         </li>
         <li>¿Qué seres vivos faltan en la simulación, aunque existen en cualquier valle real?</li>
         <li>
-          En promedio viven en el valle unas 1900 liebres y 270 linces. ¿Por qué no puede haber
+          En promedio viven en el valle unas 870 liebres y 180 linces. ¿Por qué no puede haber
           tantos linces como liebres?
         </li>
       </ol>
@@ -265,7 +657,7 @@
             primario y el lince el consumidor secundario.
           </li>
           <li>
-            Por ejemplo, los descomponedores: los animales muertos por inanición simplemente
+            Por ejemplo, los descomponedores: los animales muertos y los esqueletos simplemente
             desaparecen. También faltan otros depredadores, otros herbívoros y los agentes
             patógenos.
           </li>
@@ -281,8 +673,8 @@
 
     <h2>Parte 2: subidas y bajadas</h2>
 
-    <h3 id="prediction">3 Primero predecir, después medir</h3>
-    <p>Al principio viven en el valle 2000 liebres y 100 linces. ¿Cómo sigue?</p>
+    <h3 id="prediction">4 Primero predecir, después medir</h3>
+    <p>Al principio viven en el valle 320 liebres y 40 linces. ¿Cómo sigue?</p>
 
     <section class="task" id="task-2">
       <h4>Ejercicio 2: Una predicción</h4>
@@ -291,8 +683,8 @@
         <li>¿Qué pasa con el número de linces cuando hay muchas liebres?</li>
         <li>¿Qué pasa después con el número de liebres?</li>
         <li>
-          Esbozar ambas curvas para los próximos 40 años: el tiempo hacia la derecha, el número de
-          animales hacia arriba.
+          Esbozar ambas curvas para los próximos 20 minutos: el tiempo hacia la derecha, el número
+          de animales hacia arriba.
         </li>
       </ol>
       <details>
@@ -315,20 +707,21 @@
     </section>
 
     <section class="experiment" id="experiment-2">
-      <h4>Experimento 2: 40 años en el valle</h4>
-      <p><strong>Montaje:</strong> Restablecer. Elegir la velocidad 240.</p>
+      <h4>Experimento 2: 20 minutos en el valle</h4>
+      <p><strong>Montaje:</strong> Restablecer. Elegir la velocidad 10×.</p>
       <ol>
-        <li>Esperar hasta que empiece el año 41 (aproximadamente un minuto) y pulsar «Pausa».</li>
+        <li>
+          Esperar hasta que hayan pasado 20 minutos en el valle (dos minutos) y pulsar «Pausa».
+        </li>
         <li>Pulsar «Mostrar curvas» y comparar las curvas con el esbozo propio.</li>
         <li>
           Pasar el ratón por las curvas o tocarlas. Para cada pico de las liebres y de los linces,
-          anotar el año y el número de animales. Omitir los cinco primeros años, porque todavía
-          influye en ellos el inicio.
+          anotar el tiempo y el número de animales.
         </li>
       </ol>
       <ol class="questions">
-        <li>¿Cuántos años hay entre dos picos de las liebres?</li>
-        <li>¿Cuántos años después de las liebres alcanzan los linces su pico?</li>
+        <li>¿Cuánto tiempo hay entre dos picos de las liebres?</li>
+        <li>¿Cuánto después de las liebres alcanzan los linces su pico?</li>
         <li>¿Cuánto varían los números?</li>
       </ol>
       <details>
@@ -337,140 +730,129 @@
           <thead>
             <tr>
               <th scope="col">Pico</th>
-              <th scope="col">Liebres: año</th>
+              <th scope="col">Liebres: minuto</th>
               <th scope="col">Liebres: número</th>
-              <th scope="col">Linces: año</th>
+              <th scope="col">Linces: minuto</th>
               <th scope="col">Linces: número</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>8,4</td><td>3222</td><td>13,8</td><td>524</td></tr>
-            <tr><td>2</td><td>18,1</td><td>3045</td><td>22,5</td><td>521</td></tr>
-            <tr><td>3</td><td>27,3</td><td>3027</td><td>31,6</td><td>527</td></tr>
-            <tr><td>4</td><td>35,7</td><td>3044</td><td>39,4</td><td>518</td></tr>
+            <tr><td>1</td><td>1:19</td><td>1451</td><td>2:23</td><td>362</td></tr>
+            <tr><td>2</td><td>6:19</td><td>1700</td><td>7:31</td><td>448</td></tr>
+            <tr><td>3</td><td>11:12</td><td>1562</td><td>12:44</td><td>408</td></tr>
+            <tr><td>4</td><td>16:23</td><td>2034</td><td>18:02</td><td>465</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 330" role="img" aria-label="
-            Dos diagramas, uno encima del otro, con 40 años hacia la derecha. Arriba, el
-            número de liebres oscila entre unas 600 y 3200; abajo, el número de linces entre
-            unos 70 y 530. Ambos tienen un pico cada nueve años; el de los linces llega más
+            Dos diagramas, uno encima del otro, con 20 minutos hacia la derecha. Arriba, el
+            número de liebres oscila entre unas 300 y 2000; abajo, el de linces entre 40 y 470.
+            Ambos tienen un pico cada cinco minutos, más o menos; el de los linces llega más
             tarde.">
-            <path class="grid" d="M 62 34 H 604 M 62 90 H 604" />
+            <path class="grid" d="M 62 95.1 H 604 M 62 44.2 H 604" />
             <path class="axis" d="M 62 34 V 146 H 604" />
             <text x="54" y="151" text-anchor="end">0</text>
-            <text x="54" y="95" text-anchor="end">2500</text>
-            <text x="54" y="39" text-anchor="end">5000</text>
+            <text x="54" y="100.1" text-anchor="end">1000</text>
+            <text x="54" y="49.2" text-anchor="end">2000</text>
             <circle cx="76" cy="21" r="5" fill="#257de0" />
             <text x="87" y="26">Liebres</text>
             <path class="curve hares" d="
-              M 62 101.2 64.2 65.4 66.5 82.3 68.7 77.2 70.9 97.1 73.1 90.4 75.4 97.2 77.6 86.7
-              79.8 81.7 82 90.9 84.3 88.8 86.5 82.7 88.7 81 91 90.3 93.2 88.6 95.4 88.6
-              97.6 90 99.9 93.6 102.1 90.5 104.3 93.6 106.5 98.7 108.8 101.9 111 103.4
-              113.2 107.4 115.5 112.2 117.7 114.2 119.9 116.6 122.1 120.8 124.4 123.4
-              126.6 123.8 128.8 126.2 131 128 133.3 129.5 135.5 129.9 137.7 131.1 140 130.9
-              142.2 130.3 144.4 128.5 146.6 127 148.9 125.3 151.1 123.9 153.3 121.6
-              155.6 118.2 157.8 115.1 160 112.2 162.2 107.9 164.5 103 166.7 97.6 168.9 93.4
-              171.1 87.2 173.4 80.2 175.6 76.8 177.8 77.6 180.1 81.4 182.3 83.5 184.5 85.3
-              186.7 81.7 189 76.4 191.2 77.7 193.4 84.4 195.6 86.6 197.9 84.4 200.1 81.1
-              202.3 80.5 204.6 82.1 206.8 85.8 209 85.1 211.2 86.7 213.5 86.3 215.7 87.5
-              217.9 89.4 220.1 88.3 222.4 90.3 224.6 91.7 226.8 93.4 229.1 95.8 231.3 99.1
-              233.5 103 235.7 105.7 238 110.7 240.2 114.5 242.4 117.9 244.6 120.9 246.9 123.6
-              249.1 126.4 251.3 127.5 253.6 128.6 255.8 130.2 258 131 260.2 131.8 262.5 131.9
-              264.7 131.6 266.9 130.8 269.1 130 271.4 128.7 273.6 126.8 275.8 125.3
-              278.1 123.2 280.3 119.8 282.5 115.4 284.7 112.7 287 108.2 289.2 102.2 291.4 96.3
-              293.6 90 295.9 84.4 298.1 83.3 300.3 81.9 302.6 81.7 304.8 79.5 307 78.8
-              309.2 78.9 311.5 81.8 313.7 83.7 315.9 82.2 318.2 80 320.4 80.2 322.6 82.3
-              324.8 82.7 327.1 85.1 329.3 83.2 331.5 86.4 333.7 86.9 336 88 338.2 85.7
-              340.4 87.6 342.7 90.4 344.9 93.7 347.1 94.9 349.3 96.4 351.6 99.9 353.8 104.2
-              356 107 358.2 109.7 360.5 114.9 362.7 118.4 364.9 120.3 367.2 123.5 369.4 126.2
-              371.6 127.7 373.8 127.7 376.1 128.5 378.3 129.7 380.5 130 382.7 130 385 129.7
-              387.2 128.3 389.4 126.4 391.7 125.1 393.9 123.4 396.1 120.4 398.3 117.3
-              400.6 114 402.8 110.9 405 105.9 407.2 101.1 409.5 96.4 411.7 91.9 413.9 87.5
-              416.2 85 418.4 83.1 420.6 81.3 422.8 80.1 425.1 81.4 427.3 81.7 429.5 81.8
-              431.7 80.1 434 81 436.2 82 438.4 83.5 440.7 84.6 442.9 84.6 445.1 83.1
-              447.3 82.5 449.6 83.4 451.8 85.2 454 85 456.2 84.7 458.5 85 460.7 86.2
-              462.9 87.9 465.2 91.9 467.4 93.8 469.6 95.3 471.8 96.9 474.1 99.7 476.3 103.9
-              478.5 109.8 480.8 111.8 483 114.3 485.2 118.5 487.4 121.4 489.7 124.6
-              491.9 127.1 494.1 128.4 496.3 130.2 498.6 130.1 500.8 130.5 503 131.6
-              505.3 130.2 507.5 128.5 509.7 128.1 511.9 127 514.2 124.7 516.4 123.5
-              518.6 120.7 520.8 118.3 523.1 113.3 525.3 112.4 527.5 107.2 529.8 102.2 532 98.5
-              534.2 95.4 536.4 89.5 538.7 86.1 540.9 85.8 543.1 82.1 545.3 78.3 547.6 79.4
-              549.8 81 552 84.3 554.3 85.3 556.5 85.5 558.7 86.6 560.9 84.8 563.2 84.1
-              565.4 87.4 567.6 88.7 569.8 87.5 572.1 90.6 574.3 92 576.5 93.9 578.8 95.9
-              581 99.4 583.2 104 585.4 108.4 587.7 112.3 589.9 115.5 592.1 119.3 594.3 122.1
-              596.6 125 598.8 126.8 601 127.7 603.3 128.9" />
-            <circle cx="175.8" cy="73.8" r="4.5" fill="#212529" />
-            <circle cx="307.3" cy="77.8" r="4.5" fill="#212529" />
-            <circle cx="431.9" cy="78.2" r="4.5" fill="#212529" />
-            <circle cx="545.7" cy="77.8" r="4.5" fill="#212529" />
-            <path class="grid" d="M 62 190 H 604 M 62 246 H 604" />
+                M 62 129.7 64.3 129.9 66.5 128.6 68.8 119.9 71 112.6 73.3 110.4 75.6 109.1 77.8 106.6
+                80.1 99.9 82.3 91.6 84.6 86.4 86.8 85.3 89.1 82.9 91.4 80.6 93.6 76.4 95.9 73.5 98.1
+                72.5 100.4 75.4 102.7 77 104.9 78.4 107.2 82 109.4 86.3 111.7 90.6 113.9 95 116.2 100.5
+                118.5 105.3 120.7 110.4 123 113.6 125.2 116 127.5 118.2 129.8 120 132 122.3 134.3 123.8
+                136.5 125 138.8 126.2 141 127.3 143.3 127.9 145.6 128.7 147.8 129.2 150.1 129.4 152.3
+                129.4 154.6 129.6 156.9 129.5 159.1 130.2 161.4 130.2 163.6 129.3 165.9 127.6 168.1 126
+                170.4 126.1 172.7 126.1 174.9 125.3 177.2 124.9 179.4 126.1 181.7 124.8 184 124 186.2
+                123.4 188.5 120.6 190.7 120.6 193 119.3 195.2 117.7 197.5 114.8 199.8 109.1 202 106.5
+                204.3 101.5 206.5 98.7 208.8 93.1 211.1 87.5 213.3 82.7 215.6 80.7 217.8 76.8 220.1 75.8
+                222.3 71.3 224.6 65 226.9 65 229.1 63.4 231.4 62 233.6 59.9 235.9 62.2 238.2 64.4 240.4
+                65.9 242.7 72 244.9 75.9 247.2 82.4 249.4 88.4 251.7 92.9 254 98.2 256.2 101.2 258.5
+                106.1 260.7 111.1 263 114.4 265.3 117.2 267.5 119.4 269.8 121.4 272 122.9 274.3 124.2
+                276.5 124.9 278.8 125.7 281.1 126.3 283.3 127 285.6 127.5 287.8 127.9 290.1 128.3 292.4
+                128.8 294.6 128.2 296.9 128.1 299.1 127.5 301.4 126.7 303.6 124.8 305.9 125.9 308.2 125
+                310.4 125.8 312.7 126.9 314.9 126 317.2 125.9 319.5 123.5 321.7 122.5 324 122.7 326.2
+                119.3 328.5 117.4 330.7 113.3 333 111.8 335.3 109.4 337.5 105.9 339.8 103.4 342 100.8
+                344.3 95 346.6 90.8 348.8 87.4 351.1 83.3 353.3 80.5 355.6 76.1 357.8 74 360.1 71.1
+                362.4 69.3 364.6 67.1 366.9 68.1 369.1 68.6 371.4 68.3 373.7 69.1 375.9 71.7 378.2 74.8
+                380.4 78 382.7 81.1 384.9 83.4 387.2 87.8 389.5 92.8 391.7 97.1 394 103 396.2 107 398.5
+                111 400.8 113.5 403 116.1 405.3 118.7 407.5 120.7 409.8 122.1 412 123.4 414.3 124.6
+                416.6 125.5 418.8 126.6 421.1 127.5 423.3 127.7 425.6 128 427.9 128.4 430.1 127.9 432.4
+                128.2 434.6 128 436.9 127.7 439.1 127.1 441.4 127.8 443.7 128.2 445.9 128.1 448.2 127.7
+                450.4 126.4 452.7 127.1 455 127 457.2 126.6 459.5 125.4 461.7 121.3 464 119.4 466.2
+                116.3 468.5 113.5 470.8 111 473 105.6 475.3 100.6 477.5 97.5 479.8 92 482.1 86.1 484.3
+                80 486.6 74.3 488.8 70.3 491.1 63 493.3 57.6 495.6 52.6 497.9 49.7 500.1 46.3 502.4 45
+                504.6 44 506.9 42.7 509.2 44.1 511.4 44.7 513.7 43 515.9 46.3 518.2 47.3 520.4 51.3
+                522.7 55.1 525 59.8 527.2 64.5 529.5 71.6 531.7 78.3 534 86.2 536.3 93.5 538.5 99.5
+                540.8 104.7 543 109.8 545.3 114 547.5 117 549.8 119.6 552.1 121.7 554.3 123.5 556.6
+                124.7 558.8 125.6 561.1 126.6 563.4 127.1 565.6 127.4 567.9 127.8 570.1 127.6 572.4
+                127.7 574.6 128 576.9 128.5 579.2 128.4 581.4 128.7 583.7 128.7 585.9 128.9 588.2 128.2
+                590.4 126.8 592.7 126.1 595 124 597.2 124.6 599.5 122.8 601.7 122 604 119.4" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
             <path class="axis" d="M 62 190 V 302 H 604" />
             <text x="54" y="307" text-anchor="end">0</text>
-            <text x="54" y="251" text-anchor="end">300</text>
-            <text x="54" y="195" text-anchor="end">600</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
             <circle cx="76" cy="177" r="5" fill="#e0590f" />
             <text x="87" y="182">Linces</text>
             <path class="curve lynxes" d="
-              M 62 283.3 64.2 284.3 66.5 272.7 68.7 272.7 70.9 273.8 73.1 273.3 75.4 273.8
-              77.6 264.5 79.8 257.4 82 258.7 84.3 259.4 86.5 260 88.7 262.1 91 244.3
-              93.2 239.5 95.4 241.5 97.6 242.6 99.9 245.1 102.1 242.3 104.3 223.2 106.5 221.4
-              108.8 224.7 111 226.6 113.2 229.8 115.5 220.1 117.7 203.1 119.9 202.9
-              122.1 207.5 124.4 213.1 126.6 217.1 128.8 215.4 131 217.8 133.3 223.8
-              135.5 236.7 137.7 246 140 256.6 142.2 264.7 144.4 271.2 146.6 275.5 148.9 279.8
-              151.1 283.7 153.3 285.4 155.6 285.4 157.8 284.8 160 284.8 162.2 285.8
-              164.5 285.2 166.7 283.9 168.9 282.8 171.1 281.7 173.4 280.7 175.6 281.5
-              177.8 281.1 180.1 279.4 182.3 277.9 184.5 277 186.7 276.8 189 277 191.2 275.7
-              193.4 273.6 195.6 271 197.9 269 200.1 269.1 202.3 268.8 204.6 263.7 206.8 262.2
-              209 259.4 211.2 255.9 213.5 257.2 215.7 252.9 217.9 245.1 220.1 241.5
-              222.4 236.9 224.6 236.1 226.8 234.6 229.1 228.3 231.3 222.7 233.5 217.6
-              235.7 215 238 215.8 240.2 213.9 242.4 207.9 244.6 206.1 246.9 204.7 249.1 204.2
-              251.3 213.7 253.6 221.7 255.8 229.9 258 238.5 260.2 247.5 262.5 255 264.7 263.4
-              266.9 271.8 269.1 276.4 271.4 279 273.6 282.4 275.8 282.8 278.1 285 280.3 286.7
-              282.5 287.6 284.7 287.8 287 288.6 289.2 287.8 291.4 287.8 293.6 287.3
-              295.9 285.4 298.1 283.5 300.3 284.3 302.6 282 304.8 281.5 307 280.5 309.2 279.8
-              311.5 277.9 313.7 277 315.9 274.2 318.2 272.3 320.4 270.8 322.6 267.5
-              324.8 266.2 327.1 263.5 329.3 259.1 331.5 258.1 333.7 255 336 251.8 338.2 248.6
-              340.4 242.5 342.7 238 344.9 237.8 347.1 232.4 349.3 231.1 351.6 226.8
-              353.8 218.2 356 215.4 358.2 214.8 360.5 211.8 362.7 211.5 364.9 208.5
-              367.2 204.7 369.4 209.2 371.6 212.8 373.8 220.2 376.1 230.5 378.3 240.8
-              380.5 246.4 382.7 253.8 385 261.7 387.2 267.7 389.4 275.5 391.7 277.7
-              393.9 279.8 396.1 280.2 398.3 281.1 400.6 281.5 402.8 282.2 405 283.3
-              407.2 281.8 409.5 281.5 411.7 281.3 413.9 280.3 416.2 281.1 418.4 280.3
-              420.6 278.1 422.8 277.2 425.1 276.1 427.3 274.9 429.5 275.9 431.7 271.9
-              434 270.5 436.2 270.1 438.4 267.8 440.7 265.6 442.9 266 445.1 263.9 447.3 261.1
-              449.6 260.6 451.8 255.7 454 254.4 456.2 253.8 458.5 249.2 460.7 247.3
-              462.9 242.1 465.2 238 467.4 237.4 469.6 233.9 471.8 228.8 474.1 224.7 476.3 218
-              478.5 214.6 480.8 213.9 483 213.7 485.2 211.8 487.4 211.3 489.7 205.1
-              491.9 207.4 494.1 215.6 496.3 221 498.6 229.8 500.8 239.3 503 244.7 505.3 255.3
-              507.5 263.9 509.7 269.1 511.9 274.6 514.2 277.5 516.4 281.5 518.6 283.5
-              520.8 284.1 523.1 284.8 525.3 284.8 527.5 284.3 529.8 284.5 532 283 534.2 282.2
-              536.4 281.8 538.7 280.9 540.9 279.2 543.1 278.3 545.3 274.6 547.6 273.1
-              549.8 272.9 552 269.3 554.3 266.2 556.5 263.4 558.7 261.1 560.9 259.4
-              563.2 257.4 565.4 252.2 567.6 246.7 569.8 243 572.1 240.2 574.3 238.2
-              576.5 232.7 578.8 226.4 581 222.1 583.2 218 585.4 213.1 587.7 211.5 589.9 209.2
-              592.1 206.6 594.3 206.1 596.6 205.9 598.8 209.6 601 214.1 603.3 225.5" />
-            <circle cx="249" cy="204.2" r="4.5" fill="#212529" />
-            <circle cx="366.9" cy="204.7" r="4.5" fill="#212529" />
-            <circle cx="490.2" cy="203.6" r="4.5" fill="#212529" />
-            <circle cx="595.9" cy="205.3" r="4.5" fill="#212529" />
-            <text x="62" y="322" text-anchor="middle">Año 0</text>
-            <text x="197.5" y="322" text-anchor="middle">10</text>
-            <text x="333" y="322" text-anchor="middle">20</text>
-            <text x="468.5" y="322" text-anchor="middle">30</text>
-            <text x="604" y="322" text-anchor="end">40</text>
+                M 62 293 64.3 293 66.5 291.9 68.8 291.2 71 290.4 73.3 289.9 75.6 289 77.8 287.7 80.1
+                286.8 82.3 285.9 84.6 284.8 86.8 283 89.1 280.7 91.4 278.7 93.6 276.2 95.9 273.6 98.1
+                270.4 100.4 268 102.7 263.7 104.9 259 107.2 255.6 109.4 249.8 111.7 244.9 113.9 239.1
+                116.2 235 118.5 230.3 120.7 227.6 123 224.5 125.2 222.7 127.5 221.6 129.8 221.8 132
+                222.3 134.3 222.9 136.5 224 138.8 224.5 141 226.1 143.3 226.1 145.6 228.1 147.8 229.9
+                150.1 235.5 152.3 241.1 154.6 247.3 156.9 254.7 159.1 262.1 161.4 267.7 163.6 271.1
+                165.9 273.1 168.1 277.6 170.4 280 172.7 282.1 174.9 282.7 177.2 284.8 179.4 285.6 181.7
+                286.5 184 286.3 186.2 286.1 188.5 286.3 190.7 286.8 193 287.7 195.2 289 197.5 288.6
+                199.8 288.8 202 288.1 204.3 288.3 206.5 287 208.8 287.7 211.1 287.2 213.3 285.6 215.6
+                284.5 217.8 283.9 220.1 283.4 222.3 280.5 224.6 278.5 226.9 275.3 229.1 272.4 231.4
+                269.1 233.6 265.7 235.9 260.3 238.2 255.6 240.4 251.8 242.7 244.2 244.9 236.1 247.2
+                231.9 249.4 222 251.7 218.2 254 213.1 256.2 210.2 258.5 207.7 260.7 204.8 263 202.3
+                265.3 202.1 267.5 202.1 269.8 201.6 272 202.5 274.3 203.2 276.5 203.4 278.8 205 281.1
+                207.5 283.3 213.3 285.6 218.9 287.8 229 290.1 237.3 292.4 244.7 294.6 251.2 296.9 259
+                299.1 265.5 301.4 270 303.6 275.1 305.9 278 308.2 280.3 310.4 281.8 312.7 282.3 314.9
+                283.6 317.2 284.1 319.5 284.3 321.7 283.9 324 285.2 326.2 286.8 328.5 287 330.7 289.5
+                333 289 335.3 289.7 337.5 288.1 339.8 287.7 342 287.2 344.3 287.2 346.6 287 348.8 287.2
+                351.1 286.5 353.3 285.2 355.6 284.1 357.8 282.5 360.1 281.6 362.4 279.2 364.6 276.7
+                366.9 274.4 369.1 271.1 371.4 268.2 373.7 263 375.9 260.8 378.2 255 380.4 250.9 382.7
+                245.6 384.9 240.8 387.2 235 389.5 229 391.7 224.9 394 220.9 396.2 216.9 398.5 214 400.8
+                212.6 403 212.6 405.3 211.7 407.5 210.6 409.8 211.5 412 212 414.3 212 416.6 213.1 418.8
+                215.8 421.1 219.6 423.3 225.4 425.6 229.6 427.9 235.9 430.1 242.2 432.4 251.4 434.6 259
+                436.9 265 439.1 268.2 441.4 272.9 443.7 278 445.9 280.7 448.2 281.6 450.4 283.6 452.7
+                284.3 455 286.8 457.2 286.3 459.5 286.8 461.7 287.2 464 287.9 466.2 287.9 468.5 288.6
+                470.8 289.5 473 290.6 475.3 290.6 477.5 290.6 479.8 290.6 482.1 290.8 484.3 291.5 486.6
+                291.5 488.8 291.7 491.1 289.7 493.3 289.2 495.6 288.8 497.9 287 500.1 286.1 502.4 284.5
+                504.6 282.5 506.9 280.5 509.2 277.8 511.4 275.3 513.7 272.7 515.9 268.6 518.2 264.8
+                520.4 260.8 522.7 256.5 525 250.5 527.2 244.7 529.5 236.4 531.7 228.1 534 221.6 536.3
+                212.6 538.5 208.1 540.8 203.2 543 201.4 545.3 200.1 547.5 199 549.8 198.5 552.1 198.5
+                554.3 199.4 556.6 200.3 558.8 201 561.1 202.1 563.4 203.2 565.6 205 567.9 209 570.1 214
+                572.4 223.2 574.6 233.2 576.9 244 579.2 252.9 581.4 260.8 583.7 268.8 585.9 274.7 588.2
+                278.9 590.4 282.1 592.7 283 595 283.6 597.2 285.2 599.5 285.9 601.7 285.9 604 285.4" />
+            <circle cx="97.7" cy="72.1" r="4.5" fill="#212529" />
+            <circle cx="233.2" cy="59.5" r="4.5" fill="#212529" />
+            <circle cx="365.5" cy="66.5" r="4.5" fill="#212529" />
+            <circle cx="506" cy="42.5" r="4.5" fill="#212529" />
+            <circle cx="126.6" cy="220.9" r="4.5" fill="#212529" />
+            <circle cx="265.7" cy="201.6" r="4.5" fill="#212529" />
+            <circle cx="407.1" cy="210.6" r="4.5" fill="#212529" />
+            <circle cx="550.7" cy="197.8" r="4.5" fill="#212529" />
+            <text x="62" y="322" text-anchor="middle">Minuto 0</text>
+            <text x="197.5" y="322" text-anchor="middle">5</text>
+            <text x="333" y="322" text-anchor="middle">10</text>
+            <text x="468.5" y="322" text-anchor="middle">15</text>
+            <text x="604" y="322" text-anchor="end">20</text>
           </svg>
           <figcaption>
-            Figura 2: 40 años en el valle. Los puntos son los picos de la tabla.
+            Figura 4: 20 minutos en el valle. Los puntos son los picos de la tabla.
           </figcaption>
         </figure>
         <p>
-          De un pico a otro pasan en las liebres de 8 a 10 años, unos 9 en promedio. Los linces las
-          siguen unos 4 o 5 años más tarde.
+          De un pico a otro pasan en las liebres unos cinco minutos. Los linces las siguen entre uno
+          y un minuto y medio más tarde.
         </p>
         <p>
-          El número de liebres oscila entre unas 600 y 3200, es decir, se multiplica por más de
-          cinco. En los linces son de 70 a 530: se multiplica por más de siete.
+          Después del primer pico, el número de liebres oscila entre 305 y 2034, es decir, se
+          multiplica por más de seis. En los linces son de 45 a 465: se multiplica por más de diez.
         </p>
         <p class="key">
           Los números de depredadores y presas suben y bajan con regularidad. El depredador sigue a
@@ -479,11 +861,12 @@
       </details>
     </section>
 
-    <h3 id="feedback">4 ¿Por qué suben y bajan los números?</h3>
+    <h3 id="feedback">5 ¿Por qué suben y bajan los números?</h3>
     <p>
-      Liebres y linces se influyen mutuamente. Esto se puede dibujar con flechas y signos. Un
-      <strong>más</strong> significa: cuanto más, más, y cuanto menos, menos. Un
-      <strong>menos</strong> significa: cuanto más, menos, y cuanto menos, más.
+      En las reglas del capítulo 1 no aparecen subidas ni bajadas. Surgen porque liebres y linces se
+      influyen mutuamente. Esto se puede dibujar con flechas y signos. Un <strong>más</strong>
+      significa: cuanto más, más, y cuanto menos, menos. Un <strong>menos</strong> significa: cuanto
+      más, menos, y cuanto menos, más.
     </p>
 
     <section class="task" id="task-3">
@@ -497,7 +880,10 @@
           Seguir las flechas una vuelta completa: ¿qué provocan al final más liebres en las propias
           liebres?
         </li>
-        <li>¿Por qué los números no se estabilizan sin más?</li>
+        <li>
+          ¿Por qué los números no se estabilizan sin más? Para responder, buscar en el capítulo 1
+          cuánto sobrevive un lince hambriento y cuándo tienen crías los linces jóvenes.
+        </li>
       </ol>
       <details>
         <summary>Solución</summary>
@@ -523,7 +909,7 @@
             <text x="310" y="160" text-anchor="middle">más enemigos</text>
             </g>
           </svg>
-          <figcaption>Figura 3: Cómo se influyen liebres y linces.</figcaption>
+          <figcaption>Figura 5: Cómo se influyen liebres y linces.</figcaption>
         </figure>
         <ol class="questions">
           <li>
@@ -535,17 +921,17 @@
             mismo. Eso se llama <strong>retroalimentación negativa</strong>.
           </li>
           <li>
-            La retroalimentación actúa con retraso. Una hembra de lince está preñada 63 días, y sus
-            crías no tienen descendencia hasta después de un año, más o menos. Por eso sigue
-            habiendo cada vez más linces durante mucho tiempo, aunque las liebres ya disminuyan. A
-            la inversa, pasa tiempo hasta que han muerto de hambre suficientes linces. Así, ambas
-            especies se pasan de la raya una y otra vez.
+            La retroalimentación actúa con retraso. Una hembra de lince está preñada 6 s, y sus
+            crías no son adultas hasta los 14 s. Por eso sigue habiendo cada vez más linces durante
+            un tiempo, aunque las liebres ya disminuyan. A la inversa, un lince hambriento vive
+            todavía hasta 80 s y atrapa cada liebre que encuentra. Así, ambas especies se pasan de
+            la raya una y otra vez.
           </li>
         </ol>
       </details>
     </section>
 
-    <h3 id="phases">5 El diagrama de fases</h3>
+    <h3 id="phases">6 El diagrama de fases</h3>
     <p>
       En el <strong>diagrama de fases</strong>, el número de liebres va hacia la derecha y el de
       linces hacia arriba. Cada punto de la línea es un momento. El tiempo mismo no está en ningún
@@ -556,10 +942,10 @@
       <h4>Experimento 3: En círculo</h4>
       <p>
         <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y «Diagrama de fases» y
-        elegir la velocidad 240.
+        elegir la velocidad 10×.
       </p>
       <ol>
-        <li>Observar cómo se mueve el punto hasta el año 25, aproximadamente.</li>
+        <li>Observar cómo se mueve el punto hasta el minuto 20, aproximadamente.</li>
         <li>Copiar la línea y dibujar flechas que indiquen en qué dirección se mueve el punto.</li>
         <li>
           Dividir la línea en cuatro tramos: ¿las liebres aumentan o disminuyen? ¿Y los linces?
@@ -574,61 +960,69 @@
         <summary>Resultado</summary>
         <figure>
           <svg viewBox="0 0 620 370" role="img" aria-label="
-            Diagrama de fases: liebres hacia la derecha, linces hacia arriba. La línea forma
-            dos bucles casi iguales en sentido contrario a las agujas del reloj. Abajo está A,
-            a la derecha B, arriba C y a la izquierda D.">
+            Diagrama de fases: hacia la derecha las liebres, hacia arriba los linces. La línea
+            forma tres bucles en sentido contrario a las agujas del reloj. Abajo está A, a la
+            derecha B, arriba C y a la izquierda D.">
             <path class="grid" d="
-              M 220.6 38 V 318 M 369.1 38 V 318 M 517.7 38 V 318 M 72 224.7 H 592 M 72 131.3 H
-              592
-              M 72 38 H 592" />
+              M 202 38 V 318 M 332 38 V 318 M 462 38 V 318 M 592 38 V 318
+              M 72 262 H 592 M 72 206 H 592 M 72 150 H 592
+              M 72 94 H 592 M 72 38 H 592" />
             <path class="axis" d="M 72 38 V 318 H 592" />
             <text x="72" y="338" text-anchor="middle">0</text>
-            <text x="220.6" y="338" text-anchor="middle">1000</text>
-            <text x="369.1" y="338" text-anchor="middle">2000</text>
-            <text x="517.7" y="338" text-anchor="middle">3000</text>
+            <text x="202" y="338" text-anchor="middle">500</text>
+            <text x="332" y="338" text-anchor="middle">1000</text>
+            <text x="462" y="338" text-anchor="middle">1500</text>
+            <text x="592" y="338" text-anchor="end">2000</text>
             <text x="64" y="323" text-anchor="end">0</text>
-            <text x="64" y="229.7" text-anchor="end">200</text>
-            <text x="64" y="136.3" text-anchor="end">400</text>
-            <text x="64" y="43" text-anchor="end">600</text>
+            <text x="64" y="267" text-anchor="end">100</text>
+            <text x="64" y="211" text-anchor="end">200</text>
+            <text x="64" y="155" text-anchor="end">300</text>
+            <text x="64" y="99" text-anchor="end">400</text>
+            <text x="64" y="43" text-anchor="end">500</text>
             <text x="592" y="360" text-anchor="end">Liebres</text>
             <text x="10" y="24">Linces</text>
             <path class="curve" d="
-              M 170.3 190.7 170.3 206.7 171.8 221.1 174.9 234.1 180.3 245.4 187 254.6
-              195.1 261.9 205 267.1 217.6 271.1 232.1 274.4 248.4 276.9 266.5 278.8
-              287.6 280.5 311.5 281.5 338.5 281.9 366.9 281.6 394.4 280.6 420.3 279.2
-              443.2 277.6 462.4 275.6 479.6 273.5 492.1 271.2 500.4 269.3 504.5 267.2
-              505.1 265.1 503.6 262.6 502.9 259.9 503 256.9 502.6 253.4 500.5 249.7
-              497.5 245.6 495 241.4 494.2 236.8 494.1 231.6 491.1 226.5 485 221.5 479.5 216.2
-              474.8 210.6 472.9 204.7 470.4 198 466.7 190.5 460.9 183.4 454.1 176.3 447 168.7
-              438.2 161.4 426.4 153.8 412.4 145.6 397.3 137.6 380.8 130 365 122.3 347.7 115.1
-              329.5 108.1 309.9 101.7 291 95.6 272.8 91.1 255.3 88.7 239.6 87.6 225.2 89.1
-              213.7 93.9 204.9 101.7 196.9 112.9 191.1 126.8 186.7 142.3 184.1 158.9
-              183.1 175.6 183.3 191.9 185.5 207.1 189.4 220.2 195 232.2 203 242.2 213.3 250.1
-              225.3 256.4 238.6 260.9 253.1 263.8 269.6 265.9 288.9 267 310.1 267.7 332.1 268
-              355.2 268 379.1 267.7 402.5 267.3 424.6 266.6 445.2 265.3 462.7 264 476.8 262.4
-              487.6 260.6 494.8 258.7 498.5 257 500.9 254.6 504 251.7 503.7 249.2 502.3 246.6
-              500.2 243.8 497 240.6 495.8 237.6 494.4 234.2 492.3 231.2 489.9 228.1
-              489.1 224.8 487.7 220.7 486.3 216.7 485 212.8 484.4 208.5 482 203.6 479.1 198.5
-              474.7 192.9 468.5 186.5 462.1 180.5 454.1 174.7 444.6 167.7 433.8 160.5
-              421.8 152.9 408.2 144.8 392.6 136.3 376.6 128.1 360 120.2 343.3 113 324.7 106.7
-              304.3 101.3 284.9 96.3 266.3 91.9 249.9 89.3 234.2 89.2 219.9 90.9 207.1 95.2
-              196.6 102.4 188.9 112.5 182.2 125.7 178.3 142 177.4 158.9 177.5 175.4
-              179.7 192.1" />
-            <path fill="#1f5a45" d="M 424.4 278.9 L 409.1 285.9 L 408.4 273.8 Z" />
-            <path fill="#1f5a45" d="M 467.9 192.6 L 479.7 204.5 L 468.5 209.3 Z" />
-            <path fill="#1f5a45" d="M 263.9 89.3 L 280.5 86.4 L 278.1 98.4 Z" />
-            <path fill="#1f5a45" d="M 192.7 228.6 L 181.3 216.2 L 192.7 211.8 Z" />
-            <text x="415.4" y="309.5" class="letter" text-anchor="middle"
+                M 185 278.6 190.4 279.2 197.1 279.7 203.7 281.3 211 282.6 222.2 283.7 237.4 284.2 255.7
+                284.2 275.9 283.5 296.4 282.7 319 282.2 343 281.3 366.4 279.6 388.9 277.7 406 275.4
+                421.5 272.2 438.7 268.9 456 264.4 472.3 258.1 486 251.4 496.2 243.5 500.9 234.7 501.1
+                225.1 498.1 214.2 487.7 202.2 471 187.9 451.4 173.2 425.8 156.6 398.2 139.4 371.1 123.7
+                344.5 109.4 320.8 97.8 297.6 89 275.3 81.5 254.8 76.1 236.3 72.1 221.2 69.4 209.1 68.3
+                199.1 68.9 191.4 69.5 185.1 71.1 180.2 73.5 176.2 78.4 172.7 86.4 169.6 98.6 166.8 115.5
+                164.4 134.6 163.3 154.5 162.6 173.9 163.3 192.1 164.8 208.2 168.4 223.8 171.6 237.4
+                174.4 248.3 176.6 256.9 175.5 262.5 174.1 266.7 173.3 269.6 174 271.3 177.9 272.6 183.1
+                273.6 189.6 274.6 198.1 276.5 207.9 278.7 220.5 281.5 234.2 284 248.3 284.9 262.8 285.1
+                276 284.2 291.5 282.9 310 281.8 329 281.1 349.4 280.6 371.2 279.6 390.4 278.1 407.9
+                275.7 424.8 272.7 439.2 269.6 451.9 265.3 462.2 261.1 467.9 255.3 470.2 248.3 469.9
+                240.5 466.1 231.4 459.6 222.2 449.6 211.9 436.1 201.2 420.7 189.4 404.7 177 386.3 163.7
+                366.7 150.4 343.8 138.3 319.1 126.4 295.4 115.5 273.5 107.2 254.8 100.5 238.9 95.7 224.8
+                93.4 213.1 91.9 202.9 91.7 194.4 91.6 187.8 92.4 182.1 94.9 176.6 98.4 172 104.8 168.5
+                114.1 165.7 125.7 164.3 139.1 163.8 154.3 163.6 172.1 163.8 190.3 164.7 207.1 165.2
+                222.2 165.2 234.7 165.1 245.6 165.1 254.5 165.5 262.4 167.1 267.7 168.8 271.4 170 274.7
+                171.4 277.1 176.2 279 183.7 280.3 195.1 281.3 209.3 282.4 223.3 283.6 238.5 285.1 257
+                286.3 276.5 287.7 297.7 288.8 323.6 289.3 349.9 290.1 377.5 290.7 406.6 291.2 434.6
+                291.3 463.4 290.2 492.6 288.5 519.2 286.2 544 283.5 562.1 281 574.6 277.7 585.6 273.6
+                591.7 269.1 593.4 263.9 595 258 592.3 251.4 587.2 243.8 581.3 235 570.3 225.5 553.6
+                214.6 535.1 202.1 510.6 187.9 481.7 171.3 450 153.8 414.3 134.5 377.9 116.2 343.8 100.2
+                312.2 85.9 283.8 75.7 259.6 68.5 239.3 63.4 222.3 61.1 208.4 60.1 197.6 60.5 188.9 61.8
+                181.9 63.9 176.7 66.1 172.6 68.5 169.7 72.6 167.3 78.7 166.2 88.8 165.3 104.3 164.2
+                123.9 163.7 146.9 162.6 170.5 161.3 193.2 160.6 213.5 160.2 230.8 161.3 245.9 164.3
+                256.8 168.9 264.3" />
+            <path fill="#1f5a45" d="M 305.7 289.1 L 290.5 294.6 L 290.9 282.6 Z" />
+            <path fill="#1f5a45" d="M 582.8 237.1 L 596.1 246.4 L 586 253 Z" />
+            <path fill="#1f5a45" d="M 276.2 73.3 L 292.4 72.2 L 288.6 83.6 Z" />
+            <path fill="#1f5a45" d="M 164.9 112.3 L 159.7 97 L 171.7 97.6 Z" />
+            <text x="300" y="309" class="letter" text-anchor="middle"
                   style="font-size: 20px">A</text>
-            <text x="497.5" y="200.8" class="letter" text-anchor="middle"
+            <text x="572" y="250" class="letter" text-anchor="middle"
                   style="font-size: 20px">B</text>
-            <text x="278.8" y="77.1" class="letter" text-anchor="middle"
+            <text x="330" y="62" class="letter" text-anchor="middle"
                   style="font-size: 20px">C</text>
-            <text x="149.4" y="226.2" class="letter" text-anchor="middle"
+            <text x="108" y="190" class="letter" text-anchor="middle"
                   style="font-size: 20px">D</text>
           </svg>
           <figcaption>
-            Figura 4: Los años 15 a 33 en el diagrama de fases, promediados por año.
+            Figura 6: Los minutos 4:30 a 19:30 en el diagrama de fases, promediados en 20 s cada
+            vez.
           </figcaption>
         </figure>
         <p>El punto se mueve en sentido contrario a las agujas del reloj.</p>
@@ -646,13 +1040,13 @@
               <td>A (abajo)</td>
               <td>aumentan</td>
               <td>son pocos</td>
-              <td>Apenas hay enemigos.</td>
+              <td>Apenas hay enemigos y hay mucha hierba.</td>
             </tr>
             <tr>
               <td>B (derecha)</td>
               <td>son muchas</td>
               <td>aumentan</td>
-              <td>Los linces encuentran mucho alimento y tienen muchas crías.</td>
+              <td>Los linces están saciados y tienen muchas crías.</td>
             </tr>
             <tr>
               <td>C (arriba)</td>
@@ -664,15 +1058,17 @@
               <td>D (izquierda)</td>
               <td>son pocas</td>
               <td>disminuyen</td>
-              <td>Los linces encuentran demasiado poco y mueren de hambre.</td>
+              <td>Los linces hambrientos no tienen crías, y muchos mueren de hambre.</td>
             </tr>
           </tbody>
         </table>
-        <p>Después de unos nueve años, el punto está casi donde estaba. La línea forma un bucle.</p>
+        <p>
+          Después de unos cinco minutos, el punto está casi donde estaba. La línea forma un bucle.
+        </p>
       </details>
     </section>
 
-    <h3 id="furs">6 Liebre y lince en Canadá</h3>
+    <h3 id="furs">7 Liebre y lince en Canadá</h3>
     <p>
       También en la naturaleza suben y bajan las liebres y los linces. Lo muestran los libros de la
       Compañía de la Bahía de Hudson. Esta compañía compraba pieles a los tramperos y anotaba
@@ -753,14 +1149,14 @@
           <text x="490" y="128.4">Linces</text>
         </svg>
         <figcaption>
-          Figura 5: Pieles que recibió la Compañía de la Bahía de Hudson de 1900 a 1920.
+          Figura 7: Pieles que recibió la Compañía de la Bahía de Hudson de 1900 a 1920.
         </figcaption>
       </figure>
       <ol class="questions">
         <li>¿En qué años hubo más pieles de liebre y en cuáles más de lince?</li>
         <li>
           ¿Cuánto dura el período y cuánto más tarde siguen los linces? Comparar con el experimento
-          2.
+          2: ¿qué parte del período es en cada caso?
         </li>
         <li>Las pieles no son animales vivos. ¿De qué más puede depender el número de pieles?</li>
       </ol>
@@ -769,9 +1165,11 @@
         <ol class="questions">
           <li>Liebres: 1903 y 1913. Linces: 1904 y 1915.</li>
           <li>
-            De un pico a otro pasan de 10 a 11 años, y los linces siguen después de 1 o 2 años. En
-            la simulación el período dura más o menos lo mismo. Pero el retraso, de 4 a 5 años, es
-            mucho mayor. Aquí el modelo no coincide con la naturaleza.
+            De un pico a otro pasan de 10 a 11 años, y los linces siguen después de 1 o 2 años, es
+            decir, después de entre una décima y una quinta parte del período. En la simulación todo
+            dura solo minutos, porque allí el tiempo corre a cámara rápida. Los linces siguen
+            después de algo más de un cuarto del período, o sea, un poco más tarde que en la
+            naturaleza.
           </li>
           <li>
             Por ejemplo, de cuántos tramperos había y de cuánto dinero daba una piel. Además, los
@@ -785,7 +1183,7 @@
 
     <h2>Parte 3: las leyes de Volterra</h2>
 
-    <h3 id="rules">7 Tres leyes</h3>
+    <h3 id="rules">8 Tres leyes</h3>
     <p>
       En 1926, el matemático Vito Volterra describió al depredador y a la presa con dos ecuaciones.
       De ellas se deducen tres leyes:
@@ -814,28 +1212,28 @@
       <h4>Experimento 4: Medias</h4>
       <p>
         <strong>Montaje:</strong> Abrir una hoja de cálculo. Restablecer. Pulsar «Mostrar curvas» y
-        elegir la velocidad 240.
+        elegir la velocidad 10×.
       </p>
       <ol>
-        <li>Esperar hasta que empiece el año 81 (algo más de dos minutos) y pulsar «Pausa».</li>
+        <li>Esperar hasta que hayan pasado 25 minutos (dos minutos y medio) y pulsar «Pausa».</li>
         <li>
-          Pulsar «Copiar mediciones» y pegarlas en la hoja de cálculo. Hay tres columnas: año,
-          liebres, linces. Si todo aparece en una sola columna, ayuda «Texto en columnas» con el
-          punto y coma como separador.
+          Pulsar «Copiar mediciones» y pegarlas en la hoja de cálculo. Hay tres columnas: tiempo en
+          segundos, liebres, linces. Si todo aparece en una sola columna, ayuda «Texto en columnas»
+          con el punto y coma como separador.
         </li>
         <li>
-          Calcular las medias de las liebres y de los linces del año 10 al 40 (filas 367 a 1462) y
-          después del año 50 al 80 (filas 1827 a 2922).
+          Calcular las medias de las liebres y de los linces del minuto 5 al 25 (filas 302 a 1502).
         </li>
         <li>
-          Poner «Liebres al inicio» en 1000 y «Linces al inicio» en 50. Pulsar «Reiniciar», dejar
-          correr hasta el año 41 y calcular de nuevo las medias del año 10 al 40.
+          Poner «Liebres al inicio» en 640 y «Linces al inicio» en 80. Pulsar «Reiniciar», dejar
+          correr hasta el minuto 25 y calcular de nuevo las medias. Hacer lo mismo con 1000 liebres
+          y 20 linces.
         </li>
       </ol>
       <ol class="questions">
         <li>¿Cuánto se diferencian las tres medias?</li>
         <li>¿Encaja con la segunda ley?</li>
-        <li>¿Por qué el cálculo no empieza hasta el año 10?</li>
+        <li>¿Por qué el cálculo no empieza hasta el minuto 5?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
@@ -843,54 +1241,248 @@
           <thead>
             <tr>
               <th scope="col">Animales al inicio</th>
-              <th scope="col">Años</th>
-              <th scope="col">Media de las liebres</th>
-              <th scope="col">Media de los linces</th>
+              <th scope="col">Liebres, primera serie</th>
+              <th scope="col">Linces, primera serie</th>
+              <th scope="col">Liebres, 20 series</th>
+              <th scope="col">Linces, 20 series</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>2000 liebres, 100 linces</td><td>10 a 40</td><td>1934</td><td>267</td></tr>
-            <tr><td>2000 liebres, 100 linces</td><td>50 a 80</td><td>1958</td><td>236</td></tr>
-            <tr><td>1000 liebres, 50 linces</td><td>10 a 40</td><td>2020</td><td>237</td></tr>
+            <tr><td>320 liebres, 40 linces</td><td>842</td><td>199</td><td>869</td><td>177</td></tr>
+            <tr><td>640 liebres, 80 linces</td><td>848</td><td>188</td><td>861</td><td>185</td></tr>
+            <tr>
+              <td>1000 liebres, 20 linces</td>
+              <td>839</td>
+              <td>187</td>
+              <td>843</td>
+              <td>182</td>
+            </tr>
           </tbody>
         </table>
         <p>
-          Las medias se diferencian como máximo en un 5&nbsp;% en las liebres y en un 13&nbsp;% en
-          los linces. Es poco, porque los números mismos varían muchísimo más.
+          En la primera serie, las medias se diferencian en un 1&nbsp;% en las liebres y en un
+          6&nbsp;% en los linces. Tampoco en la media de 20 series importa apenas el inicio. Esto
+          encaja bien con la segunda ley.
         </p>
         <p>
-          Esto encaja bien con la segunda ley. Las medias no son exactamente iguales porque en el
-          valle interviene el azar y porque 30 años no son un número entero de períodos.
+          Las medias no son exactamente iguales, porque en el valle interviene el azar. En las 20
+          series de la primera fila, la media de las liebres estaba entre 645 y 1071. Es decir,
+          tampoco 20 minutos son todavía mucho tiempo.
         </p>
-        <p>En los primeros años todavía influye el inicio.</p>
+        <p>
+          En los primeros minutos todavía influye el inicio: con 1000 liebres y 20 linces, después
+          de 41 segundos hay casi 3000 liebres en el valle.
+        </p>
       </details>
     </section>
 
-    <h3 id="trapping">8 Intervenciones humanas</h3>
+    <h3 id="storm">9 Una tormenta</h3>
     <p>
-      El control «Intervención: caza con trampas» coloca trampas que afectan por igual a liebres y
-      linces. «31&nbsp;% al año» significa: de 100 animales que de otro modo sobrevivirían al año,
-      31 caen en una trampa.
+      El botón con el rayo provoca una tormenta. En cinco segundos, los rayos matan a la mitad de
+      las liebres y a la mitad de los linces. A qué animales alcanzan, lo decide el azar. Ambas
+      especies se reducen, pues, en la misma proporción, como en la tercera ley, pero una sola vez.
     </p>
 
     <section class="experiment" id="experiment-5">
-      <h4>Experimento 5: Caza con trampas</h4>
+      <h4>Experimento 5: Rayos</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 240.
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
       </p>
       <ol>
         <li>
-          Poner «Intervención: caza con trampas» en el 17&nbsp;%. Con las teclas de flecha es más
-          preciso. Pulsar «Reiniciar» y dejar correr hasta el año 41.
+          Pulsar «Pausa» poco después del minuto 10. Las liebres están aumentando. Anotar cuántas
+          liebres y cuántos linces hay.
         </li>
         <li>
-          Calcular las medias del año 10 al 40 como en el experimento 4 o estimarlas en las curvas.
+          Elegir la velocidad 1× y provocar la tormenta. El tiempo vuelve entonces a correr. Contar
+          otra vez después de cinco segundos.
         </li>
-        <li>Hacer lo mismo con el 31&nbsp;% y con el 52&nbsp;%.</li>
+        <li>
+          Dejar correr a la velocidad 5× hasta el minuto 16. Leer en las curvas cuándo hay otra vez
+          tantas liebres y tantos linces como antes de la tormenta.
+        </li>
+      </ol>
+      <ol class="questions">
+        <li>¿Qué especie alcanza primero su número anterior?</li>
+        <li>
+          ¿Por qué? Para responder, buscar en el capítulo 1 cómo se multiplican ambas especies.
+        </li>
+        <li>
+          ¿Tiene una tormenta siempre el mismo efecto? Probar otra vez en otro momento, por ejemplo,
+          cuando las liebres están disminuyendo.
+        </li>
+      </ol>
+      <details>
+        <summary>Resultado</summary>
+        <p>
+          Los números dependen un poco de cuándo empieza exactamente la tormenta. Aquí empezó
+          después de 10:06 minutos:
+        </p>
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Liebres</th><th scope="col">Linces</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">antes de la tormenta</th><td>725</td><td>56</td></tr>
+            <tr><th scope="row">después de cinco segundos</th><td>441</td><td>32</td></tr>
+            <tr>
+              <th scope="row">otra vez tantos como antes</th>
+              <td>después de 30 s</td>
+              <td>después de 88 s</td>
+            </tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 330" role="img" aria-label="
+            Dos diagramas, uno encima del otro, minutos 8 a 16 con y sin tormenta. Después de la
+            tormenta del minuto 10, el número de liebres vuelve a subir enseguida; el de linces,
+            mucho más tarde.">
+            <path class="grid" d="M 62 90 H 604 M 62 34 H 604" />
+            <path class="axis" d="M 62 34 V 146 H 604" />
+            <text x="54" y="151" text-anchor="end">0</text>
+            <text x="54" y="95" text-anchor="end">1000</text>
+            <text x="54" y="39" text-anchor="end">2000</text>
+            <circle cx="76" cy="21" r="5" fill="#257de0" />
+            <text x="87" y="26">Liebres</text>
+            <path class="curve hares compared" d="
+                M 62 123.7 66.5 124.2 71 124.8 75.6 125.2 80.1 125.8 84.6 126.1 89.1 126.5 93.6 126.8
+                98.1 126.3 102.7 126.3 107.2 126.3 111.7 125.3 116.2 125.4 120.7 123.3 125.2 123 129.8
+                123.9 134.3 123 138.8 123.5 143.3 124.4 147.8 124.8 152.3 124 156.9 123.7 161.4 122.8
+                165.9 121.4 170.4 119.9 174.9 120.4 179.4 117 184 116.1 188.5 113 193 109 197.5 108.4
+                202 105.8 206.5 103 211.1 100.3 215.6 97.8 220.1 96.3 224.6 92.1 229.1 87.4 233.6 84.2
+                238.2 81.3 242.7 77 247.2 73.8 251.7 70.7 256.2 68.4 260.7 66 265.3 63.6 269.8 61.6
+                274.3 60.2 278.8 58.5 283.3 59.8 287.8 60.8 292.4 60.5 296.9 61.2 301.4 61.7 305.9 65
+                310.4 67.7 314.9 70.5 319.5 73.4 324 75.1 328.5 77.8 333 82 337.5 86 342 90.7 346.6 95.2
+                351.1 99.5 355.6 103.1 360.1 106.7 364.6 109.4 369.1 111.2 373.7 113.8 378.2 115.9 382.7
+                118.1 387.2 119.3 391.7 120.4 396.2 121.3 400.8 122.5 405.3 123.4 409.8 124.1 414.3
+                125.1 418.8 125.7 423.3 125.8 427.9 126.1 432.4 126.4 436.9 126.3 441.4 126 445.9 126.4
+                450.4 126.2 455 126.6 459.5 125.8 464 125.3 468.5 126 473 126.6 477.5 126.3 482.1 125.5
+                486.6 125.7 491.1 124.4 495.6 125.3 500.1 124.5 504.6 124.7 509.2 124.5 513.7 123.3
+                518.2 118.9 522.7 118.6 527.2 114.8 531.7 113 536.3 110.2 540.8 107.9 545.3 105.5 549.8
+                99.7 554.3 95.9 558.8 92.6 563.4 87.9 567.9 82.2 572.4 76.7 576.9 73.5 581.4 67.2 585.9
+                64 590.4 58.5 595 51.9 599.5 47.5 604 43.2" />
+            <path class="curve hares" d="
+                M 62 123.7 66.5 124.2 71 124.8 75.6 125.2 80.1 125.8 84.6 126.1 89.1 126.5 93.6 126.8
+                98.1 126.3 102.7 126.3 107.2 126.3 111.7 125.3 116.2 125.4 120.7 123.3 125.2 123 129.8
+                123.9 134.3 123 138.8 123.5 143.3 124.4 147.8 124.8 152.3 124 156.9 123.7 161.4 122.8
+                165.9 121.4 170.4 119.9 174.9 120.4 179.4 117 184 116.1 188.5 113 193 109 197.5 108.4
+                202 105.8 206.5 107.8 211.1 121.4 215.6 119.9 220.1 119.1 224.6 117.8 229.1 115.8 233.6
+                109.7 238.2 104 242.7 101.9 247.2 96.8 251.7 93.4 256.2 87.8 260.7 83.8 265.3 76.8 269.8
+                72.5 274.3 69.4 278.8 65.9 283.3 61.7 287.8 58.8 292.4 53.2 296.9 51 301.4 46.3 305.9
+                44.1 310.4 42 314.9 40.3 319.5 38.8 324 38.5 328.5 37.7 333 36.6 337.5 35.1 342 35.9
+                346.6 38.1 351.1 38.4 355.6 39.5 360.1 41.3 364.6 43.6 369.1 48.6 373.7 50.1 378.2 54.9
+                382.7 59.1 387.2 61.4 391.7 66.3 396.2 70.1 400.8 73.5 405.3 78.6 409.8 84.7 414.3 89.3
+                418.8 94 423.3 97.7 427.9 101.5 432.4 105.3 436.9 108.7 441.4 111.2 445.9 113.6 450.4
+                116.1 455 117.8 459.5 119.6 464 121.2 468.5 122.5 473 123.7 477.5 124.2 482.1 124.8
+                486.6 124.6 491.1 125 495.6 125.2 500.1 125.8 504.6 126.5 509.2 126.5 513.7 126.9 518.2
+                127.4 522.7 127.9 527.2 127.6 531.7 128 536.3 128.1 540.8 128.1 545.3 126.7 549.8 126.3
+                554.3 125.8 558.8 125.7 563.4 123.8 567.9 124.7 572.4 123.5 576.9 123 581.4 122.5 585.9
+                119.7 590.4 117.2 595 118.1 599.5 116.1 604 113.8" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
+            <path class="axis" d="M 62 190 V 302 H 604" />
+            <text x="54" y="307" text-anchor="end">0</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
+            <circle cx="76" cy="177" r="5" fill="#e0590f" />
+            <text x="87" y="182">Linces</text>
+            <path class="curve lynxes compared" d="
+                M 62 205 66.5 206.4 71 211.1 75.6 215.8 80.1 221.1 84.6 229 89.1 236.1 93.6 242.9 98.1
+                248 102.7 253.4 107.2 259 111.7 264.1 116.2 267.5 120.7 272.9 125.2 275.6 129.8 278
+                134.3 280 138.8 281.4 143.3 282.3 147.8 282.7 152.3 283.6 156.9 284.5 161.4 283.6 165.9
+                284.8 170.4 283.9 174.9 285.2 179.4 285.9 184 287.4 188.5 287.2 193 289.5 197.5 289 202
+                289.5 206.5 288.6 211.1 288.1 215.6 287.9 220.1 287.2 224.6 287.4 229.1 287.2 233.6
+                286.8 238.2 287.4 242.7 286.5 247.2 285.2 251.7 284.8 256.2 283 260.7 282.3 265.3 281.6
+                269.8 280.5 274.3 277.6 278.8 276.9 283.3 274 287.8 271.1 292.4 268.2 296.9 264.6 301.4
+                261.9 305.9 259.7 310.4 255 314.9 251.8 319.5 247.6 324 242.9 328.5 240.2 333 235 337.5
+                229.9 342 226.3 346.6 222.9 351.1 220.9 355.6 216.9 360.1 213.5 364.6 213.7 369.1 212
+                373.7 212.2 378.2 211.7 382.7 210.6 387.2 210.6 391.7 212 396.2 211.5 400.8 212 405.3
+                212.6 409.8 214.9 414.3 216.9 418.8 220.7 423.3 225.4 427.9 227.9 432.4 234.1 436.9
+                239.1 441.4 243.3 445.9 251.4 450.4 258.5 455 263.7 459.5 265.7 464 268.8 468.5 272.9
+                473 277.4 477.5 280 482.1 280.7 486.6 281.8 491.1 283.6 495.6 284.3 500.1 286.1 504.6
+                286.5 509.2 286.3 513.7 286.8 518.2 287.2 522.7 287.7 527.2 288.3 531.7 288.1 536.3
+                288.6 540.8 289.2 545.3 290.1 549.8 289.7 554.3 290.4 558.8 290.6 563.4 290.6 567.9
+                290.8 572.4 291 576.9 291.9 581.4 291.5 585.9 291.7 590.4 290.8 595 289.2 599.5 289.2
+                604 288.8" />
+            <path class="curve lynxes" d="
+                M 62 205 66.5 206.4 71 211.1 75.6 215.8 80.1 221.1 84.6 229 89.1 236.1 93.6 242.9 98.1
+                248 102.7 253.4 107.2 259 111.7 264.1 116.2 267.5 120.7 272.9 125.2 275.6 129.8 278
+                134.3 280 138.8 281.4 143.3 282.3 147.8 282.7 152.3 283.6 156.9 284.5 161.4 283.6 165.9
+                284.8 170.4 283.9 174.9 285.2 179.4 285.9 184 287.4 188.5 287.2 193 289.5 197.5 289 202
+                289.5 206.5 291 211.1 294.6 215.6 294.8 220.1 294.6 224.6 294.6 229.1 295.1 233.6 295.1
+                238.2 295.5 242.7 295.5 247.2 295.5 251.7 295.1 256.2 294.8 260.7 294.6 265.3 293.9
+                269.8 293.5 274.3 292.8 278.8 292.4 283.3 292.1 287.8 291.2 292.4 291.2 296.9 290.6
+                301.4 289.7 305.9 289.2 310.4 287.4 314.9 285.6 319.5 284.5 324 284.5 328.5 282.1 333
+                280.5 337.5 279.6 342 276.9 346.6 275.6 351.1 273.6 355.6 271.3 360.1 267.3 364.6 265.5
+                369.1 262.6 373.7 259.4 378.2 257.2 382.7 252.3 387.2 249.1 391.7 247.8 396.2 244 400.8
+                240.2 405.3 237.9 409.8 233.9 414.3 232.6 418.8 229 423.3 226.5 427.9 223.2 432.4 220
+                436.9 217.3 441.4 215.8 445.9 214.9 450.4 213.7 455 213.7 459.5 213.5 464 213.3 468.5
+                214.4 473 215.5 477.5 217.1 482.1 218.7 486.6 219.6 491.1 221.4 495.6 223.6 500.1 226.7
+                504.6 229.2 509.2 232.8 513.7 236.8 518.2 243.1 522.7 248.5 527.2 254.1 531.7 258.5
+                536.3 264.6 540.8 270 545.3 273.6 549.8 275.8 554.3 278.9 558.8 280.7 563.4 283.9 567.9
+                284.3 572.4 285.4 576.9 286.3 581.4 286.5 585.9 287 590.4 286.8 595 287.9 599.5 287.7
+                604 288.1" />
+            <path class="axis" d="M 290 21 H 322" />
+            <text x="330" y="26">con tormenta</text>
+            <path class="axis" stroke-dasharray="7 5" d="M 440 21 H 472" />
+            <text x="480" y="26">sin tormenta</text>
+            <path class="axis" stroke-dasharray="3 4" d="M 204.3 34 V 302" />
+            <text x="62" y="322" text-anchor="middle">Minuto 8</text>
+            <text x="197.5" y="322" text-anchor="middle">10</text>
+            <text x="333" y="322" text-anchor="middle">12</text>
+            <text x="468.5" y="322" text-anchor="middle">14</text>
+            <text x="604" y="322" text-anchor="end">16</text>
+          </svg>
+          <figcaption>Figura 8: La primera serie con y sin tormenta.</figcaption>
+        </figure>
+        <p>
+          Después de cinco segundos hay algo más de la mitad, porque en ese tiempo también nacen
+          crías.
+        </p>
+        <p>
+          Las liebres se recuperan primero. Una hembra de liebre puede tener hasta 8 crías cada 15
+          s; una de lince, como máximo 2 cada 10 s (figura 2). Además, en el valle queda solo la
+          mitad de los enemigos, y hay más hierba para cada liebre. Los linces, en cambio,
+          encuentran solo la mitad de las presas. Primero tienen que volver a saciarse antes de
+          tener crías.
+        </p>
+        <p>
+          En el pico siguiente hay incluso más liebres que sin tormenta, y el pico de los linces
+          llega más de un minuto más tarde.
+        </p>
+        <p>
+          No siempre está tan claro. Si las liebres están disminuyendo, ambas especies tardan mucho
+          más. En 128 tormentas calculadas en distintos momentos, las liebres fueron las primeras en
+          volver a su número anterior en el 77&nbsp;% de los casos.
+        </p>
+        <p class="key">
+          Si depredador y presa se reducen por igual, normalmente se recupera primero la presa.
+        </p>
+      </details>
+    </section>
+
+    <h3 id="trapping">10 Intervenciones humanas</h3>
+    <p>
+      El control «Intervención: caza con trampas» coloca trampas que afectan por igual a liebres y
+      linces. «26&nbsp;% por minuto» significa: de 100 animales que de otro modo sobrevivirían al
+      minuto, 26 caen en una trampa. Esta intervención no cesa.
+    </p>
+
+    <section class="experiment" id="experiment-6">
+      <h4>Experimento 6: Caza con trampas</h4>
+      <p>
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
+      </p>
+      <ol>
+        <li>
+          Poner «Intervención: caza con trampas» en el 26&nbsp;%. Con las teclas de flecha es más
+          preciso. Pulsar «Reiniciar» y dejar correr hasta el minuto 25.
+        </li>
+        <li>Calcular las medias del minuto 5 al 25 como en el experimento 4.</li>
+        <li>Hacer lo mismo con el 70&nbsp;%.</li>
       </ol>
       <ol class="questions">
         <li>¿Cómo cambian las medias? ¿Encaja con la tercera ley?</li>
-        <li>¿Qué ocurre con el 52&nbsp;%?</li>
+        <li>¿Qué ocurre con los linces con el 70&nbsp;%?</li>
         <li>¿Por qué la misma intervención afecta más a los linces que a las liebres?</li>
       </ol>
       <details>
@@ -898,216 +1490,168 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Caza con trampas al año</th>
-              <th scope="col">Media de las liebres</th>
-              <th scope="col">Media de los linces</th>
+              <th scope="col">Caza con trampas por minuto</th>
+              <th scope="col">Liebres, primera serie</th>
+              <th scope="col">Linces, primera serie</th>
+              <th scope="col">Liebres, 20 series</th>
+              <th scope="col">Linces, 20 series</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>0&nbsp;% (experimento 4)</td><td>1934</td><td>267</td></tr>
-            <tr><td>17&nbsp;%</td><td>2213</td><td>188</td></tr>
-            <tr><td>31&nbsp;%</td><td>2636</td><td>86</td></tr>
-            <tr><td>52&nbsp;%</td><td>2737</td><td>0, extinguidos después de 6 años</td></tr>
+            <tr>
+              <td>0&nbsp;% (experimento 4)</td>
+              <td>842</td>
+              <td>199</td>
+              <td>869</td>
+              <td>177</td>
+            </tr>
+            <tr><td>26&nbsp;%</td><td>899</td><td>86</td><td>927</td><td>51</td></tr>
+            <tr><td>70&nbsp;%</td><td>1095</td><td>1</td><td>1097</td><td>1</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 330" role="img" aria-label="
-            Dos diagramas, uno encima del otro, 40 años con y sin caza con trampas. Con
-            trampas, las liebres se mantienen casi siempre por encima de 2500 y apenas varían;
-            los linces están por debajo de 100 a partir del año 16.">
-            <path class="grid" d="M 62 34 H 604 M 62 90 H 604" />
+            Dos diagramas, uno encima del otro, 25 minutos con y sin caza con trampas. Con
+            trampas hay muchos menos linces, y los picos llegan con menos frecuencia.">
+            <path class="grid" d="M 62 95.1 H 604 M 62 44.2 H 604" />
             <path class="axis" d="M 62 34 V 146 H 604" />
             <text x="54" y="151" text-anchor="end">0</text>
-            <text x="54" y="95" text-anchor="end">2500</text>
-            <text x="54" y="39" text-anchor="end">5000</text>
+            <text x="54" y="100.1" text-anchor="end">1000</text>
+            <text x="54" y="49.2" text-anchor="end">2000</text>
             <circle cx="76" cy="21" r="5" fill="#257de0" />
             <text x="87" y="26">Liebres</text>
             <path class="curve hares compared" d="
-              M 62 101.2 64.2 70 66.5 88.8 68.7 79.8 70.9 85.7 73.1 85.9 75.4 95.4 77.6 88.7
-              79.8 84.6 82 92.6 84.3 90 86.5 83.9 88.7 79.7 91 88.5 93.2 85.1 95.4 84.9
-              97.6 83.1 99.9 87.3 102.1 81.1 104.3 81.2 106.5 85.7 108.8 85.7 111 84.1
-              113.2 82.6 115.5 86.6 117.7 86.6 119.9 83.9 122.1 84.2 124.4 85.2 126.6 83.2
-              128.8 82.4 131 84.7 133.3 84.9 135.5 83.2 137.7 83.9 140 82.9 142.2 83.7
-              144.4 83.1 146.6 84.6 148.9 85.4 151.1 82.4 153.3 81.6 155.6 86 157.8 88.6
-              160 88.7 162.2 88.6 164.5 86.8 166.7 85.7 168.9 88.3 171.1 89.8 173.4 90.7
-              175.6 88.9 177.8 88.8 180.1 89.2 182.3 91.3 184.5 93.1 186.7 94.7 189 92.5
-              191.2 92.9 193.4 93.9 195.6 95.9 197.9 97.5 200.1 98.2 202.3 99.6 204.6 100.8
-              206.8 103 209 103.6 211.2 106.8 213.5 107.3 215.7 106.4 217.9 107.4 220.1 107.8
-              222.4 108.9 224.6 108.7 226.8 108.6 229.1 108.2 231.3 109.2 233.5 108.6
-              235.7 109 238 108.6 240.2 108.8 242.4 108.8 244.6 108.3 246.9 107.3 249.1 107.8
-              251.3 107.8 253.6 106.2 255.8 105.3 258 104.9 260.2 103.4 262.5 102.5
-              264.7 102.1 266.9 99.3 269.1 96.5 271.4 94 273.6 93.6 275.8 91.2 278.1 88.9
-              280.3 87.8 282.5 86.5 284.7 84.5 287 85.7 289.2 84.2 291.4 82.4 293.6 82.2
-              295.9 83.1 298.1 82.9 300.3 81 302.6 84.6 304.8 82.5 307 83 309.2 84.2
-              311.5 85.6 313.7 86.8 315.9 84.9 318.2 83.5 320.4 82 322.6 83.2 324.8 82.5
-              327.1 81.7 329.3 80.1 331.5 81.6 333.7 84.3 336 85 338.2 84.2 340.4 83.7
-              342.7 84.2 344.9 83.2 347.1 82 349.3 81.8 351.6 81.7 353.8 82.5 356 84.9
-              358.2 84 360.5 85.1 362.7 84.7 364.9 85 367.2 82.2 369.4 81 371.6 81.7
-              373.8 82.7 376.1 82 378.3 83.1 380.5 84.7 382.7 83.6 385 81.3 387.2 82.9
-              389.4 85.1 391.7 82.2 393.9 81.2 396.1 82.4 398.3 82.3 400.6 82.3 402.8 81.7
-              405 82.9 407.2 83.2 409.5 81.2 411.7 81.4 413.9 83.8 416.2 84.4 418.4 84.9
-              420.6 84.5 422.8 84.4 425.1 82.7 427.3 83.5 429.5 85.2 431.7 84.5 434 81.9
-              436.2 80.9 438.4 82.2 440.7 83.9 442.9 82.6 445.1 82.5 447.3 81.3 449.6 80.9
-              451.8 83.8 454 84.4 456.2 82.9 458.5 79.7 460.7 81.9 462.9 84.1 465.2 81.5
-              467.4 80.1 469.6 83.3 471.8 83.1 474.1 80.4 476.3 81.1 478.5 84 480.8 82.1
-              483 82 485.2 82.1 487.4 82.9 489.7 84.1 491.9 81.1 494.1 79.8 496.3 79.5
-              498.6 82.2 500.8 82 503 80.1 505.3 79.4 507.5 80.1 509.7 83.7 511.9 84.6
-              514.2 82.7 516.4 81.6 518.6 85.3 520.8 83.5 523.1 82.1 525.3 82.7 527.5 84.4
-              529.8 81.8 532 81.1 534.2 80.7 536.4 82.9 538.7 83.1 540.9 81.3 543.1 81.3
-              545.3 82.5 547.6 83.3 549.8 84.1 552 81.9 554.3 81.4 556.5 81.5 558.7 80.7
-              560.9 80.4 563.2 82.3 565.4 84 567.6 84.1 569.8 82.8 572.1 82.7 574.3 82.6
-              576.5 81.4 578.8 82.9 581 81.4 583.2 80.8 585.4 80.2 587.7 82.2 589.9 84.4
-              592.1 83.4 594.3 82.6 596.6 79.2 598.8 81.4 601 82.9 603.3 84.8" />
+                M 62 129.7 65.6 130.1 69.2 115.8 72.8 112.5 76.5 100.1 80.1 89 83.7 85.3 87.3 76.3 90.9
+                72.4 94.5 69.4 98.1 66.3 101.7 71 105.4 71.3 109 74.9 112.6 77.6 116.2 81.5 119.8 91.3
+                123.4 100 127 108.5 130.7 115.8 134.3 121.3 137.9 124 141.5 127.4 145.1 129.8 148.7
+                131.9 152.3 132.7 155.9 134 159.6 134.8 163.2 134.3 166.8 134.3 170.4 137 174 137 177.6
+                136 181.2 135.2 184.9 133.6 188.5 131.4 192.1 129.2 195.7 125.1 199.3 116.3 202.9 108
+                206.5 100.3 210.1 91.1 213.8 86.1 217.4 75.2 221 66.7 224.6 60.4 228.2 56.4 231.8 57.8
+                235.4 59 239.1 61.6 242.7 63.5 246.3 65.6 249.9 67.7 253.5 70.8 257.1 72.9 260.7 74.4
+                264.3 77 268 77.4 271.6 77.5 275.2 78 278.8 77.3 282.4 78.5 286 74.6 289.6 78 293.3 81.7
+                296.9 85.2 300.5 92.7 304.1 102.4 307.7 110.9 311.3 117 314.9 121.1 318.5 125.1 322.2
+                126.7 325.8 129 329.4 131.2 333 133.2 336.6 131.7 340.2 133.6 343.8 135.1 347.5 135.5
+                351.1 135.7 354.7 137.8 358.3 137.8 361.9 138.6 365.5 138.6 369.1 137.8 372.7 136.6
+                376.4 133.2 380 131.3 383.6 125.1 387.2 119.9 390.8 113.7 394.4 103.3 398 94.4 401.7
+                86.3 405.3 79.3 408.9 72.8 412.5 69.8 416.1 66.3 419.7 62.6 423.3 58.8 426.9 58.2 430.6
+                60.6 434.2 63.4 437.8 65.3 441.4 67.8 445 72.4 448.6 76.1 452.2 77.8 455.9 78.7 459.5
+                79.6 463.1 83.3 466.7 87.6 470.3 93 473.9 99.5 477.5 106.2 481.1 112.8 484.8 119.7 488.4
+                124.1 492 127.6 495.6 129.6 499.2 130.9 502.8 132.7 506.4 134.5 510.1 134.3 513.7 133.6
+                517.3 133.8 520.9 134.3 524.5 133.6 528.1 133.9 531.7 133.2 535.3 131.7 539 129.3 542.6
+                124.9 546.2 121.9 549.8 114.8 553.4 106.3 557 96.3 560.6 88.1 564.3 77.6 567.9 71.8
+                571.5 65.1 575.1 60.7 578.7 63.4 582.3 65.3 585.9 70.1 589.5 73.5 593.2 78 596.8 84.9
+                600.4 92 604 98" />
             <path class="curve hares" d="
-              M 62 101.2 64.2 65.4 66.5 82.3 68.7 77.2 70.9 97.1 73.1 90.4 75.4 97.2 77.6 86.7
-              79.8 81.7 82 90.9 84.3 88.8 86.5 82.7 88.7 81 91 90.3 93.2 88.6 95.4 88.6
-              97.6 90 99.9 93.6 102.1 90.5 104.3 93.6 106.5 98.7 108.8 101.9 111 103.4
-              113.2 107.4 115.5 112.2 117.7 114.2 119.9 116.6 122.1 120.8 124.4 123.4
-              126.6 123.8 128.8 126.2 131 128 133.3 129.5 135.5 129.9 137.7 131.1 140 130.9
-              142.2 130.3 144.4 128.5 146.6 127 148.9 125.3 151.1 123.9 153.3 121.6
-              155.6 118.2 157.8 115.1 160 112.2 162.2 107.9 164.5 103 166.7 97.6 168.9 93.4
-              171.1 87.2 173.4 80.2 175.6 76.8 177.8 77.6 180.1 81.4 182.3 83.5 184.5 85.3
-              186.7 81.7 189 76.4 191.2 77.7 193.4 84.4 195.6 86.6 197.9 84.4 200.1 81.1
-              202.3 80.5 204.6 82.1 206.8 85.8 209 85.1 211.2 86.7 213.5 86.3 215.7 87.5
-              217.9 89.4 220.1 88.3 222.4 90.3 224.6 91.7 226.8 93.4 229.1 95.8 231.3 99.1
-              233.5 103 235.7 105.7 238 110.7 240.2 114.5 242.4 117.9 244.6 120.9 246.9 123.6
-              249.1 126.4 251.3 127.5 253.6 128.6 255.8 130.2 258 131 260.2 131.8 262.5 131.9
-              264.7 131.6 266.9 130.8 269.1 130 271.4 128.7 273.6 126.8 275.8 125.3
-              278.1 123.2 280.3 119.8 282.5 115.4 284.7 112.7 287 108.2 289.2 102.2 291.4 96.3
-              293.6 90 295.9 84.4 298.1 83.3 300.3 81.9 302.6 81.7 304.8 79.5 307 78.8
-              309.2 78.9 311.5 81.8 313.7 83.7 315.9 82.2 318.2 80 320.4 80.2 322.6 82.3
-              324.8 82.7 327.1 85.1 329.3 83.2 331.5 86.4 333.7 86.9 336 88 338.2 85.7
-              340.4 87.6 342.7 90.4 344.9 93.7 347.1 94.9 349.3 96.4 351.6 99.9 353.8 104.2
-              356 107 358.2 109.7 360.5 114.9 362.7 118.4 364.9 120.3 367.2 123.5 369.4 126.2
-              371.6 127.7 373.8 127.7 376.1 128.5 378.3 129.7 380.5 130 382.7 130 385 129.7
-              387.2 128.3 389.4 126.4 391.7 125.1 393.9 123.4 396.1 120.4 398.3 117.3
-              400.6 114 402.8 110.9 405 105.9 407.2 101.1 409.5 96.4 411.7 91.9 413.9 87.5
-              416.2 85 418.4 83.1 420.6 81.3 422.8 80.1 425.1 81.4 427.3 81.7 429.5 81.8
-              431.7 80.1 434 81 436.2 82 438.4 83.5 440.7 84.6 442.9 84.6 445.1 83.1
-              447.3 82.5 449.6 83.4 451.8 85.2 454 85 456.2 84.7 458.5 85 460.7 86.2
-              462.9 87.9 465.2 91.9 467.4 93.8 469.6 95.3 471.8 96.9 474.1 99.7 476.3 103.9
-              478.5 109.8 480.8 111.8 483 114.3 485.2 118.5 487.4 121.4 489.7 124.6
-              491.9 127.1 494.1 128.4 496.3 130.2 498.6 130.1 500.8 130.5 503 131.6
-              505.3 130.2 507.5 128.5 509.7 128.1 511.9 127 514.2 124.7 516.4 123.5
-              518.6 120.7 520.8 118.3 523.1 113.3 525.3 112.4 527.5 107.2 529.8 102.2 532 98.5
-              534.2 95.4 536.4 89.5 538.7 86.1 540.9 85.8 543.1 82.1 545.3 78.3 547.6 79.4
-              549.8 81 552 84.3 554.3 85.3 556.5 85.5 558.7 86.6 560.9 84.8 563.2 84.1
-              565.4 87.4 567.6 88.7 569.8 87.5 572.1 90.6 574.3 92 576.5 93.9 578.8 95.9
-              581 99.4 583.2 104 585.4 108.4 587.7 112.3 589.9 115.5 592.1 119.3 594.3 122.1
-              596.6 125 598.8 126.8 601 127.7 603.3 128.9" />
-            <path class="grid" d="M 62 190 H 604 M 62 246 H 604" />
+                M 62 129.7 65.6 128.6 69.2 112.6 72.8 109.1 76.5 99.9 80.1 86.4 83.7 82.9 87.3 76.4 90.9
+                72.5 94.5 77 98.1 82 101.7 90.6 105.4 100.5 109 110.4 112.6 116 116.2 120 119.8 123.8
+                123.4 126.2 127 127.9 130.7 129.2 134.3 129.4 137.9 129.5 141.5 130.2 145.1 127.6 148.7
+                126.1 152.3 125.3 155.9 126.1 159.6 124 163.2 120.6 166.8 119.3 170.4 114.8 174 106.5
+                177.6 98.7 181.2 87.5 184.9 80.7 188.5 75.8 192.1 65 195.7 63.4 199.3 59.9 202.9 64.4
+                206.5 72 210.1 82.4 213.8 92.9 217.4 101.2 221 111.1 224.6 117.2 228.2 121.4 231.8 124.2
+                235.4 125.7 239.1 127 242.7 127.9 246.3 128.8 249.9 128.1 253.5 126.7 257.1 125.9 260.7
+                125.8 264.3 126 268 123.5 271.6 122.7 275.2 117.4 278.8 111.8 282.4 105.9 286 100.8
+                289.6 90.8 293.3 83.3 296.9 76.1 300.5 71.1 304.1 67.1 307.7 68.6 311.3 69.1 314.9 74.8
+                318.5 81.1 322.2 87.8 325.8 97.1 329.4 107 333 113.5 336.6 118.7 340.2 122.1 343.8 124.6
+                347.5 126.6 351.1 127.7 354.7 128.4 358.3 128.2 361.9 127.7 365.5 127.8 369.1 128.1
+                372.7 126.4 376.4 127 380 125.4 383.6 119.4 387.2 113.5 390.8 105.6 394.4 97.5 398 86.1
+                401.7 74.3 405.3 63 408.9 52.6 412.5 46.3 416.1 44 419.7 44.1 423.3 43 426.9 47.3 430.6
+                55.1 434.2 64.5 437.8 78.3 441.4 93.5 445 104.7 448.6 114 452.2 119.6 455.9 123.5 459.5
+                125.6 463.1 127.1 466.7 127.8 470.3 127.7 473.9 128.5 477.5 128.7 481.1 128.9 484.8
+                126.8 488.4 124 492 122.8 495.6 119.4 499.2 117.2 502.8 112.2 506.4 105.9 510.1 99.6
+                513.7 90.4 517.3 82.9 520.9 76.7 524.5 71.2 528.1 67.8 531.7 70 535.3 71 539 75 542.6 83
+                546.2 91.8 549.8 101.7 553.4 111.7 557 119 560.6 123 564.3 125.7 567.9 128 571.5 129.5
+                575.1 130.4 578.7 131.2 582.3 131.6 585.9 131.7 589.5 130.9 593.2 131 596.8 130.5 600.4
+                131.4 604 133.4" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
             <path class="axis" d="M 62 190 V 302 H 604" />
             <text x="54" y="307" text-anchor="end">0</text>
-            <text x="54" y="251" text-anchor="end">300</text>
-            <text x="54" y="195" text-anchor="end">600</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
             <circle cx="76" cy="177" r="5" fill="#e0590f" />
             <text x="87" y="182">Linces</text>
             <path class="curve lynxes compared" d="
-              M 62 283.3 64.2 284.6 66.5 275.3 68.7 278.9 70.9 281.1 73.1 282.4 75.4 283.3
-              77.6 277 79.8 275.5 82 277.7 84.3 279.8 86.5 280.7 88.7 282.4 91 274.9
-              93.2 276.2 95.4 279 97.6 280 99.9 280.5 102.1 280.9 104.3 278.3 106.5 279.2
-              108.8 280.2 111 282.6 113.2 283.1 115.5 280.2 117.7 280.9 119.9 281.3
-              122.1 282.6 124.4 283 126.6 283.7 128.8 278.1 131 279 133.3 280 135.5 281.1
-              137.7 281.8 140 279.8 142.2 275.5 144.4 275.9 146.6 276.1 148.9 276.4
-              151.1 278.3 153.3 273.4 155.6 269.7 157.8 272.1 160 273.6 162.2 275.9
-              164.5 275.9 166.7 271.8 168.9 267.7 171.1 270.5 173.4 271.8 175.6 273.8
-              177.8 270.8 180.1 266.3 182.3 265.2 184.5 267.8 186.7 269.3 189 269.3
-              191.2 264.7 193.4 261.5 195.6 260.2 197.9 262.6 200.1 263.5 202.3 265.4
-              204.6 261.3 206.8 258.5 209 260.7 211.2 264.1 213.5 265.8 215.7 266 217.9 263.5
-              220.1 263.4 222.4 264.9 224.6 267.7 226.8 270.5 229.1 271 231.3 269.1
-              233.5 270.5 235.7 272.3 238 273.3 240.2 275.1 242.4 274.2 244.6 272.5 246.9 274
-              249.1 275.3 251.3 278.7 253.6 280.9 255.8 279.4 258 277.7 260.2 278.7
-              262.5 281.7 264.7 284.6 266.9 286.1 269.1 285.4 271.4 283.5 273.6 283.9
-              275.8 285.8 278.1 286.7 280.3 285.2 282.5 282.6 284.7 283.9 287 283.5
-              289.2 285.2 291.4 286.7 293.6 286.3 295.9 284.5 298.1 285.4 300.3 285.4
-              302.6 286.5 304.8 287.3 307 284.3 309.2 283.3 311.5 284.8 313.7 286.5
-              315.9 287.4 318.2 289.1 320.4 285.9 322.6 285.9 324.8 287.3 327.1 288.2
-              329.3 288.9 331.5 288.2 333.7 285.2 336 284.3 338.2 285.6 340.4 287.4
-              342.7 288.7 344.9 288.7 347.1 284.3 349.3 283.9 351.6 285.2 353.8 286.5
-              356 286.9 358.2 286.3 360.5 283.5 362.7 284.6 364.9 286.7 367.2 288.4
-              369.4 289.3 371.6 288.2 373.8 287.3 376.1 287.4 378.3 287.3 380.5 289.1
-              382.7 289.1 385 288.2 387.2 287.8 389.4 288.9 391.7 288.6 393.9 289.7
-              396.1 289.5 398.3 287.8 400.6 288.6 402.8 288.9 405 289.9 407.2 289.3
-              409.5 288.9 411.7 287.1 413.9 287.3 416.2 287.1 418.4 287.8 420.6 287.6
-              422.8 285.6 425.1 285.8 427.3 287.1 429.5 287.3 431.7 288.9 434 288.9
-              436.2 285.8 438.4 286.7 440.7 287.1 442.9 288.2 445.1 288.6 447.3 287.1
-              449.6 286.3 451.8 287.3 454 289.1 456.2 289.1 458.5 289.7 460.7 287.4
-              462.9 288.7 465.2 288.7 467.4 289.7 469.6 289.5 471.8 290.1 474.1 288.9
-              476.3 289.9 478.5 290.8 480.8 291.7 483 291.5 485.2 290.6 487.4 289.7
-              489.7 290.6 491.9 291.7 494.1 292.5 496.3 293.6 498.6 292.3 500.8 292.1
-              503 292.9 505.3 294.3 507.5 294.3 509.7 293.6 511.9 292.5 514.2 294.2 516.4 294
-              518.6 294.2 520.8 294 523.1 292.3 525.3 292.1 527.5 292.9 529.8 292.9 532 293.6
-              534.2 293.8 536.4 291.5 538.7 291.9 540.9 292.9 543.1 293.8 545.3 294.9
-              547.6 294 549.8 291.2 552 292.3 554.3 292.7 556.5 293.2 558.7 293 560.9 291.2
-              563.2 289.1 565.4 290.2 567.6 291 569.8 292.1 572.1 292.1 574.3 289.5
-              576.5 290.1 578.8 291.5 581 293 583.2 294.2 585.4 293 587.7 292.5 589.9 292.3
-              592.1 292.9 594.3 293 596.6 293.6 598.8 291.2 601 289.5 603.3 291.2" />
+                M 62 293 65.6 292.8 69.2 291.7 72.8 291.2 76.5 291 80.1 289.7 83.7 289.5 87.3 287.9 90.9
+                286.8 94.5 283.2 98.1 280.3 101.7 276 105.4 272.4 109 269.1 112.6 263 116.2 257.4 119.8
+                252.9 123.4 247.3 127 239.5 130.7 239.5 134.3 241.5 137.9 244.2 141.5 246.7 145.1 250.3
+                148.7 254.3 152.3 261 155.9 269.5 159.6 276.7 163.2 282.7 166.8 285.6 170.4 287.2 174
+                289.9 177.6 292.6 181.2 293.3 184.9 294.8 188.5 295.7 192.1 297.7 195.7 299.3 199.3
+                299.3 202.9 300 206.5 299.8 210.1 300 213.8 299.5 217.4 299.5 221 299.5 224.6 299.3
+                228.2 298.4 231.8 298.2 235.4 297.7 239.1 296.2 242.7 296 246.3 295.3 249.9 293.9 253.5
+                293.3 257.1 292.1 260.7 290.6 264.3 287.9 268 286.1 271.6 285.2 275.2 282.7 278.8 279.6
+                282.4 277.1 286 271.8 289.6 268 293.3 261.2 296.9 255 300.5 248.5 304.1 241.1 307.7
+                237.7 311.3 238.6 314.9 241.3 318.5 244.4 322.2 247.6 325.8 252 329.4 257 333 263.9
+                336.6 273.1 340.2 281.4 343.8 284.3 347.5 286.3 351.1 287.4 354.7 289 358.3 290.1 361.9
+                292.8 365.5 295.7 369.1 297.5 372.7 299.5 376.4 299.8 380 299.5 383.6 299.5 387.2 299.5
+                390.8 299.1 394.4 298.4 398 298.2 401.7 298 405.3 297.5 408.9 297.3 412.5 296.4 416.1
+                296.2 419.7 295.3 423.3 294.8 426.9 294.2 430.6 293.9 434.2 293 437.8 291.5 441.4 289
+                445 285.9 448.6 283.2 452.2 279.4 455.9 276.5 459.5 272.7 463.1 267.3 466.7 263 470.3
+                257.2 473.9 253.4 477.5 249.6 481.1 245.6 484.8 244.2 488.4 243.1 492 245.3 495.6 248.9
+                499.2 251.4 502.8 258.3 506.4 263.5 510.1 270.4 513.7 278.3 517.3 285.4 520.9 288.3
+                524.5 289.7 528.1 290.6 531.7 292.1 535.3 293.7 539 293.9 542.6 294.8 546.2 296 549.8
+                297.5 553.4 297.3 557 296.8 560.6 297.1 564.3 296.4 567.9 295.5 571.5 293 575.1 291.7
+                578.7 290.6 582.3 287 585.9 284.1 589.5 280.3 593.2 278.3 596.8 275.6 600.4 271.3 604
+                270" />
             <path class="curve lynxes" d="
-              M 62 283.3 64.2 284.3 66.5 272.7 68.7 272.7 70.9 273.8 73.1 273.3 75.4 273.8
-              77.6 264.5 79.8 257.4 82 258.7 84.3 259.4 86.5 260 88.7 262.1 91 244.3
-              93.2 239.5 95.4 241.5 97.6 242.6 99.9 245.1 102.1 242.3 104.3 223.2 106.5 221.4
-              108.8 224.7 111 226.6 113.2 229.8 115.5 220.1 117.7 203.1 119.9 202.9
-              122.1 207.5 124.4 213.1 126.6 217.1 128.8 215.4 131 217.8 133.3 223.8
-              135.5 236.7 137.7 246 140 256.6 142.2 264.7 144.4 271.2 146.6 275.5 148.9 279.8
-              151.1 283.7 153.3 285.4 155.6 285.4 157.8 284.8 160 284.8 162.2 285.8
-              164.5 285.2 166.7 283.9 168.9 282.8 171.1 281.7 173.4 280.7 175.6 281.5
-              177.8 281.1 180.1 279.4 182.3 277.9 184.5 277 186.7 276.8 189 277 191.2 275.7
-              193.4 273.6 195.6 271 197.9 269 200.1 269.1 202.3 268.8 204.6 263.7 206.8 262.2
-              209 259.4 211.2 255.9 213.5 257.2 215.7 252.9 217.9 245.1 220.1 241.5
-              222.4 236.9 224.6 236.1 226.8 234.6 229.1 228.3 231.3 222.7 233.5 217.6
-              235.7 215 238 215.8 240.2 213.9 242.4 207.9 244.6 206.1 246.9 204.7 249.1 204.2
-              251.3 213.7 253.6 221.7 255.8 229.9 258 238.5 260.2 247.5 262.5 255 264.7 263.4
-              266.9 271.8 269.1 276.4 271.4 279 273.6 282.4 275.8 282.8 278.1 285 280.3 286.7
-              282.5 287.6 284.7 287.8 287 288.6 289.2 287.8 291.4 287.8 293.6 287.3
-              295.9 285.4 298.1 283.5 300.3 284.3 302.6 282 304.8 281.5 307 280.5 309.2 279.8
-              311.5 277.9 313.7 277 315.9 274.2 318.2 272.3 320.4 270.8 322.6 267.5
-              324.8 266.2 327.1 263.5 329.3 259.1 331.5 258.1 333.7 255 336 251.8 338.2 248.6
-              340.4 242.5 342.7 238 344.9 237.8 347.1 232.4 349.3 231.1 351.6 226.8
-              353.8 218.2 356 215.4 358.2 214.8 360.5 211.8 362.7 211.5 364.9 208.5
-              367.2 204.7 369.4 209.2 371.6 212.8 373.8 220.2 376.1 230.5 378.3 240.8
-              380.5 246.4 382.7 253.8 385 261.7 387.2 267.7 389.4 275.5 391.7 277.7
-              393.9 279.8 396.1 280.2 398.3 281.1 400.6 281.5 402.8 282.2 405 283.3
-              407.2 281.8 409.5 281.5 411.7 281.3 413.9 280.3 416.2 281.1 418.4 280.3
-              420.6 278.1 422.8 277.2 425.1 276.1 427.3 274.9 429.5 275.9 431.7 271.9
-              434 270.5 436.2 270.1 438.4 267.8 440.7 265.6 442.9 266 445.1 263.9 447.3 261.1
-              449.6 260.6 451.8 255.7 454 254.4 456.2 253.8 458.5 249.2 460.7 247.3
-              462.9 242.1 465.2 238 467.4 237.4 469.6 233.9 471.8 228.8 474.1 224.7 476.3 218
-              478.5 214.6 480.8 213.9 483 213.7 485.2 211.8 487.4 211.3 489.7 205.1
-              491.9 207.4 494.1 215.6 496.3 221 498.6 229.8 500.8 239.3 503 244.7 505.3 255.3
-              507.5 263.9 509.7 269.1 511.9 274.6 514.2 277.5 516.4 281.5 518.6 283.5
-              520.8 284.1 523.1 284.8 525.3 284.8 527.5 284.3 529.8 284.5 532 283 534.2 282.2
-              536.4 281.8 538.7 280.9 540.9 279.2 543.1 278.3 545.3 274.6 547.6 273.1
-              549.8 272.9 552 269.3 554.3 266.2 556.5 263.4 558.7 261.1 560.9 259.4
-              563.2 257.4 565.4 252.2 567.6 246.7 569.8 243 572.1 240.2 574.3 238.2
-              576.5 232.7 578.8 226.4 581 222.1 583.2 218 585.4 213.1 587.7 211.5 589.9 209.2
-              592.1 206.6 594.3 206.1 596.6 205.9 598.8 209.6 601 214.1 603.3 225.5" />
-            <path class="axis" d="M 330 21 H 362" />
-            <text x="370" y="26">sin trampas</text>
-            <path class="axis" stroke-dasharray="7 5" d="M 466 21 H 498" />
-            <text x="506" y="26">con trampas</text>
-            <text x="62" y="322" text-anchor="middle">Año 0</text>
-            <text x="197.5" y="322" text-anchor="middle">10</text>
-            <text x="333" y="322" text-anchor="middle">20</text>
-            <text x="468.5" y="322" text-anchor="middle">30</text>
-            <text x="604" y="322" text-anchor="end">40</text>
+                M 62 293 65.6 291.9 69.2 290.4 72.8 289 76.5 286.8 80.1 284.8 83.7 280.7 87.3 276.2 90.9
+                270.4 94.5 263.7 98.1 255.6 101.7 244.9 105.4 235 109 227.6 112.6 222.7 116.2 221.8
+                119.8 222.9 123.4 224.5 127 226.1 130.7 229.9 134.3 241.1 137.9 254.7 141.5 267.7 145.1
+                273.1 148.7 280 152.3 282.7 155.9 285.6 159.6 286.3 163.2 286.3 166.8 287.7 170.4 288.6
+                174 288.1 177.6 287 181.2 287.2 184.9 284.5 188.5 283.4 192.1 278.5 195.7 272.4 199.3
+                265.7 202.9 255.6 206.5 244.2 210.1 231.9 213.8 218.2 217.4 210.2 221 204.8 224.6 202.1
+                228.2 201.6 231.8 203.2 235.4 205 239.1 213.3 242.7 229 246.3 244.7 249.9 259 253.5 270
+                257.1 278 260.7 281.8 264.3 283.6 268 284.3 271.6 285.2 275.2 287 278.8 289 282.4 288.1
+                286 287.2 289.6 287 293.3 286.5 296.9 284.1 300.5 281.6 304.1 276.7 307.7 271.1 311.3
+                263 314.9 255 318.5 245.6 322.2 235 325.8 224.9 329.4 216.9 333 212.6 336.6 211.7 340.2
+                211.5 343.8 212 347.5 215.8 351.1 225.4 354.7 235.9 358.3 251.4 361.9 265 365.5 272.9
+                369.1 280.7 372.7 283.6 376.4 286.8 380 286.8 383.6 287.9 387.2 288.6 390.8 290.6 394.4
+                290.6 398 290.8 401.7 291.5 405.3 289.7 408.9 288.8 412.5 286.1 416.1 282.5 419.7 277.8
+                423.3 272.7 426.9 264.8 430.6 256.5 434.2 244.7 437.8 228.1 441.4 212.6 445 203.2 448.6
+                200.1 452.2 198.5 455.9 199.4 459.5 201 463.1 203.2 466.7 209 470.3 223.2 473.9 244
+                477.5 260.8 481.1 274.7 484.8 282.1 488.4 283.6 492 285.9 495.6 285.4 499.2 285.2 502.8
+                286.1 506.4 289.2 510.1 290.8 513.7 290.8 517.3 289 520.9 287 524.5 284.5 528.1 278.9
+                531.7 273.6 535.3 265.9 539 258.8 542.6 251.8 546.2 243.8 549.8 238.6 553.4 232.1 557
+                225.6 560.6 225.4 564.3 226.7 567.9 229 571.5 230.3 575.1 234.6 578.7 242 582.3 253.8
+                585.9 268.4 589.5 277.1 593.2 283.2 596.8 286.3 600.4 288.1 604 289.2" />
+            <path class="axis" d="M 290 21 H 322" />
+            <text x="330" y="26">sin trampas</text>
+            <path class="axis" stroke-dasharray="7 5" d="M 440 21 H 472" />
+            <text x="480" y="26">con trampas</text>
+            <text x="62" y="322" text-anchor="middle">Minuto 0</text>
+            <text x="170.4" y="322" text-anchor="middle">5</text>
+            <text x="278.8" y="322" text-anchor="middle">10</text>
+            <text x="387.2" y="322" text-anchor="middle">15</text>
+            <text x="495.6" y="322" text-anchor="middle">20</text>
+            <text x="604" y="322" text-anchor="end">25</text>
           </svg>
           <figcaption>
-            Figura 6: 40 años sin caza con trampas y con ella (31&nbsp;% al año).
+            Figura 9: 25 minutos sin caza con trampas y con ella (26&nbsp;% por minuto).
           </figcaption>
         </figure>
         <p>
           Sí: aunque también se capturan liebres, en promedio hay más. Faltan los linces que de otro
-          modo se las comerían. Las subidas y bajadas casi desaparecen.
+          modo se las comerían. Además, los picos llegan con menos frecuencia.
         </p>
-        <p>Con el 52&nbsp;%, los linces se extinguen después de 6 años.</p>
         <p>
-          Una hembra de liebre puede tener hasta cuatro camadas al año; una de lince, solo una. Por
-          eso las liebres compensan sus pérdidas mucho más deprisa. Además, les beneficia que haya
-          menos linces. Los linces no tienen ningún beneficio.
+          Con el 70&nbsp;%, después de algo más de cinco minutos ya no quedan linces. A partir de
+          ahí solo llega alguno de vez en cuando por el paso de montaña, y pronto cae en una trampa.
         </p>
-        <p class="key">Si depredador y presa se reducen por igual, gana la presa.</p>
+        <p>
+          Las liebres compensan deprisa sus pérdidas con camadas grandes. Además, les beneficia que
+          haya menos linces. Los linces no tienen ningún beneficio.
+        </p>
+        <p class="key">Si depredador y presa se reducen por igual todo el tiempo, gana la presa.</p>
       </details>
     </section>
+
+    <p>
+      Los cazadores solo alcanzan a la especie que se elige. Para ello hay que activar en los
+      ajustes el «Modo de caza». Entonces se abate un animal tocándolo. Con dos controles, además,
+      unos cazadores abaten en promedio tantas liebres o tantos linces por minuto como se haya
+      puesto. A qué animales alcanzan, lo decide el azar. No encuentran a las liebres que están en
+      arbustos. Los animales abatidos tienen el mismo aspecto que los muertos por inanición. Así se
+      puede investigar por cuenta propia qué ocurre si se caza solo a los depredadores o solo a las
+      presas.
+    </p>
 
     <section class="task" id="task-5">
       <h4>Ejercicio 5: Pulgones y peces</h4>
@@ -1141,88 +1685,69 @@
 
     <h2>Parte 4: qué necesitan ambas especies</h2>
 
-    <h3 id="hiding">9 Escondites</h3>
+    <h3 id="hiding">11 Escondites</h3>
     <p>
       En los años treinta, el biólogo ruso Gueorgui Gause mantuvo paramecios en un vaso junto con un
       depredador, el organismo unicelular <i lang="la">Didinium</i>. El depredador se comió todos
       los paramecios y después murió de hambre. ¿Qué era distinto de la naturaleza?
     </p>
 
-    <section class="experiment" id="experiment-6">
-      <h4>Experimento 6: Arbustos</h4>
+    <section class="experiment" id="experiment-7">
+      <h4>Experimento 7: Arbustos</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 240.
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
+        Poner «Inmigrantes por el paso de montaña» en 0 para que el valle esté cerrado.
       </p>
       <ol>
         <li>
-          Poner «Casillas con arbusto (escondite)» en el 0&nbsp;%, pulsar «Reiniciar» y dejar correr
-          20 años.
+          Poner «Arbustos como escondite» en 0 y pulsar «Reiniciar». Dejar correr hasta que hayan
+          desaparecido ambas especies. Anotar cuándo ocurre.
         </li>
         <li>
-          Hacer lo mismo con el 20&nbsp;% y con el 60&nbsp;%. Los valores del 40&nbsp;% están en el
-          experimento 2.
-        </li>
-        <li>
-          Poner otra vez el 20&nbsp;% y, además, «Inmigrantes por el paso de montaña» en 10 al año.
-          Pulsar «Reiniciar» y dejar correr hasta el año 41.
+          Hacer lo mismo con 108, 234 y 540 arbustos, pero cada vez hasta el minuto 25. Anotar entre
+          qué valores oscilan los números a partir del minuto 5.
         </li>
       </ol>
       <ol class="questions">
-        <li>¿Con cuántos arbustos sobreviven ambas especies?</li>
-        <li>Sin arbustos se extinguen los linces, no las liebres. ¿A qué se debe?</li>
-        <li>¿Cómo cambian muchos arbustos las subidas y bajadas?</li>
-        <li>¿Qué efecto tienen los inmigrantes?</li>
+        <li>
+          ¿Qué ocurre sin arbustos? ¿Cuánto tiempo pasa entre la última liebre y el último lince, y
+          por qué justo ese tiempo?
+        </li>
+        <li>¿Cómo cambian muchos arbustos el número de liebres y de linces?</li>
+        <li>¿Qué faltaba en el vaso de Gause?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
         <table>
           <thead>
             <tr>
-              <th scope="col">Casillas con arbusto</th>
-              <th scope="col">Linces</th>
+              <th scope="col">Arbustos</th>
               <th scope="col">Liebres</th>
+              <th scope="col">Linces</th>
+              <th scope="col">Series en las que ambas especies sobreviven 25 minutos</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>0&nbsp;%</td>
-              <td>extinguidos después de 6 años</td>
-              <td>solo sobreviven 7, después vuelven a aumentar</td>
+              <td>0</td>
+              <td>extinguidas después de 2:31 minutos</td>
+              <td>extinguidos después de 3:51 minutos</td>
+              <td>0 de 20</td>
             </tr>
-            <tr>
-              <td>20&nbsp;%</td>
-              <td>extinguidos después de 6 años</td>
-              <td>sobreviven 92, después vuelven a aumentar</td>
-            </tr>
-            <tr><td>40&nbsp;%</td><td>sobreviven, 72 a 527</td><td>sobreviven, 598 a 3045</td></tr>
-            <tr>
-              <td>60&nbsp;%</td>
-              <td>sobreviven, 322 a 577</td>
-              <td>sobreviven, 1496 a 2572</td>
-            </tr>
-            <tr>
-              <td>20&nbsp;% y 10 inmigrantes</td>
-              <td>sobreviven, 10 a 529</td>
-              <td>sobreviven, 140 a 3152</td>
-            </tr>
+            <tr><td>108</td><td>86 a 1939</td><td>6 a 358</td><td>5 de 20</td></tr>
+            <tr><td>234</td><td>256 a 2196</td><td>23 a 448</td><td>20 de 20</td></tr>
+            <tr><td>540</td><td>743 a 3071</td><td>86 a 606</td><td>20 de 20</td></tr>
           </tbody>
         </table>
         <p>
-          Los números valen para los años 10 a 40; los supervivientes de las dos primeras filas,
-          para el punto más bajo.
+          Sin arbustos, los linces encuentran todas las liebres. Después de 2:31 minutos la última
+          ha sido devorada. 80 segundos más tarde también ha muerto de hambre el último lince. Es
+          exactamente el tiempo que un lince sobrevive sin alimento.
         </p>
         <p>
-          Ambas especies sobreviven con el 40&nbsp;% y con el 60&nbsp;%. Sin suficientes escondites,
-          los linces encuentran casi todas las liebres. Se multiplican mucho, agotan su alimento y
-          mueren de hambre. Las pocas liebres que quedan ya no tienen enemigos y se recuperan.
-        </p>
-        <p>
-          Cuantos más arbustos hay, menores son las subidas y bajadas: una parte de las liebres está
-          siempre a salvo, y los linces nunca pueden reducirlas tanto.
-        </p>
-        <p>
-          Los inmigrantes compensan las pérdidas. Si una especie casi se ha extinguido, llegan
-          animales nuevos de fuera. Pero los números oscilan muchísimo.
+          Con pocos arbustos hay puntos muy bajos, y a menudo se extingue una especie. Con muchos
+          arbustos, una parte de las liebres está siempre a salvo. Entonces hay más liebres y, por
+          tanto, también más linces.
         </p>
         <p>
           En el vaso de Gause faltaban escondites. De otros experimentos dedujo que depredador y
@@ -1231,203 +1756,246 @@
       </details>
     </section>
 
-    <h3 id="other-prey">10 Otras presas</h3>
+    <h3 id="litters">12 Más crías</h3>
     <p>
-      Los linces hambrientos cazan también otros animales, por ejemplo, ardillas. El control
-      «Alimento de emergencia en caso de hambre» fija qué parte de su necesidad cubren así.
+      Una hembra de liebre tiene como máximo 8 crías por camada; una de lince, como máximo 2. ¿A
+      quién le beneficia que sean más?
     </p>
 
-    <section class="experiment" id="experiment-7">
-      <h4>Experimento 7: Solo liebres en el menú</h4>
+    <section class="experiment" id="experiment-8">
+      <h4>Experimento 8: Camadas grandes y pequeñas</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 60.
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
+        Antes, hacer una suposición: ¿qué pasa con ambas especies si las liebres tienen más crías?
+        ¿Y si las tienen los linces?
       </p>
       <ol>
         <li>
-          Poner «Alimento de emergencia en caso de hambre» en el 0&nbsp;% y pulsar «Reiniciar».
-          Dejar correr hasta que aparezca un mensaje.
+          En la liebre, poner «Crías por camada, como máximo» en 4 y pulsar «Reiniciar». Determinar
+          las medias del minuto 5 al 25 como en el experimento 4.
         </li>
-        <li>Hacer lo mismo con el 50&nbsp;% y la velocidad 240 hasta el año 41.</li>
+        <li>Hacer lo mismo con 12.</li>
+        <li>
+          Restablecer. Ahora, en el lince, poner «Crías por camada, como máximo» en 1 y después en
+          4. Reiniciar cada vez y determinar las medias.
+        </li>
       </ol>
       <ol class="questions">
-        <li>¿Qué ocurre sin alimento de emergencia?</li>
         <li>
-          ¿En qué se diferencian las curvas con el 50&nbsp;% de las del experimento 2 (75&nbsp;%)?
+          ¿A quién le beneficia más que las liebres tengan más crías: a las liebres o a los linces?
         </li>
-        <li>¿Cómo se explica la diferencia?</li>
+        <li>¿Qué ocurre si los linces tienen más crías? ¿Por qué?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
-        <p>
-          Sin alimento de emergencia, los linces se extinguen después de 3 años. A menudo pasa
-          demasiado tiempo entre una liebre y la siguiente.
-        </p>
         <table>
           <thead>
             <tr>
-              <th scope="col">Alimento de emergencia</th>
-              <th scope="col">Liebres, años 10 a 40</th>
-              <th scope="col">Linces, años 10 a 40</th>
+              <th scope="col">Crías por camada, como máximo</th>
+              <th scope="col">Liebres, primera serie</th>
+              <th scope="col">Linces, primera serie</th>
+              <th scope="col">Liebres, 20 series</th>
+              <th scope="col">Linces, 20 series</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>50&nbsp;%</td><td>1947 a 2960</td><td>210 a 330</td></tr>
-            <tr><td>75&nbsp;%</td><td>598 a 3045</td><td>72 a 527</td></tr>
+            <tr><td>liebre 4, lince 2</td><td>891</td><td>73</td><td>669</td><td>60</td></tr>
+            <tr>
+              <td>liebre 8, lince 2 (experimento 4)</td>
+              <td>842</td>
+              <td>199</td>
+              <td>869</td>
+              <td>177</td>
+            </tr>
+            <tr><td>liebre 12, lince 2</td><td>1074</td><td>253</td><td>1038</td><td>240</td></tr>
+            <tr><td>liebre 8, lince 1</td><td>1022</td><td>80</td><td>1118</td><td>71</td></tr>
+            <tr><td>liebre 8, lince 4</td><td>383</td><td>134</td><td>346</td><td>104</td></tr>
           </tbody>
         </table>
-        <p>Con el 50&nbsp;% sobreviven ambas especies, y sus números varían mucho menos.</p>
         <p>
-          Cuando las liebres disminuyen, con el 50&nbsp;% algunos linces mueren pronto de hambre.
-          Nunca llegan a ser tantos que reduzcan mucho las liebres. Con el 75&nbsp;%, en cambio,
-          muchos linces resisten y hacen bajar mucho el número de liebres.
+          Si las liebres tienen más crías, aumentan sobre todo los linces. La mayor parte de las
+          liebres adicionales son devoradas y alimentan a más linces.
+        </p>
+        <p>
+          Si los linces tienen más crías, hay menos liebres y al final también menos linces. Los
+          muchos linces casi agotan sus presas y después mueren de hambre. Para los linces, por
+          tanto, la camada más grande no es la mejor.
+        </p>
+        <p>
+          El resultado encaja con las ecuaciones de Lotka y Volterra <span class="level">nivel
+          avanzado</span>: de dN/dt = r&nbsp;·&nbsp;N − a&nbsp;·&nbsp;N&nbsp;·&nbsp;P y dP/dt =
+          b&nbsp;·&nbsp;N&nbsp;·&nbsp;P − m&nbsp;·&nbsp;P se deducen las medias N = m/b y P = r/a.
+          Si la presa se multiplica más deprisa, aumenta r, y con ello solo el número de
+          depredadores.
         </p>
       </details>
     </section>
 
-    <h3 id="growth">11 Liebres sin linces <span class="level">nivel avanzado</span></h3>
+    <h3 id="growth">13 Liebres sin linces <span class="level">nivel avanzado</span></h3>
     <p>
       ¿Cómo se multiplican las liebres si nadie las caza? Dos modelos describen el crecimiento. En
-      el <strong>crecimiento exponencial</strong>, una población crece cada año por el mismo factor.
-      En el <strong>crecimiento logístico</strong> se vuelve más lenta cuanto más se acerca a la
-      <strong>capacidad de carga</strong> K. Es el número de animales que el hábitat puede alimentar
-      de forma duradera.
+      el <strong>crecimiento exponencial</strong>, una población crece en tiempos iguales siempre
+      por el mismo factor. En el <strong>crecimiento logístico</strong> se vuelve más lenta cuanto
+      más se acerca a la <strong>capacidad de carga</strong> K. Es el número de animales que el
+      hábitat puede alimentar de forma duradera.
     </p>
 
-    <section class="experiment" id="experiment-8">
-      <h4>Experimento 8: 100 liebres <span class="level">nivel avanzado</span></h4>
+    <section class="experiment" id="experiment-9">
+      <h4>Experimento 9: 50 liebres <span class="level">nivel avanzado</span></h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 240.
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 5×.
       </p>
       <ol>
         <li>
-          Poner «Liebres al inicio» en 100 y «Linces al inicio» en 2. Pulsar «Reiniciar» y dejar
-          correr hasta el año 13. Los dos linces mueren ya en el primer año; el mensaje no importa.
+          Poner «Liebres al inicio» en 50, «Linces al inicio» en 0 y «Inmigrantes por el paso de
+          montaña» en 0. Pulsar «Reiniciar» y dejar correr hasta el minuto 10.
         </li>
-        <li>Leer en la curva el número de liebres después de 1, 2, 3 y hasta 8 años.</li>
+        <li>Leer en la curva el número de liebres después de 20, 40, 60 y hasta 180 segundos.</li>
         <li>
-          Calcular el factor de crecimiento de cada año: el número al final del año dividido entre
-          el número al principio.
+          Calcular el factor de crecimiento de cada paso: el número al final dividido entre el
+          número al principio.
         </li>
-        <li>
-          Poner el «Radio de búsqueda de pareja» de la liebre primero en 8 casillas y después en 1
-          casilla, y reiniciar cada vez.
-        </li>
+        <li>Fijarse en el suelo: ¿cuándo está verde la pradera y cuándo parda?</li>
+        <li>En la liebre, poner «Ve parejas hasta» en 5 s y reiniciar; después, en 1 s.</li>
       </ol>
       <ol class="questions">
-        <li>¿En qué años crecen las liebres de forma exponencial?</li>
+        <li>¿Durante qué tiempo crecen las liebres de forma exponencial?</li>
         <li>¿Cuál es la capacidad de carga y qué la limita?</li>
-        <li>
-          ¿Por qué es menor el factor en los dos primeros años que después? ¿Qué muestra el paso 4?
-        </li>
+        <li>¿Por qué hay entretanto muchas más liebres?</li>
+        <li>¿Qué muestra el paso 5?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
         <table>
           <thead>
             <tr>
-              <th scope="col">después de … años</th>
+              <th scope="col">después de … segundos</th>
               <th scope="col">Liebres</th>
               <th scope="col">Factor</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>0</td><td>100</td><td></td></tr>
-            <tr><td>1</td><td>137</td><td>1,4</td></tr>
-            <tr><td>2</td><td>184</td><td>1,3</td></tr>
-            <tr><td>3</td><td>408</td><td>2,2</td></tr>
-            <tr><td>4</td><td>891</td><td>2,2</td></tr>
-            <tr><td>5</td><td>1791</td><td>2,0</td></tr>
-            <tr><td>6</td><td>2749</td><td>1,5</td></tr>
-            <tr><td>7</td><td>3076</td><td>1,1</td></tr>
-            <tr><td>8</td><td>2927</td><td>1,0</td></tr>
+            <tr><td>0</td><td>50</td><td></td></tr>
+            <tr><td>20</td><td>107</td><td>2,1</td></tr>
+            <tr><td>40</td><td>204</td><td>1,9</td></tr>
+            <tr><td>60</td><td>420</td><td>2,1</td></tr>
+            <tr><td>80</td><td>959</td><td>2,3</td></tr>
+            <tr><td>100</td><td>1639</td><td>1,7</td></tr>
+            <tr><td>120</td><td>1935</td><td>1,2</td></tr>
+            <tr><td>140</td><td>2101</td><td>1,1</td></tr>
+            <tr><td>160</td><td>2135</td><td>1,0</td></tr>
+            <tr><td>180</td><td>2145</td><td>1,0</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 312" role="img" aria-label="
-            Diagrama: 12 años hacia la derecha, el número de liebres hacia arriba. La curva
-            empieza en 100, sube cada vez más deprisa a partir del año 2 y oscila alrededor de
-            2950 a partir del año 7. Una curva discontinua muestra cómo habría seguido el
-            crecimiento exponencial.">
-            <path class="grid" d="M 72 196.9 H 596 M 72 131.7 H 596 M 72 66.6 H 596" />
+            Diagrama: hacia la derecha 10 minutos, hacia arriba el número de liebres. La curva
+            empieza en 50, sube cada vez más, alcanza 2148 después de casi tres minutos y luego
+            baja despacio hasta unas 1500. Una curva discontinua muestra cómo habría continuado
+            de forma exponencial.">
+            <path class="grid" d="M 72 216.4 H 596 M 72 170.8 H 596 M 72 125.2 H 596 M 72 79.6 H 596 M 72 34 H 596" />
             <path class="axis" d="M 72 34 V 262 H 596" />
             <text x="64" y="267" text-anchor="end">0</text>
-            <text x="64" y="201.9" text-anchor="end">1000</text>
-            <text x="64" y="136.7" text-anchor="end">2000</text>
-            <text x="64" y="71.6" text-anchor="end">3000</text>
+            <text x="64" y="221.4" text-anchor="end">500</text>
+            <text x="64" y="175.8" text-anchor="end">1000</text>
+            <text x="64" y="130.2" text-anchor="end">1500</text>
+            <text x="64" y="84.6" text-anchor="end">2000</text>
+            <text x="64" y="39" text-anchor="end">2500</text>
+            <circle cx="86" cy="21" r="5" fill="#257de0" />
+            <text x="97" y="26">Liebres</text>
             <text x="72" y="282" text-anchor="middle">0</text>
-            <text x="159.3" y="282" text-anchor="middle">2</text>
-            <text x="246.7" y="282" text-anchor="middle">4</text>
-            <text x="334" y="282" text-anchor="middle">6</text>
-            <text x="421.3" y="282" text-anchor="middle">8</text>
-            <text x="508.7" y="282" text-anchor="middle">10</text>
-            <text x="596" y="282" text-anchor="middle">12</text>
-            <text x="334" y="304" text-anchor="middle">Años</text>
-            <text x="10" y="24">Liebres</text>
-            <path class="axis" stroke-dasharray="3 5" d="M 72 69.8 H 596" />
+            <text x="124.4" y="282" text-anchor="middle">1</text>
+            <text x="176.8" y="282" text-anchor="middle">2</text>
+            <text x="229.2" y="282" text-anchor="middle">3</text>
+            <text x="281.6" y="282" text-anchor="middle">4</text>
+            <text x="334" y="282" text-anchor="middle">5</text>
+            <text x="386.4" y="282" text-anchor="middle">6</text>
+            <text x="438.8" y="282" text-anchor="middle">7</text>
+            <text x="491.2" y="282" text-anchor="middle">8</text>
+            <text x="543.6" y="282" text-anchor="middle">9</text>
+            <text x="596" y="282" text-anchor="middle">10</text>
+            <text x="334" y="304" text-anchor="middle">Minutos</text>
+            <path class="axis" stroke-dasharray="3 5" d="M 72 129.8 H 596" />
             <path class="curve hares compared" d="
-              M 159.3 250 168.1 248 176.8 245.6 185.5 242.8 194.3 239.5 203 235.6 211.7 231.1
-              220.5 225.9 229.2 219.7 237.9 212.4 246.7 204 255.4 194.1 264.1 182.5
-              272.9 168.9 281.6 153 290.3 134.4 299.1 112.6 307.8 87 316.5 57.2" />
+                M 72 257.4 75.5 256.8 79 256 82.5 255.1 86 254.1 89.5 252.9 93 251.5 96.5 250 99.9 248.2
+                103.4 246.1 106.9 243.8 110.4 241 113.9 237.9 117.4 234.4 120.9 230.2 124.4 225.5 127.9
+                220.1 131.4 213.9 134.9 206.7 138.4 198.5 141.9 189 145.4 178.2 148.9 165.7 152.3 151.4
+                155.8 135 159.3 116.1 162.8 94.4 166.3 69.5 169.8 40.8" />
             <path class="curve hares" d="
-              M 72 255.5 75.6 256 79.2 254.2 82.8 253.8 86.4 254 89.9 254.1 93.5 253.7
-              97.1 253.9 100.7 254.3 104.3 254.5 107.9 253.9 111.5 253.5 115.1 253.1
-              118.7 253.4 122.2 253.5 125.8 253.3 129.4 253 133 252.6 136.6 252.6 140.2 252
-              143.8 251.3 147.4 251.3 151 251.4 154.5 249.7 158.1 250.5 161.7 248.8
-              165.3 247.9 168.9 246.9 172.5 246.8 176.1 244.3 179.7 243.4 183.3 241.7
-              186.8 240.8 190.4 239.1 194 238.5 197.6 238 201.2 236.7 204.8 235.4 208.4 234.3
-              212 231.5 215.6 230.3 219.2 228.8 222.7 225.2 226.3 223 229.9 221.6 233.5 217.5
-              237.1 213.9 240.7 210.6 244.3 206.2 247.9 201.5 251.5 195.1 255 192.2
-              258.6 185.9 262.2 179.5 265.8 176.5 269.4 173 273 170 276.6 168.8 280.2 161.4
-              283.8 158 287.3 153.1 290.9 139.2 294.5 132.3 298.1 125.8 301.7 120 305.3 121.2
-              308.9 123.2 312.5 121.5 316.1 120.1 319.6 109.5 323.2 102.2 326.8 97.6 330.4 86
-              334 82.9 337.6 80.9 341.2 77.2 344.8 77.8 348.4 74.2 351.9 78.1 355.5 78.4
-              359.1 74.7 362.7 72 366.3 66.5 369.9 58.5 373.5 61.8 377.1 61.6 380.7 63.2
-              384.2 69.8 387.8 67.1 391.4 69.2 395 71.4 398.6 66.2 402.2 65.3 405.8 56.9
-              409.4 59.9 413 64 416.5 62.5 420.1 66.4 423.7 75.2 427.3 74.3 430.9 72.8
-              434.5 71.5 438.1 65.1 441.7 59 445.3 52.6 448.8 58.6 452.4 73 456 78.9
-              459.6 84.7 463.2 84.4 466.8 76.9 470.4 72.2 474 64.3 477.6 55.2 481.2 57.1
-              484.7 57.6 488.3 66.4 491.9 77.6 495.5 84.5 499.1 87.5 502.7 80.7 506.3 68.4
-              509.9 59.6 513.5 57.9 517 60.7 520.6 69.2 524.2 70.7 527.8 68.7 531.4 66.4
-              535 64.2 538.6 65 542.2 67.1 545.8 66.7 549.3 75.4 552.9 75.7 556.5 70.9
-              560.1 67.2 563.7 57.7 567.3 50.8 570.9 51.8 574.5 64 578.1 74.6 581.6 85.3
-              585.2 87.8 588.8 82 592.4 75.1 596 66.8" />
-            <text x="299.1" y="50.3" text-anchor="end">exponencial</text>
-            <text x="594" y="112.2" text-anchor="end">capacidad de carga K</text>
+                M 72 257.4 74.6 257.4 77.2 257.4 79.9 256.8 82.5 255 85.1 254.3 87.7 253.6 90.3 252.2 93
+                251.7 95.6 251 98.2 251 100.8 250.2 103.4 247.2 106.1 243.4 108.7 239.5 111.3 236.7
+                113.9 234.1 116.5 231.6 119.2 229.7 121.8 228.1 124.4 223.7 127 217.3 129.6 209.5 132.3
+                201.2 134.9 192.7 137.5 183 140.1 177.6 142.7 173.1 145.4 165.4 148 155.9 150.6 144.1
+                153.2 133.9 155.8 123.9 158.5 115.3 161.1 109.1 163.7 104 166.3 99.1 168.9 91.9 171.6
+                89.1 174.2 86.9 176.8 85.5 179.4 81.9 182 79.3 184.7 77.5 187.3 75 189.9 73.6 192.5 71.5
+                195.1 70.3 197.8 69.4 200.4 68.2 203 67.4 205.6 67.3 208.2 67.3 210.9 67.3 213.5 67.3
+                216.1 66.6 218.7 66.6 221.3 66.6 224 66.1 226.6 66.2 229.2 66.4 231.8 66.4 234.4 66.6
+                237.1 67 239.7 67.4 242.3 67.6 244.9 68.1 247.5 68.6 250.2 69.3 252.8 71.2 255.4 72.6
+                258 73.7 260.6 76 263.3 78.2 265.9 81.2 268.5 84.8 271.1 87.6 273.7 90.1 276.4 91.2 279
+                92.5 281.6 93.8 284.2 95.3 286.8 96.6 289.5 97.3 292.1 98.3 294.7 98.8 297.3 99.4 299.9
+                99.9 302.6 101 305.2 101.9 307.8 102.7 310.4 103.1 313 103.8 315.7 104 318.3 105.1 320.9
+                105.5 323.5 105.9 326.1 106.1 328.8 106.6 331.4 107.1 334 107.7 336.6 108.1 339.2 108.4
+                341.9 108.7 344.5 108.8 347.1 108.9 349.7 109.4 352.3 109.7 355 110.2 357.6 110.3 360.2
+                110.4 362.8 110.8 365.4 111 368.1 111.2 370.7 111.3 373.3 111.4 375.9 111.8 378.5 112
+                381.2 112.1 383.8 112.3 386.4 112.4 389 112.4 391.6 112.7 394.3 112.8 396.9 113.2 399.5
+                113.4 402.1 113.5 404.7 113.8 407.4 114.3 410 114.3 412.6 114.5 415.2 114.7 417.8 114.8
+                420.5 115.2 423.1 115.4 425.7 115.6 428.3 115.9 430.9 116.1 433.6 116.4 436.2 116.8
+                438.8 116.8 441.4 117.1 444 117.1 446.7 117.1 449.3 117.1 451.9 117.2 454.5 117.3 457.1
+                117.4 459.8 117.4 462.4 117.6 465 117.7 467.6 117.7 470.2 117.8 472.9 117.9 475.5 118.2
+                478.1 118.5 480.7 118.7 483.3 118.9 486 119 488.6 119.1 491.2 119.1 493.8 119.3 496.4
+                119.3 499.1 119.4 501.7 119.4 504.3 119.5 506.9 119.6 509.5 119.7 512.2 119.7 514.8
+                119.9 517.4 120 520 120.1 522.6 120.4 525.3 120.4 527.9 120.4 530.5 120.5 533.1 120.5
+                535.7 120.8 538.4 120.8 541 120.9 543.6 120.9 546.2 121 548.8 121 551.5 121.1 554.1
+                121.3 556.7 121.6 559.3 121.8 561.9 122 564.6 122.1 567.2 122.3 569.8 122.3 572.4 122.4
+                575 122.4 577.7 122.4 580.3 122.4 582.9 122.6 585.5 122.7 588.1 122.7 590.8 122.9 593.4
+                123.1 596 123.3" />
+            <text x="177.8" y="47.1">exponencial</text>
+            <text x="594" y="149.8" text-anchor="end">capacidad de carga K</text>
           </svg>
-          <figcaption>Figura 7: Liebres sin linces.</figcaption>
+          <figcaption>
+            Figura 10: Liebres sin linces. Línea discontinua: el número se duplica cada 20 s.
+          </figcaption>
         </figure>
         <p>
-          Del tercer al quinto año, el número se duplica cada año: el factor se mantiene en torno a
-          2. Eso es crecimiento exponencial.
+          En los primeros 80 segundos, el número se duplica más o menos cada 20 segundos: el factor
+          se mantiene en torno a 2. Eso es crecimiento exponencial.
         </p>
         <p>
-          Después el factor disminuye y el número oscila alrededor de 2950. Esa es la capacidad de
-          carga. La limitan las plantas: en el segundo año el suelo es verde casi en todas partes; a
-          partir del año 7 las liebres se han comido más de la mitad de las plantas.
+          Después el factor disminuye. Al cabo de casi tres minutos hay 2148 liebres, más de las que
+          la pradera alimenta a la larga. Viven de la reserva de hierba, y esta se acaba: después de
+          cuatro minutos el suelo está pardo casi en todas partes. Ahora ya no nacen crías, y muchas
+          liebres mueren de hambre. Quedan tantas como pueden vivir de la hierba que vuelve a
+          crecer, a la larga unas 1450. Esa es la capacidad de carga.
         </p>
         <p>
-          Con solo 100 liebres en todo el valle, muchas hembras no encuentran macho. Con un radio de
-          búsqueda de 8 casillas, el número se duplica ya en el primer año. Con 1 casilla, las
-          liebres son cada vez menos y se extinguen, sin ningún lince. Esta desventaja de las
-          poblaciones pequeñas se llama <strong>efecto Allee</strong>, por el zoólogo Warder Clyde
-          Allee.
+          Si las liebres solo ven a una pareja a 5 s de distancia, apenas se encuentran, y después
+          de cinco minutos son solo 104. Con 1 s siguen siendo 50, aunque hay hierba suficiente y
+          ningún enemigo. Que las poblaciones pequeñas se multipliquen peor se llama <strong>efecto
+          Allee</strong>, por el zoólogo Warder Clyde Allee.
         </p>
       </details>
     </section>
 
     <section class="task" id="task-6">
-      <h4>Ejercicio 6: Calcular con las ecuaciones <span class="level">nivel avanzado</span></h4>
+      <h4>
+        Ejercicio 6: Calcular con reglas y ecuaciones <span class="level">nivel avanzado</span>
+      </h4>
       <p>
-        El aumento por año es aproximadamente: exponencial r · N y logístico r · N · (K − N) / K. N
-        es el número de animales.
+        El aumento en 20 s es aproximadamente: exponencial r&nbsp;·&nbsp;N y logístico
+        r&nbsp;·&nbsp;N&nbsp;·&nbsp;(K − N) / K. N es el número de animales.
       </p>
       <ol class="questions">
         <li>
-          ¿Cuál es el aumento según ambas ecuaciones con 100, 1475, 2800 y 2950 liebres? Calcular
-          con r = 1,2 por año y K = 2950.
+          ¿Cuál es el aumento según ambas ecuaciones con 50, 725, 1450 y 2100 liebres? Calcular con
+          r = 1 por 20 s y K = 1450.
         </li>
         <li>¿Con qué número crecen más deprisa las liebres según la ecuación logística?</li>
-        <li>¿En qué se aparta la medición del experimento 8 de la ecuación logística?</li>
+        <li>
+          La capacidad de carga se puede estimar a partir de las reglas del capítulo 1. ¿Cuántas
+          comidas vuelven a crecer por segundo en toda la pradera? ¿Cuántas liebres pueden comer de
+          ellas con tanta frecuencia que apenas puedan tener crías?
+        </li>
+        <li>¿En qué se aparta la medición del experimento 9 de la ecuación logística?</li>
       </ol>
       <details>
         <summary>Solución</summary>
@@ -1440,21 +2008,28 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>100</td><td>120</td><td>116</td></tr>
-            <tr><td>1475</td><td>1770</td><td>885</td></tr>
-            <tr><td>2800</td><td>3360</td><td>171</td></tr>
-            <tr><td>2950</td><td>3540</td><td>0</td></tr>
+            <tr><td>50</td><td>50</td><td>48</td></tr>
+            <tr><td>725</td><td>725</td><td>363</td></tr>
+            <tr><td>1450</td><td>1450</td><td>0</td></tr>
+            <tr><td>2100</td><td>2100</td><td>−941</td></tr>
           </tbody>
         </table>
         <ol class="questions">
           <li>
             Véase la tabla. Con pocas liebres las ecuaciones apenas se diferencian; en la capacidad
-            de carga, mucho.
+            de carga, mucho. Por encima de ella el aumento es negativo: el número baja.
           </li>
-          <li>Con la mitad de la capacidad de carga, es decir, con 1475 liebres.</li>
+          <li>Con la mitad de la capacidad de carga, es decir, con 725 liebres.</li>
           <li>
-            Al principio las liebres crecen más despacio de lo calculado, porque apenas encuentran
-            pareja. Y al final su número no se queda en K, sino que oscila a su alrededor.
+            En cada una de las 2500 parcelas vuelve a crecer una comida cada 12 s; en total son 2500
+            : 12 ≈ 208 por segundo. Para tener crías, una hembra de liebre tiene que comer cada 6 s
+            en promedio. Eso alcanza para 208&nbsp;·&nbsp;6 ≈ 1250 liebres. Se midieron unas 1450.
+            Encaja bien: las liebres que comen con menos frecuencia no tienen crías, pero siguen
+            viviendo.
+          </li>
+          <li>
+            El número sube muy por encima de K y después vuelve a bajar. La ecuación logística no
+            conoce la reserva de hierba que las liebres se comen primero.
           </li>
         </ol>
       </details>
@@ -1463,30 +2038,31 @@
 
     <h2>Parte 5: azar y modelo</h2>
 
-    <h3 id="chance">12 El azar</h3>
+    <h3 id="chance">14 El azar</h3>
     <p>
-      Adónde va una liebre, si un lince la atrapa y cuántas crías nacen: en la simulación lo decide
-      el azar. «Otra serie al azar» empieza con los mismos ajustes, pero con otros números
-      aleatorios.
+      Dónde empiezan los animales, si una cría es hembra o macho, cuándo vuelve a estar verde el
+      suelo pelado: en la simulación lo decide el azar. «Otra serie al azar» empieza con los mismos
+      ajustes y las mismas reglas, pero con otros números aleatorios.
     </p>
 
-    <section class="experiment" id="experiment-9">
-      <h4>Experimento 9: Las mismas reglas, otro azar</h4>
+    <section class="experiment" id="experiment-10">
+      <h4>Experimento 10: Las mismas reglas, otro azar</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 240.
+        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
       </p>
       <ol>
         <li>
-          Dejar correr hasta el año 41. Buscar el pico más alto de las liebres entre los años 15 y
-          23 y anotar su año, además del número de liebres y de linces en el año 40.
+          Dejar correr hasta el minuto 20. Buscar el pico más alto de las liebres entre los minutos
+          14 y 19 y anotar su tiempo, además del número de liebres y de linces en el minuto 20.
         </li>
         <li>
-          Pulsar «Otra serie al azar» (debajo de los controles) y hacer lo mismo tres veces más.
+          Pulsar «Otra serie al azar» (debajo de los controles) y hacer lo mismo tres veces más. En
+          clase se pueden repartir las series: quien pulsa el botón cinco veces ve la serie 6.
         </li>
       </ol>
       <ol class="questions">
         <li>¿Qué es parecido en todas las series y qué es distinto?</li>
-        <li>¿Se puede predecir con la simulación cuántas liebres habrá dentro de 40 años?</li>
+        <li>¿Se puede predecir con la simulación cuántas liebres habrá dentro de 20 minutos?</li>
       </ol>
       <details>
         <summary>Resultado</summary>
@@ -1494,21 +2070,23 @@
           <thead>
             <tr>
               <th scope="col">Serie</th>
-              <th scope="col">Pico de las liebres en el año</th>
-              <th scope="col">Liebres en el año 40</th>
-              <th scope="col">Linces en el año 40</th>
+              <th scope="col">Pico de las liebres: minuto</th>
+              <th scope="col">Pico de las liebres: número</th>
+              <th scope="col">Liebres en el minuto 20</th>
+              <th scope="col">Linces en el minuto 20</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>18,1</td><td>763</td><td>394</td></tr>
-            <tr><td>2</td><td>18,5</td><td>793</td><td>524</td></tr>
-            <tr><td>3</td><td>18,8</td><td>1703</td><td>474</td></tr>
-            <tr><td>4</td><td>16,3</td><td>1401</td><td>493</td></tr>
+            <tr><td>1</td><td>16:23</td><td>2034</td><td>523</td><td>74</td></tr>
+            <tr><td>2</td><td>17:10</td><td>2198</td><td>356</td><td>124</td></tr>
+            <tr><td>3</td><td>16:49</td><td>1039</td><td>236</td><td>79</td></tr>
+            <tr><td>4</td><td>17:24</td><td>1927</td><td>334</td><td>194</td></tr>
           </tbody>
         </table>
         <p>
-          Son parecidos el ritmo, la altura de los picos y las medias. Es distinto cuándo llegan
-          exactamente los picos. Por eso los números después de 40 años son muy diferentes.
+          Son parecidos el ritmo y, en promedio de muchos picos, el número de animales. Es distinto
+          cuándo llega exactamente un pico y qué altura alcanza. Por eso los números en el minuto 20
+          son muy diferentes.
         </p>
         <p>
           Solo se puede predecir el patrón, no el número exacto. En la naturaleza ocurre lo mismo.
@@ -1519,30 +2097,31 @@
     <section class="task" id="task-7">
       <h4>Ejercicio 7: ¿Qué tamaño debe tener una reserva natural?</h4>
       <p>
-        Para este ejercicio se calcularon también valles más pequeños, 20 series de 100 años cada
-        uno, con distinto azar. Al principio había en todos más o menos las mismas liebres y los
-        mismos linces por casilla.
+        Para este ejercicio se calcularon también valles más pequeños, 20 series de 40 minutos cada
+        uno, con distinto azar. Al principio había en todos las mismas liebres y los mismos linces
+        por superficie. Por el paso de montaña no llegó nadie.
       </p>
       <table>
         <thead>
           <tr>
-            <th scope="col">Tamaño del valle</th>
-            <th scope="col">Media de los linces</th>
+            <th scope="col">Tamaño de la pradera</th>
+            <th scope="col">Animales al inicio</th>
             <th scope="col">Series en las que sobreviven ambas especies</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>25 × 25 casillas</td><td>30</td><td>4 de 20</td></tr>
-          <tr><td>35 × 35 casillas</td><td>60</td><td>15 de 20</td></tr>
-          <tr><td>50 × 50 casillas</td><td>120</td><td>20 de 20</td></tr>
-          <tr><td>70 × 70 casillas</td><td>250</td><td>20 de 20</td></tr>
+          <tr><td>100 × 100 longitudes</td><td>36 liebres, 4 linces</td><td>0 de 20</td></tr>
+          <tr><td>150 × 150 longitudes</td><td>80 liebres, 10 linces</td><td>5 de 20</td></tr>
+          <tr><td>200 × 200 longitudes</td><td>142 liebres, 18 linces</td><td>11 de 20</td></tr>
+          <tr><td>250 × 250 longitudes</td><td>222 liebres, 28 linces</td><td>18 de 20</td></tr>
+          <tr><td>300 × 300 longitudes</td><td>320 liebres, 40 linces</td><td>19 de 20</td></tr>
         </tbody>
       </table>
       <ol class="questions">
         <li>¿Cómo depende la supervivencia del tamaño del valle?</li>
         <li>¿Por qué se extinguen los linces más fácilmente en un valle pequeño?</li>
         <li>
-          ¿Qué se deduce de ello para las reservas naturales? El experimento 6 da una pista de cómo
+          ¿Qué se deduce de ello para las reservas naturales? El capítulo 1 da una pista de cómo
           ayudar a las poblaciones pequeñas.
         </li>
       </ol>
@@ -1550,23 +2129,24 @@
         <summary>Solución</summary>
         <ol class="questions">
           <li>
-            Cuanto más grande es el valle, con más seguridad sobreviven ambas especies. A partir de
-            50 × 50 casillas no se extinguió ninguna en 20 series.
+            Cuanto más grande es el valle, con más seguridad sobreviven ambas especies. En el valle
+            más pequeño los linces se extinguieron en las 20 series; en el más grande, solo en una.
           </li>
           <li>
-            En un valle pequeño viven pocos animales. En el de 25 × 25 casillas queda en cada punto
-            bajo solo un puñado de linces. Entonces basta un poco de mala suerte, por ejemplo, que
-            todas las crías sean machos.
+            En un valle pequeño viven pocos animales, y en cada punto bajo quedan solo unos cuantos
+            linces. Entonces basta un poco de mala suerte, por ejemplo, que todas las crías sean
+            machos.
           </li>
           <li>
             Las reservas deben ser lo bastante grandes. Donde no es posible, ayuda conectarlas entre
-            sí. Entonces pueden llegar animales de fuera, como en el paso 3 del experimento 6.
+            sí. Entonces pueden llegar animales de fuera, como llegan en la simulación por el paso
+            de montaña.
           </li>
         </ol>
       </details>
     </section>
 
-    <h3 id="limits">13 Límites del modelo</h3>
+    <h3 id="limits">15 Límites del modelo</h3>
     <p>
       Un modelo simplifica; si no, sería tan difícil de abarcar como la naturaleza. Pero hay que
       saber qué omite.
@@ -1577,12 +2157,20 @@
       </thead>
       <tbody>
         <tr>
-          <td>un lince por cada 8 liebres, más o menos</td>
-          <td>un lince por cientos o miles de liebres</td>
+          <td>Por cada lince hay unas cinco liebres en promedio.</td>
+          <td>Por cada lince hay de cientos a miles de liebres.</td>
+        </tr>
+        <tr><td>Una subida y bajada dura unos cinco minutos.</td><td>Dura de 9 a 11 años.</td></tr>
+        <tr>
+          <td>Un lince atrapa a toda liebre que no llega a un arbusto.</td>
+          <td>Solo tienen éxito del 19 al 57&nbsp;% de las persecuciones.</td>
         </tr>
         <tr>
-          <td>Una liebre le basta a un lince para un mes.</td>
-          <td>Un lince necesita una liebre cada dos días, más o menos.</td>
+          <td>Los linces comen solo liebres.</td>
+          <td>
+            Cuando las liebres escasean, comen más a menudo otros animales, por ejemplo, ardillas
+            rojas.
+          </td>
         </tr>
         <tr>
           <td>Solo los linces cazan liebres.</td>
@@ -1593,7 +2181,7 @@
           <td>Las liebres solo tienen crías en la mitad cálida del año.</td>
         </tr>
         <tr>
-          <td>Las crías viven solas desde el primer día.</td>
+          <td>Las crías viven solas enseguida.</td>
           <td>Los linces jóvenes se quedan de nueve a diez meses con su madre.</td>
         </tr>
       </tbody>
@@ -1607,8 +2195,9 @@
           juntos»?
         </li>
         <li>
-          Los controles se ajustaron de modo que el período dure unos diez años. ¿Demuestra entonces
-          la simulación que los linces causan el ritmo de las liebres?
+          Los valores del capítulo 1 se cambiaron hasta que ambas especies sobrevivieron y los
+          linces limitaron a las liebres. ¿Demuestra entonces la simulación que los linces causan el
+          ritmo de las liebres?
         </li>
         <li>
           ¿Cómo se podría investigar en la naturaleza si son los depredadores o el alimento lo que
@@ -1619,12 +2208,13 @@
         <summary>Solución</summary>
         <ol class="questions">
           <li>
-            Entonces encajan mejor las tres primeras filas de la tabla: todos los depredadores
-            juntos son muchos más animales que los linces solos.
+            Entonces encajan mejor algunas filas de la tabla: todos los depredadores juntos son
+            muchos más animales que los linces solos, y casi todos cazan también liebres.
           </li>
           <li>
-            No. Que un modelo muestre el mismo patrón que la naturaleza no demuestra que la causa
-            sea la misma. Aquí el patrón incluso se ajustó a propósito.
+            No. La simulación muestra que bastan reglas sencillas para cada animal para que surjan
+            subidas y bajadas. Eso no demuestra que la naturaleza funcione igual, y menos aún si los
+            valores se eligieron para que encajaran.
           </li>
           <li>
             Con áreas en las que se cambia una sola cosa y áreas sin cambios para comparar. Así se
@@ -1639,9 +2229,9 @@
 
     <h2>Fuentes</h2>
     <p>
-      Las mediciones proceden de la simulación. La división en nivel básico y avanzado sigue el plan
-      de estudios de Hesse (Alemania). Las leyes de Volterra no figuran en él, pero aparecen en el
-      material complementario.
+      Las reglas y las mediciones proceden de la simulación. La división en nivel básico y avanzado
+      sigue el plan de estudios de Hesse (Alemania). Las leyes de Volterra no figuran en él, pero
+      aparecen en el material complementario.
     </p>
     <ul>
       <li>
@@ -1673,6 +2263,11 @@
         <a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
       </li>
       <li>
+        G. Mowat, K. G. Poole, M. O’Donoghue (2000): Ecology of Lynx in Northern Canada and Alaska,
+        pp. 269 y 271 (en inglés). Éxito en la caza, otras presas.
+        <a href="https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/Mowat%20et%20al.%202000.pdf">PDF</a>
+      </li>
+      <li>
         US Forest Service, Fire Effects Information System (en inglés):
         <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
         canadensis</a>,
@@ -1682,9 +2277,9 @@
       <li>
         Wikipedia:
         <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (en
-        alemán); en inglés:
+        alemán), también la recuperación más rápida de la presa; en inglés:
         <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
-        equations</a>, historia,
+        equations</a>, historia y medias,
         <a href="https://en.wikipedia.org/wiki/Huffaker%27s_mite_experiment">Huffaker’s mite
         experiment</a>, también los experimentos de Gause,
         <a href="https://en.wikipedia.org/wiki/Allee_effect">Allee effect</a>,

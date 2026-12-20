@@ -55,6 +55,8 @@ const DEFAULTS = {
   lynxSpacing: 40,            // it wants to be so far away from other lynxes
 
   trapping: 0,                // chance per second to get into a trap, for both species
+  hareHunting: 0,             // hunters shoot so many hares per minute
+  lynxHunting: 0,
   immigrants: 1,              // animals per minute and species that come over the pass. Without
                               // them the last lynxes are sometimes all males or all females
   carcassTime: 15,            // starved animals and skeletons stay for this time
@@ -452,7 +454,10 @@ class Model {
     this.time = 0;            // seconds since the start
     this.nextId = 1;
     this.carcasses = [];      // dead animals and skeletons that still lie there
-    this.deaths = { eaten: 0, haresStarved: 0, lynxesStarved: 0, lynxesOld: 0, struck: 0 };
+    this.deaths = {
+      eaten: 0, haresStarved: 0, lynxesStarved: 0, lynxesOld: 0, struck: 0, haresShot: 0,
+      lynxesShot: 0,
+    };
     this.stormEnd = 0;        // until then lightning strikes, see startStorm()
     this.hareBoxes = new Boxes(this.hares, size);
     this.lynxBoxes = new Boxes(this.lynxes, size);
@@ -549,6 +554,12 @@ class Model {
     this.moveHares();
     this.moveLynxes();
     this.letImmigrantsIn();
+    this.letHuntersShoot(this.hares, this.settings.hareHunting);
+    this.letHuntersShoot(this.lynxes, this.settings.lynxHunting);
+    this.removeDead();
+  }
+
+  removeDead() {
     this.hares.removeDead();
     this.keepPrey();
     this.lynxes.removeDead();
@@ -999,7 +1010,8 @@ class Model {
     animals.pause[mother] = pause;
   }
 
-  /** cause: 'starved', 'old', 'struck' by lightning or 'eaten', which leaves only the bones. */
+  /** cause: 'starved', 'old', 'shot', 'struck' by lightning or 'eaten', which leaves only the
+      bones. */
   die(animals, i, cause) {
     const isHare = animals === this.hares;
     const adultAge = isHare ? this.settings.hareAdultAge : this.settings.lynxAdultAge;
@@ -1148,6 +1160,35 @@ class Model {
     }
     this.deaths.struck += 1;
     return true;
+  }
+
+
+  // ----- Intervention: hunters -----
+
+  /** Hunters shoot so many animals per minute on average, chosen by chance. Like the lynxes, they
+      do not find hares in bushes. */
+  letHuntersShoot(animals, perMinute) {
+    if (perMinute === 0 || animals.count === 0) {
+      return;                               // without a random number, so the run stays the same
+    }
+    if (this.random() >= (perMinute / 60) * STEP_TIME) {
+      return;
+    }
+    const first = Math.floor(this.random() * animals.count);
+    for (let k = 0; k < animals.count; k += 1) {
+      const i = (first + k) % animals.count;
+      if (!animals.isDead[i] && !animals.isHidden[i]) {
+        this.shoot(animals, i);
+        return;
+      }
+    }
+  }
+
+  /** The animal lies there like a starved one. Between two steps, removeDead() has to follow. */
+  shoot(animals, i) {
+    const number = animals === this.hares ? 'haresShot' : 'lynxesShot';
+    this.deaths[number] += 1;
+    this.die(animals, i, 'shot');
   }
 
 

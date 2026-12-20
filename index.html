@@ -31,6 +31,7 @@
         <span id="lynx_details"></span>
       </div>
     </div>
+    <p id="shot_count" hidden></p>
   </header>
 
   <!-- Appears when a species has died out -->
@@ -105,6 +106,46 @@
     </footer>
   </div>
 
+  <!-- They move the view as long as they are held down, see navigation.js -->
+  <div id="pad" role="group" aria-label="Moving the view" data-label>
+    <button class="symbol" type="button" data-move="closer" data-label
+      title="Zoom in" aria-label="Zoom in">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 4 10.5 H 20 V 13.5 H 4 Z M 10.5 4 H 13.5 V 20 H 10.5 Z" />
+      </svg>
+    </button>
+    <button class="symbol" type="button" data-move="forward" data-label
+      title="Forward" aria-label="Forward">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 12 3 L 20 12 H 15 V 21 H 9 V 12 H 4 Z" />
+      </svg>
+    </button>
+    <button class="symbol" type="button" data-move="farther" data-label
+      title="Zoom out" aria-label="Zoom out">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 4 10.5 H 20 V 13.5 H 4 Z" /></svg>
+    </button>
+    <button class="symbol" type="button" data-move="left" data-label
+      title="Turn left" aria-label="Turn left">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="arrow" d="M 18 20 V 13 A 5 5 0 0 0 13 8 H 9" />
+        <path d="M 3 8 L 10 3 V 13 Z" />
+      </svg>
+    </button>
+    <button class="symbol" type="button" data-move="back" data-label
+      title="Back" aria-label="Back">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M 12 21 L 4 12 H 9 V 3 H 15 V 12 H 20 Z" />
+      </svg>
+    </button>
+    <button class="symbol" type="button" data-move="right" data-label
+      title="Turn right" aria-label="Turn right">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="arrow" d="M 6 20 V 13 A 5 5 0 0 1 11 8 H 15" />
+        <path d="M 21 8 L 14 3 V 13 Z" />
+      </svg>
+    </button>
+  </div>
+
   <aside id="settings" aria-label="Settings" data-label hidden>
     <div id="sliders"></div>
     <div class="buttons">
@@ -148,6 +189,8 @@
   <script src="animals.js"></script>
   <script src="movement.js"></script>
   <script src="storm.js"></script>
+  <script src="navigation.js"></script>
+  <script src="hunting.js"></script>
   <script src="valley.js"></script>
 
 </body>

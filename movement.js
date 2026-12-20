@@ -547,7 +547,7 @@ function showCarcass(carcass, settings, now) {
     motion[copy * 4 + 1] = isHare ? -0.35 : 0.25;
     motion[copy * 4 + 2] = isHare ? 0.1 : 0;
     motion[copy * 4 + 3] = isHare ? -0.5 : 0.15;
-    let grey = smoothStep(0, 2, age);             // starved or died of old age
+    let grey = smoothStep(0, 2, age);             // starved, shot or died of old age
     if (carcass.cause === 'struck') {
       grey = 2;                                   // black with soot
     } else if (wasEaten) {

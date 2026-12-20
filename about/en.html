@@ -21,6 +21,19 @@
 
     <h1>Predator and prey</h1>
 
+    <h2>What the simulation shows</h2>
+    <p>
+      Snowshoe hares and Canada lynxes live in a valley in Canada. Every animal looks for food and
+      mates on its own, hunts or flees, has young and dies. Only two things are programmed: how the
+      grass grows and how a single animal behaves. No rule says how many animals there are or that
+      their numbers go up and down. This arises by itself.
+    </p>
+    <p>
+      All rules with their values are at the <a href="../tutorial/en.html#programmed">beginning of
+      the tutorial</a>: how the grass grows, when animals eat, flee and hunt, how they multiply and
+      what they die of.
+    </p>
+
     <h2>Snowshoe hare and Canada lynx</h2>
     <p>
       The <strong>snowshoe hare</strong> (<i lang="la">Lepus americanus</i>) lives in the conifer
@@ -95,6 +108,11 @@
       </li>
     </ol>
     <p>
+      After an intervention that happens only once, such as a thunderstorm, the prey usually
+      recovers first: it has fewer enemies and multiplies faster. The predator, however, finds
+      little to eat at first.
+    </p>
+    <p>
       The third law also explains what D’Ancona observed: fishing reduces predators and prey. With
       less fishing the effect is reversed, and the predatory fish increase. In the same way, poisons
       against pests can do the opposite of what they should if they also kill the enemies of the
@@ -115,95 +133,113 @@
     </p>
     <p>
       Reproduction changes as well: depending on the phase, a female hare has 6.9 to 18.9 young per
-      year on average.
+      year on average. Female lynxes have four to five young per litter when there are many hares,
+      and hardly any for about two years at the low point. That is why the satiation of the mother
+      decides about the number of young in the simulation, too.
     </p>
 
     <h2>The valley</h2>
     <p>
-      The valley of the simulation is invented. The ground is green where many plants stand, and
-      yellowish brown where the hares have eaten them. One hare can hide in every bush. Young
-      animals are small and have a large head and large eyes, pregnant females are rounder. Starved
-      animals lie on their side and are grey.
+      The valley of the simulation is invented. The ground is green where there is plenty of grass,
+      and brown where the hares have eaten it. Above all young hares and pregnant females hide in
+      the bushes as long as a lynx is nearby. Young animals are small and have a large head and
+      large eyes, pregnant females are rounder. Of eaten hares a skeleton remains, starved animals
+      lie on their side and are grey.
     </p>
     <p>
       The simulation runs from the beginning. “Pause” halts it; a second click on it or “Start” lets
-      it go on. The button with the circular arrow asks first and then returns everything to the
-      start, also the sliders. “Restart” in the settings begins again as well, but keeps the
-      settings.
+      it go on. With 2×, 5× and 10× the time passes faster. The button with the flash starts a
+      thunderstorm that kills half of all hares and half of all lynxes. The button with the circular
+      arrow asks first and then returns everything to the start, also the sliders. “Restart” in the
+      settings begins again as well, but keeps the settings.
     </p>
     <p>
-      The curves are hidden at first. “Time course” shows the numbers against time, “Phase diagram”
-      the lynxes against the hares. “Copy the readings” puts all values on the clipboard, for
-      example for a spreadsheet.
+      The six buttons at the bottom right move the view: forward, back, turn and zoom. The arrow
+      keys and the keys + and − do the same. The “Hunting mode” is off at the start. When it is
+      switched on in the settings, you shoot an animal by tapping it, and two sliders send out
+      hunters who shoot only hares or only lynxes.
+    </p>
+    <p>
+      Curves and settings are hidden at first. “Time course” shows the numbers of the last 20
+      minutes, “Phase diagram” the lynxes against the hares. “Copy the readings” puts all values
+      since the start on the clipboard, for example for a spreadsheet.
     </p>
 
-    <h2>How the simulation calculates</h2>
+    <h2 id="calculation">How the simulation calculates</h2>
     <ul>
       <li>
         It does not use the equations of Lotka and Volterra. Every animal has its own place, age and
-        energy, and the curves are counted. The ups and downs are not built in.
+        satiation, and the curves are counted.
       </li>
       <li>
-        One step is one day. The valley is 70 × 70 squares large. In every square the plants grow
-        again logistically.
+        Ten times per second every animal decides what is most important for it at the moment, and
+        runs a small distance. Every half second it looks around for grass, prey and its own
+        species. In one step it turns by 40 degrees at most, without a goal by 10 degrees at most.
       </li>
       <li>
-        A hare walks around at random and eats what grows on its square. The more there is, the more
-        energy it gains. In a bush no lynx finds it. If it is full, it hardly moves there.
-      </li>
-      <li>
-        A lynx walks around at random, too. If a hare without a hiding place is close, the lynx
-        catches it with a probability of 4.5% per day. Lynxes that are full do not hunt. Hungry ones
-        get 75% of what they need from other prey, for example squirrels.
-      </li>
-      <li>
-        A female becomes pregnant if it has enough energy and a grown-up male is close. The
-        pregnancy lasts 37 days for hares and 63 days for lynxes. A litter has 3 young hares, or at
-        most 2.4 young lynxes on average; the hungrier the mother is, the fewer there are.
-      </li>
-      <li>
-        Animals die when their energy is used up, when they are eaten, by chance for other reasons,
-        or because they are too old.
+        For the inner map, each of the 2,500 plots of the meadow has an attraction. For the hares it
+        ranges from −1 (bare) to +1 (full). For the lynxes every hare counts +1, and every lynx
+        takes away as much as there are hares per lynx on average. Ten times per second every plot
+        passes 98% of its value on to its four neighbours. So an animal feels a good place from far
+        away, too, but more weakly. Without a goal it follows the map half as strongly as its
+        present direction.
       </li>
       <li>
         Chance comes from a calculation rule. That is why the simulation runs the same way after
         every reset. “Another random run” changes this.
+      </li>
+      <li>
+        There is a limit only for technical reasons: there is room for 8,000 animals of each
+        species. In 40 runs with the default values there were never more than 2,409 hares and 518
+        lynxes.
       </li>
     </ul>
 
     <h2>Simplifications</h2>
     <ul>
       <li>
-        There are far too many lynxes: on average one for about eight hares. In nature there are
-        hundreds to thousands of hares for one lynx. The lynxes of the simulation stand for all
-        predators together, and in return they eat little: one hare is enough for a month. A real
-        lynx needs one about every two days.
+        The values were found by trying: both species should survive in the long run, and the lynxes
+        should limit the hares before the grass runs short. So the ups and downs prove nothing about
+        nature.
       </li>
-      <li>The lynxes follow the hares about four years later, in nature it is one to two.</li>
       <li>
-        The settings were chosen so that the rhythm lasts about ten years. So it proves nothing.
-        Only the length of the pregnancies and roughly the numbers of young and of litters are taken
-        from nature.
+        There are far too many lynxes: on average one for about five hares. In nature there are
+        hundreds to thousands of hares for one lynx. The lynxes of the simulation stand for all
+        predators together.
+      </li>
+      <li>
+        The meadow is tiny. A snowshoe hare is 41 to 52 cm long, so 300 hare lengths are only about
+        140 m. Even with 2,300 hares per square kilometre, only about 45 would live there, and a
+        single lynx needs a range of at least 8 square kilometres.
+      </li>
+      <li>
+        Time runs in fast motion, but not everything equally fast. The ups and downs take a good
+        five minutes instead of ten years. A female hare is pregnant for 8 s instead of 37 days, a
+        female lynx for 6 s instead of 63 days.
+      </li>
+      <li>
+        The lynxes follow the hares after a good quarter of the period, in nature after one tenth to
+        one fifth.
+      </li>
+      <li>
+        A lynx is three times as fast as a hare and catches every one that does not reach a bush. In
+        nature only 19 to 57% of its chases succeed. When hares are scarce, it also eats other
+        animals more often there, for example red squirrels.
       </li>
       <li>
         There are no seasons. In nature, hares have young only in the warm half of the year, and in
         winter their fur turns white.
       </li>
       <li>
-        Young animals live on their own from the first day, and young lynxes hunt at once. In
-        nature, hares are suckled for about four weeks, and young lynxes stay with their mother for
-        nine to ten months.
+        Young animals live on their own at once, and young lynxes hunt right away. In nature, hares
+        are suckled for about four weeks, and young lynxes stay with their mother for nine to ten
+        months.
       </li>
+      <li>Hares never die of diseases or old age.</li>
       <li>
-        The valley is closed. Animals from outside only come in if the slider “Immigrants over the
-        pass” is turned up.
-      </li>
-      <li>
-        All animals start at the same time. That is why the numbers jump in the first two to three
-        years.
-      </li>
-      <li>
-        Compared with the valley, the animals are drawn much too large, so that you can see them.
+        On average one hare and one lynx per minute come over the pass. The slider “Immigrants over
+        the pass” can close the valley. Then both species survived 40 minutes in 19 of 20 runs, with
+        immigrants in 40 of 40.
       </li>
     </ul>
 
@@ -232,6 +268,11 @@
         <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
       </li>
       <li>
+        G. Mowat, K. G. Poole, M. O’Donoghue (2000): Ecology of Lynx in Northern Canada and Alaska,
+        pp. 265–306. Young of the lynxes, hunting success, other prey.
+        <a href="https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/Mowat%20et%20al.%202000.pdf">PDF</a>
+      </li>
+      <li>
         US Forest Service, Fire Effects Information System:
         <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
         canadensis</a>, pregnancy, litters, density, rearing;
@@ -239,9 +280,9 @@
         americanus</a>, pregnancy, litters, suckling
       </li>
       <li>
-        Wikipedia: <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>, how many
-        hares it needs and density of the hares;
-        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, food, fur and
+        Wikipedia: <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>, size of its
+        range and density of the hares;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, food, size, fur and
         enemies
       </li>
       <li>
@@ -253,7 +294,7 @@
         <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
         equations</a>, equations, assumptions and history;
         <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (in
-        German), the three laws and pest control
+        German), the three laws, faster recovery of the prey and pest control
       </li>
     </ul>
 

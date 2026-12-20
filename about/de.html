@@ -21,6 +21,19 @@
 
     <h1>Räuber und Beute</h1>
 
+    <h2>Was die Simulation zeigt</h2>
+    <p>
+      In einem Tal in Kanada leben Schneeschuhhasen und Kanadaluchse. Jedes Tier sucht für sich
+      Futter und Partner, jagt oder flieht, bekommt Junge und stirbt. Einprogrammiert ist nur, wie
+      das Gras wächst und wie sich ein einzelnes Tier verhält. Wie viele Tiere es gibt und dass ihre
+      Zahlen auf und ab gehen, steht in keiner Regel. Es entsteht von selbst.
+    </p>
+    <p>
+      Alle Regeln mit ihren Werten stehen am <a href="../tutorial/de.html#programmed">Anfang des
+      Tutorials</a>: wie das Gras wächst, wann Tiere fressen, fliehen und jagen, wie sie sich
+      vermehren und woran sie sterben.
+    </p>
+
     <h2>Schneeschuhhase und Kanadaluchs</h2>
     <p>
       In den Nadelwäldern Kanadas und Alaskas lebt der <strong>Schneeschuhhase</strong>
@@ -96,6 +109,11 @@
       </li>
     </ol>
     <p>
+      Nach einem einmaligen Eingriff wie einem Gewitter erholt sich meist die Beute zuerst: Sie hat
+      weniger Feinde und vermehrt sich schneller. Der Räuber findet dagegen zunächst wenig zu
+      fressen.
+    </p>
+    <p>
       Die dritte Regel erklärt auch D’Anconas Beobachtung: Fischerei dezimiert Räuber und Beute.
       Wird weniger gefischt, kehrt sich die Wirkung um, und die Raubfische nehmen zu. Auch Gifte
       gegen Schädlinge können so das Gegenteil bewirken, wenn sie deren Feinde mit töten.
@@ -115,99 +133,112 @@
     </p>
     <p>
       Auch die Fortpflanzung schwankt mit: Ein Hasenweibchen bekommt je nach Phase im Mittel 6,9 bis
-      18,9 Junge im Jahr.
+      18,9 Junge im Jahr. Luchsinnen haben vier bis fünf Junge pro Wurf, wenn es viele Hasen gibt,
+      und im Tiefstand etwa zwei Jahre lang fast keine. Deshalb entscheidet auch in der Simulation
+      die Sättigung der Mutter über die Zahl der Jungen.
     </p>
 
     <h2>Das Tal</h2>
     <p>
-      Das Tal der Simulation ist erfunden. Der Boden ist grün, wo viele Pflanzen stehen, und
-      gelbbraun, wo die Hasen sie abgefressen haben. In jedem Busch kann sich ein Hase verstecken.
-      Jungtiere sind klein und haben einen großen Kopf und große Augen, trächtige Weibchen sind
-      runder. Verhungerte Tiere liegen grau auf der Seite.
+      Das Tal der Simulation ist erfunden. Der Boden ist grün, wo viel Gras steht, und braun, wo die
+      Hasen es abgefressen haben. In den Büschen verstecken sich vor allem junge Hasen und trächtige
+      Häsinnen, solange ein Luchs in der Nähe ist. Jungtiere sind klein und haben einen großen Kopf
+      und große Augen, trächtige Weibchen sind runder. Von gefressenen Hasen bleibt ein Skelett,
+      verhungerte Tiere liegen grau auf der Seite.
     </p>
     <p>
       Die Simulation läuft von Anfang an. „Pause“ hält sie an; ein zweiter Klick darauf oder „Start“
-      lässt sie weiterlaufen. Der Knopf mit dem Kreispfeil fragt erst nach und setzt dann alles auf
-      den Anfang zurück, auch die Regler. „Neu starten“ bei den Reglern beginnt ebenfalls von vorn,
-      behält aber die Einstellungen.
+      lässt sie weiterlaufen. Mit 2×, 5× und 10× vergeht die Zeit schneller. Der Knopf mit dem Blitz
+      löst ein Gewitter aus, das die Hälfte der Hasen und die Hälfte der Luchse tötet. Der Knopf mit
+      dem Kreispfeil fragt erst nach und setzt dann alles auf den Anfang zurück, auch die Regler.
+      „Neu starten“ bei den Reglern beginnt ebenfalls von vorn, behält aber die Einstellungen.
     </p>
     <p>
-      Die Kurven sind am Anfang ausgeblendet. „Verlauf“ zeigt die Zahlen gegen die Zeit,
-      „Phasendiagramm“ die Luchse gegen die Hasen. „Messwerte kopieren“ legt alle Werte in die
-      Zwischenablage, zum Beispiel für ein Tabellenprogramm.
+      Die sechs Knöpfe unten rechts bewegen die Ansicht: vor, zurück, drehen und zoomen. Dasselbe
+      tun die Pfeiltasten und die Tasten + und −. Der „Jagdmodus“ ist am Anfang aus. Ist er bei den
+      Reglern eingeschaltet, erlegt man ein Tier, indem man es antippt, und zwei Regler schicken
+      Jäger los, die nur Hasen oder nur Luchse erlegen.
+    </p>
+    <p>
+      Kurven und Regler sind am Anfang ausgeblendet. „Verlauf“ zeigt die Zahlen der letzten 20
+      Minuten, „Phasendiagramm“ die Luchse gegen die Hasen. „Messwerte kopieren“ legt alle Werte
+      seit dem Start in die Zwischenablage, zum Beispiel für ein Tabellenprogramm.
     </p>
 
-    <h2>So rechnet die Simulation</h2>
+    <h2 id="calculation">So rechnet die Simulation</h2>
     <ul>
       <li>
         Sie rechnet nicht mit den Gleichungen von Lotka und Volterra. Jedes Tier hat seinen eigenen
-        Ort, sein Alter und seine Energie, und die Kurven werden gezählt. Das Auf und Ab ist nicht
-        vorgegeben.
+        Ort, sein Alter und seine Sättigung, und die Kurven werden gezählt.
       </li>
       <li>
-        Ein Schritt ist ein Tag. Das Tal ist 70 × 70 Felder groß. In jedem Feld wachsen die Pflanzen
-        logistisch nach.
+        Zehnmal pro Sekunde entscheidet jedes Tier, was für es gerade am wichtigsten ist, und läuft
+        ein kleines Stück. Nach Gras, Beute und Artgenossen sieht es sich jede halbe Sekunde um. Pro
+        Schritt dreht es sich um höchstens 40 Grad, ohne Ziel um höchstens 10 Grad.
       </li>
       <li>
-        Ein Hase läuft zufällig umher und frisst, was auf seinem Feld wächst. Je mehr dort steht,
-        desto mehr Energie gewinnt er. In einem Busch findet ihn kein Luchs. Ist er satt, bleibt er
-        dort fast an derselben Stelle.
-      </li>
-      <li>
-        Ein Luchs läuft ebenfalls zufällig umher. Ist ein Hase ohne Versteck in der Nähe, erwischt
-        er ihn mit einer Wahrscheinlichkeit von 4,5&nbsp;% pro Tag. Satte Luchse jagen nicht.
-        Hungrige decken 75&nbsp;% ihres Bedarfs aus anderer Beute, zum Beispiel Eichhörnchen.
-      </li>
-      <li>
-        Ein Weibchen wird trächtig, wenn es genug Energie hat und ein erwachsenes Männchen in der
-        Nähe ist. Die Tragzeit dauert bei Hasen 37 und bei Luchsen 63 Tage. Ein Wurf hat 3 junge
-        Hasen oder höchstens 2,4 junge Luchse im Mittel; je hungriger die Luchsin ist, desto weniger
-        sind es.
-      </li>
-      <li>
-        Tiere sterben, wenn ihre Energie aufgebraucht ist, wenn sie gefressen werden, zufällig aus
-        anderen Gründen oder weil sie zu alt sind.
+        Für die innere Karte hat jede der 2.500 Flächen der Wiese eine Anziehungskraft. Bei den
+        Hasen reicht sie von −1 (kahl) bis +1 (voll). Bei den Luchsen zählt jeder Hase +1, und jeder
+        Luchs zieht so viel ab, wie im Mittel Hasen auf einen Luchs kommen. Zehnmal pro Sekunde gibt
+        jede Fläche 98&nbsp;% ihres Werts an die vier Nachbarn weiter. So spürt ein Tier eine gute
+        Stelle auch von weitem, aber schwächer. Ohne Ziel folgt es der Karte halb so stark wie
+        seiner bisherigen Richtung.
       </li>
       <li>
         Der Zufall kommt aus einer Rechenvorschrift. Deshalb läuft die Simulation nach jedem
         Zurücksetzen gleich ab. „Anderer Zufall“ ändert das.
+      </li>
+      <li>
+        Eine Grenze gibt es nur aus technischen Gründen: Für jede Art ist Platz für 8.000 Tiere. In
+        40 Läufen mit den Standardwerten waren es nie mehr als 2.409 Hasen und 518 Luchse.
       </li>
     </ul>
 
     <h2>Vereinfachungen</h2>
     <ul>
       <li>
-        Es gibt viel zu viele Luchse: im Mittel einen auf etwa acht Hasen. In der Natur kommen auf
+        Die Werte sind durch Ausprobieren gefunden: Beide Arten sollen auf Dauer überleben, und die
+        Luchse sollen die Hasen begrenzen, bevor das Gras knapp wird. Dass es ein Auf und Ab gibt,
+        beweist deshalb nichts über die Natur.
+      </li>
+      <li>
+        Es gibt viel zu viele Luchse: im Mittel einen auf etwa fünf Hasen. In der Natur kommen auf
         einen Luchs Hunderte bis Tausende von Hasen. Die Luchse der Simulation stehen für alle
-        Räuber zusammen und fressen dafür wenig: Ein Hase reicht ihnen für einen Monat. Ein echter
-        Luchs braucht etwa alle zwei Tage einen.
+        Räuber zusammen.
       </li>
       <li>
-        Die Luchse folgen den Hasen etwa vier Jahre später, in der Natur sind es ein bis zwei.
+        Die Wiese ist winzig. Ein Schneeschuhhase ist 41 bis 52 cm lang, 300 Hasenlängen sind also
+        nur etwa 140 m. Selbst bei 2.300 Hasen pro Quadratkilometer lebten dort nur etwa 45, und ein
+        einziger Luchs braucht ein Gebiet von mindestens 8 Quadratkilometern.
       </li>
       <li>
-        Die Einstellungen sind so gewählt, dass der Rhythmus etwa zehn Jahre dauert. Er beweist also
-        nichts. Aus der Natur stammen nur die Tragzeiten und ungefähr die Zahl der Jungen und der
-        Würfe.
+        Die Zeit läuft im Zeitraffer, aber nicht alles gleich schnell. Ein Auf und Ab dauert gut
+        fünf Minuten statt zehn Jahre. Eine Häsin ist 8 s trächtig statt 37 Tage, eine Luchsin 6 s
+        statt 63 Tage.
+      </li>
+      <li>
+        Die Luchse folgen den Hasen nach gut einem Viertel der Periode, in der Natur nach einem
+        Zehntel bis einem Fünftel.
+      </li>
+      <li>
+        Ein Luchs ist dreimal so schnell wie ein Hase und erwischt jeden, der keinen Busch erreicht.
+        In der Natur gelingen ihm nur 19 bis 57&nbsp;% der Verfolgungen. Wenn Hasen knapp sind,
+        frisst er dort auch öfter andere Tiere, zum Beispiel Rothörnchen.
       </li>
       <li>
         Es gibt keine Jahreszeiten. In der Natur bekommen Hasen nur in der warmen Jahreshälfte
         Junge, und im Winter wird ihr Fell weiß.
       </li>
       <li>
-        Jungtiere leben vom ersten Tag an allein, und junge Luchse jagen sofort. In der Natur werden
-        Hasen etwa vier Wochen gesäugt, und junge Luchse bleiben neun bis zehn Monate bei der
-        Mutter.
+        Jungtiere leben sofort allein, und junge Luchse jagen gleich. In der Natur werden Hasen etwa
+        vier Wochen gesäugt, und junge Luchse bleiben neun bis zehn Monate bei der Mutter.
       </li>
+      <li>Hasen sterben nie an Krankheiten oder Altersschwäche.</li>
       <li>
-        Das Tal ist abgeschlossen. Nur wenn der Regler „Einwanderer über den Pass“ aufgedreht ist,
-        kommen Tiere von außen dazu.
+        Pro Minute kommen im Mittel ein Hase und ein Luchs über den Pass. Mit dem Regler
+        „Einwanderer über den Pass“ lässt sich das Tal schließen. Dann überlebten beide Arten in 19
+        von 20 Läufen 40 Minuten, mit Einwanderern in 40 von 40.
       </li>
-      <li>
-        Am Anfang beginnen alle Tiere gleichzeitig. Deshalb springen die Zahlen in den ersten zwei
-        bis drei Jahren.
-      </li>
-      <li>Die Tiere sind im Vergleich zum Tal viel zu groß gezeichnet, damit man sie sieht.</li>
     </ul>
 
     <h2>Quellen</h2>
@@ -235,6 +266,11 @@
         <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
       </li>
       <li>
+        G. Mowat, K. G. Poole, M. O’Donoghue (2000): Ecology of Lynx in Northern Canada and Alaska,
+        S. 265–306 (englisch). Junge der Luchse, Erfolg bei der Jagd, andere Beute.
+        <a href="https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/Mowat%20et%20al.%202000.pdf">PDF</a>
+      </li>
+      <li>
         US Forest Service, Fire Effects Information System (englisch):
         <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
         canadensis</a>, Tragzeit, Würfe, Dichte, Aufzucht;
@@ -243,9 +279,9 @@
       </li>
       <li>
         Wikipedia (englisch): <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>,
-        Bedarf an Hasen und Dichte der Hasen;
-        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, Nahrung, Fell und
-        Feinde
+        Größe seines Gebiets und Dichte der Hasen;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, Nahrung, Größe,
+        Fell und Feinde
       </li>
       <li>
         V. Volterra (1926): Fluctuations in the Abundance of a Species considered Mathematically.
@@ -257,7 +293,7 @@
         <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
         equations</a> (englisch), Gleichungen, Annahmen und Geschichte;
         <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a>, die
-        drei Regeln und Schädlingsbekämpfung
+        drei Regeln, schnellere Erholung der Beute und Schädlingsbekämpfung
       </li>
     </ul>
 

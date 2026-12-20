@@ -10,17 +10,6 @@ Repository: https://github.com/untergasser/animal_valley (GPL-3.0)
 Status (2026-12-20): prototype. Tested in Firefox 161 and in WebKit (WebKitGTK 2.52), not yet in
 Chrome and not on a real iPad.
 
-**Trial of a new model in real time (since 2026-12-20).** Page, model and tools are already new. The
-sections "The model", "Measured results" and "Known weaknesses" below, `README.md`, `about/` and
-`tutorial/` still describe the old one (commit 2b35673). The user wants to try it first: adapt them
-only when the user has agreed. Measured with the new one: 80 of 80 runs of 40 minutes without
-extinction. The hares peak every 318 s (median), 95 % of the peaks are between 1,000 and 2,200, the
-lynxes peak 88 s later. Per minute, 655 hares are eaten, hardly any starve, and 48 lynxes starve.
-Without lynxes, the hares eat the meadow bare at about 2,500, then 1,500 to 1,900 remain. After
-a thunderstorm the hares are back first in 77 % of 128 cases, after 114 s, the lynxes after 174 s;
-if it comes while the hares increase, after 37 s and 111 s. Trapping of 38 % per minute: 1,030
-instead of 779 hares, 23 instead of 167 lynxes.
-
 ## Files
 
 - `index.html`: the page with its texts in English, loads the scripts
@@ -33,15 +22,19 @@ instead of 779 hares, 23 instead of 167 lynxes.
 - `animals.js`: bodies of hare, lynx, their young and the skeleton, and how their parts move
 - `movement.js`: turns the places of the model into hops and steps, draws all animals
 - `storm.js`: the thunderstorm: darkness, rain and lightning
+- `navigation.js`: six buttons at the bottom right and keys that move the view
+- `hunting.js`: the hunting mode: which animal a tap hits. The hunters of the two sliders are in
+  `model.js`
 - `valley.js`: camera, time, curves, settings, device test
 - `translations.js`: German, Spanish, French and Chinese, number formats, choice of the language
 - `three.js`: Three.js 0.187.0 with OrbitControls as one ordinary script. Never edit it, it is
   written by `tools/build_three.js`. `three.LICENSE.txt` (MIT) has to stay next to it
 - `about/de.html`, `en`, `es`, `fr`, `zh`: background page (biology, the equations, how the
   simulation calculates, simplifications, sources), linked as "Background" in the footer
-- `tutorial/de.html`, `en`, `es`, `fr`, `zh`: learning unit with 9 experiments and 8 tasks
-  (solutions fold out) for topic Q3.1 of the Hessian curriculum, figures as SVG in the page;
-  linked as "Tutorial" in the footer, opens in a new tab
+- `tutorial/de.html`, `en`, `es`, `fr`, `zh`: learning unit for topic Q3.1 of the Hessian
+  curriculum. Chapter 1 (`#programmed`) describes all rules with their values, then come 10
+  experiments and 8 tasks (solutions fold out), figures as SVG in the page; linked as "Tutorial" in
+  the footer, opens in a new tab
 - `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
 - `tools/`: web server, test and measurements, see Commands
 
@@ -96,11 +89,13 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 11. **Five languages:** texts are English in `index.html` and `valley.js`; German, Spanish, French
     and Chinese are in `TRANSLATIONS` (key = English text). Every new text needs all four. In
     `index.html`, `data-text` marks texts and `data-label` marks `aria-label`s to translate.
-12. **Background page and tutorial must match the simulation.** The results in the tutorial were
-    measured with seed 1, so that every class sees the same numbers. When the model, its settings or
-    the buttons change, repeat the experiments and update all five files in `about/` and `tutorial/`
-    together. Numbers, figures and ids (`experiment-5`, `task-3`) are the same in every language.
-    Names of buttons and sliders are quoted as in `TRANSLATIONS`. Every fact needs a source.
+12. **Background page and tutorial must match the simulation.** Chapter 1 of the tutorial has to
+    name every rule and value of `model.js`, also the constants outside of `DEFAULTS`. The results
+    were measured with seed 1, so that every class sees the same numbers, and as the mean of 20 runs
+    (seeds 1 to 20, minutes 5 to 25). When the model, its settings or the buttons change, repeat the
+    experiments and update all five files in `about/` and `tutorial/` together. Numbers, figures and
+    ids (`experiment-5`, `task-3`) are the same in every language. Names of buttons and sliders are
+    quoted as in `TRANSLATIONS`. Every fact needs a source.
 13. **The code is also for upper secondary students to read:** meaningful names, short comments in
     simple English, no dense one-liners, 2 spaces per level, at most 100 characters per line.
 
@@ -114,7 +109,7 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   30 s. Lynxes: three times as fast, see hares as far as they run in 30 s, go to the nearest, are
   full for 3 s, starve after 30 s. Hares notice them 2 s before and flee. Starved animals stay as
   animals, eaten ones as skeletons, both for 15 s. Added with the user's consent: bushes as refuge,
-  4 young instead of 8, lynxes have young as well, immigrants, time in minutes instead of years.
+  lynxes have young as well, immigrants, time in minutes instead of years.
 - Both species are loners and keep their distance. A goal (grass, prey, mate) belongs to the nearest
   one, the others take the next best.
 - Mainly young and pregnant hares hide, and only in danger. Hunger drives them out. Hungry hares do
@@ -130,9 +125,16 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Lynxes should not starve next to hares, and few of them should starve at all: hungry animals have
   no young, only after several meals. Above that, the satiation decides about the size of the
   litter. In return, lynxes survive longer without food. The same holds for hares.
+- The tutorial begins with an exact description of everything that is programmed: how the grass
+  grows, how hares and lynxes multiply, and so on. After that the valley develops freely, without
+  further interventions or limits.
 - Interventions can be shown: a thunderstorm kills half of both species (Volterra's third law). The
   whole picture must never flash, because flickering light can cause seizures.
 - Animals never glide: hares sit and leap, lynxes put their paws down without sliding.
+- Navigation with buttons: forward, back, turn, zoom in and out. Dragging works as before.
+- Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
+  animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
+  animals look like starved ones, without a weapon and without blood.
 - The curves are measured and only shown on demand. The settings are hidden at the start.
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
@@ -142,68 +144,80 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   the beginning, a second click on pause goes on. Reset asks in a dialog and then sets everything
   back to the start, only the language stays. "Restart" in the settings keeps the settings.
 
-Everything else (bushes, emergency food, pass, trapping, phase diagram, device test, the rest of the
-look) is a suggestion by Claude and may be changed.
+Everything else (bushes, pass, trapping, phase diagram, device test, the rest of the look) is a
+suggestion by Claude and may be changed.
 
 ## The model
 
-1 step = 1 day, valley = 70 × 70 squares, energy of every animal between 0 and 1.
+Described completely in chapter 1 of the tutorial, the values are in `DEFAULTS` and in the constants
+at the top of `model.js`. What is easily overlooked:
 
-- **Plants:** grow again in every square (logistic growth). The color of the ground shows them.
-- **Hare:** walks at random, eats, hides in bushes (room for one hare per bush), leaves the bush
-  when hungry.
-- **Lynx:** hunts the nearest unprotected hare within 1.1 squares. Hungry lynxes get 75 % of their
-  need from other prey.
-- **Reproduction:** a female needs a grown-up male within the search radius and enough energy.
-  Pregnancy 37 days for hares, 63 for lynxes. Well-fed lynx mothers have more young, this links
-  predator and prey.
-- **Death:** starved, eaten, other causes, age. Only starved animals stay, for 60 days.
+- The satiation is 1 if an animal eats as often as it likes. On average it is the wanted time
+  between meals divided by the real one. With less than 0.5 there are no young.
+- Two animals never share a goal, the nearer one gets it. Without this rule the lynxes next to a
+  crowd of hares starve.
+- The inner map of the lynxes counts hares per lynx, otherwise they hunt in packs.
+- Hares never die of old age. Without lynxes, only hunger limits them.
+- Hunters only draw random numbers if their slider is not 0. So runs without hunting stay the same.
+- `shoot()` between two steps needs `removeDead()` at once, otherwise a dead animal takes part in
+  the next step.
 
 ## Measured results
 
-Survival of both species over 100 years. The means are only for runs without extinction and
-without the first 10 years.
+Runs of 40 minutes, means without the first 5. "Closed" is without immigrants, the smaller valleys
+have the same number of animals per area at the start.
 
 | Case | Survived | Hares (mean) | Lynxes (mean) |
 |---|---|---|---|
-| Defaults (`size=70`) | 20 of 20 | 1,950 | 250 |
-| `size=50 haresAtStart=1000 lynxesAtStart=50` | 20 of 20 | 1,000 | 120 |
-| `size=35 haresAtStart=490 lynxesAtStart=24` | 15 of 20 | 490 | 60 |
-| `size=25 haresAtStart=250 lynxesAtStart=12` | 4 of 20 | 255 | 30 |
-| Trapping 31 % per year (`trapping=0.001`) | 12 of 20 | 2,760 | 90 |
-| Bushes 30 % instead of 40 % (`bushShare=0.3`) | 8 of 10 | 2,190 | 145 |
-| Bushes 20 % or none | 0 of 10 | | |
-| No emergency food (`otherPrey=0`) | 0 of 10 | | |
-| Search radius of hares 1 instead of 3 squares (`hareMateRadius=1`) | 1 of 10 | 2,210 | 130 |
-| Search radius of lynxes 1 instead of 20 (`lynxMateRadius=1`) | 10 of 10 | 2,060 | 230 |
+| Defaults | 40 of 40 | 835 | 174 |
+| Closed (`immigrants=0`) | 19 of 20 | 893 | 174 |
+| Closed, `size=250` | 18 of 20 | 606 | 113 |
+| Closed, `size=200` | 11 of 20 | 397 | 67 |
+| Closed, `size=150` | 5 of 20 | 231 | 45 |
+| Closed, `size=100` | 0 of 20 | | |
 
-- Period of the hares: median 9.0 years, mostly 7.7 to 10.1. The lynx peak follows 3.8 years
-  (median) after the hare peak (6 runs).
-- Trapping shows Volterra's third law (more prey, fewer predators). The cycles almost disappear,
-  and in 8 of 20 runs the lynxes die out.
-- The hares show the Allee effect: with a small search radius they find no mates and the system
-  collapses.
-- Computing time on a server with 2.1 GHz: 0.7 ms per day with 4,000 animals, 3.6 ms with 16,000.
-- At most about 4,600 animals at one time, shortly after the start.
+Runs of 25 minutes with seeds 1 to 20, means of minutes 5 to 25, as in the tutorial. Immigrants keep
+bringing back the species that has died out, so "survived" only counts in a closed valley.
+
+| Case | Hares (mean) | Lynxes (mean) |
+|---|---|---|
+| Defaults | 869 | 177 |
+| Trapping 26 % per minute (`trapping=0.005`) | 927 | 51 |
+| Trapping 70 % per minute (`trapping=0.02`) | 1,097 | 1 |
+| `hareLitter=4` / `12` | 669 / 1,038 | 60 / 240 |
+| `lynxLitter=1` / `4` | 1,118 / 346 | 71 / 104 |
+| Closed, `bushShare=0` / `0.03` / `0.15` | both survive in 0 / 5 / 20 of 20 | |
+| `lynxHunting=10` / `20` / `30` | 1,038 / 1,364 / 1,494 | 160 / 59 / 6 |
+| `hareHunting=60` / `100` / `200` | 814 / 616 / dies out | 137 / 95 / dies out |
+
+- Period of the hares: median 323 s, mostly 297 to 363. The lynx peak follows 91 s later. Hare
+  peaks: median 1,811, 97 % between 1,000 and 2,200. At most about 2,500 animals at one time.
+- Per minute, 609 hares and 76 lynxes are born, 599 hares are eaten, hardly any hare starves, 45
+  lynxes starve and 28 die of old age. A litter has 2.3 hares or 0.7 lynxes on average.
+- Without lynxes, the hares double every 20 s, eat the meadow bare and then settle at about 1,450.
+- After a thunderstorm the hares are back first in 77 % of 128 cases. If it comes while they
+  increase: after 37 s, the lynxes after 111 s.
+- Single runs differ a lot. Check a claim with 20 runs before it goes into the tutorial: in the run
+  with seed 1, for example, trapping of 38 % does not increase the hares.
 
 ## Known weaknesses
 
 - This is **not pure Lotka-Volterra:** limited plants, space, chance, hiding places, saturation and
   delay come in addition. Use it in class to discuss models, do not hide it.
-- The period was **set to about 10 years on purpose** by searching for suitable settings. It proves
-  nothing.
-- Far too many lynxes, about one for every eight hares. They stand for all predators together.
-- The lynx peak comes too late. In nature the delay is one to two years.
+- The values were **found by trying,** so that both species survive and the lynxes limit the hares.
+  The ups and downs prove nothing about nature.
+- Far too many lynxes, about one for every five hares. They stand for all predators together.
+- The meadow is tiny, about 140 m wide, and times do not fit together: the ups and downs take five
+  minutes instead of ten years, pregnancies 8 s and 6 s instead of 37 and 63 days.
+- After every peak there are many hungry lynxes for about a minute, because the remaining hares
+  hide. Settings without starving lynxes were only found where the grass limits the hares.
 - No seasons. Young animals live alone from birth, even young lynxes hunt at once.
-- Except for pregnancy, litter size and time between litters, the settings are chosen freely and
-  not taken from measured data.
-- Runs begin with 2 to 3 restless years, because all animals start at the same time.
 
 ## Still open
 
-1. Device test on a school iPad (settings, at the very bottom). If it is too slow: `size` 50 is
-   enough for stable runs. The landscape in `valley.js` is tied to it (`HALF`, `landscapeHeight()`,
-   `plantTrees()`). Other ways: fewer triangles in `animals.js`, smaller `setPixelRatio`.
+1. Device test on a school iPad (settings, at the very bottom). If it is too slow: fewer triangles
+   in `animals.js` or a smaller `setPixelRatio`. A smaller valley is no way out, species die out
+   there more easily.
 2. Ideal Lotka-Volterra curve on top of the measured one. Estimate its parameters from the
    readings, the sliders are not Lotka-Volterra rates.
 3. Have native speakers check the translations.
@@ -220,15 +234,16 @@ To clarify with the user:
 npm test
 npx html-validate@9 --preset standard index.html about/*.html tutorial/*.html legal/*.html
 LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' index.html base.css \
-  model.js shapes.js landscape.js plants.js faces.js animals.js movement.js storm.js valley.js \
-  tools/*.js
+  model.js shapes.js landscape.js plants.js faces.js animals.js movement.js storm.js \
+  navigation.js hunting.js valley.js tools/*.js
 ```
 
 Then test in the browser, **by double-click and via the web server**: start, pause, reset (also
 Escape), speeds, curves and phase diagram, reading a curve, copying, sliders, restart, device test,
-turning and zooming, all five languages with the links in the footer, a wide, a tall and a narrow
-window. No errors may appear in the console. All names of `valley.js` can be used there:
-`isHalted = true` stops the pictures, `showNextPicture(0)` draws one.
+the buttons and keys for the view, turning and zooming by dragging, the hunting mode, all five
+languages with the links in the footer, a wide, a tall and a narrow window. No errors may appear in
+the console. All names of `valley.js` can be used there: `isHalted = true` stops the pictures,
+`showNextPicture(0)` draws one.
 
 ## Working together
 

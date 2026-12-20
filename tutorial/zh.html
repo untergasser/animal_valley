@@ -21,75 +21,293 @@
 
     <h1>教程：捕食者与猎物</h1>
     <p>
-      本教程通过 9
-      个小实验带你了解这个模拟：先认识山谷和里面的动物，再观察雪兔和猞猁数量的上下波动，然后学习沃尔泰拉规律，最后探讨两个物种要生存下去需要什么。最好先自己测量并完成练习，然后再展开结果。
+      本教程通过 10
+      个小实验带你了解这个模拟。首先介绍程序中设定的全部规则，然后观察雪兔和猞猁数量的上下波动，学习沃尔泰拉规律，最后探讨两个物种要生存下去需要什么。最好先自己测量并完成练习，然后再展开结果。
     </p>
     <ul>
       <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边，或者在两个标签页之间切换。</li>
       <li>每个实验都从<strong>重置</strong>开始，即带圆形箭头的按钮。之后所有滑块都回到初始位置，模拟从头开始。</li>
-      <li>先调好滑块，再按<strong>重新开始</strong>（在滑块下方）。这样设置从第一天起就生效。</li>
+      <li>点“设置”按钮会出现滑块。先调好滑块，再按<strong>重新开始</strong>（在滑块下方）。这样设置从第一秒起就生效。</li>
       <li>设置相同时，模拟每次的过程都一样。所以自己测得的数值与结果一致，只会有很小的读数差异。</li>
+      <li>随机性的影响很大。因此在自己的运行结果旁边，常常还列出随机数各不相同的 20 次运行的平均值。</li>
       <li>标有<span class="level">提高水平</span>的部分只适用于提高课程，其他部分适用于基础课程和提高课程。</li>
     </ul>
 
     <nav class="contents" aria-label="目录">
       <p>第 1 部分：山谷</p>
       <ul>
-        <li><a href="#page">1 模拟</a></li>
-        <li><a href="#food-chain">2 谁吃谁？</a></li>
+        <li><a href="#programmed">1 程序中设定了什么</a></li>
+        <li><a href="#page">2 页面</a></li>
+        <li><a href="#food-chain">3 谁吃谁？</a></li>
       </ul>
       <p>第 2 部分：上下波动</p>
       <ul>
-        <li><a href="#prediction">3 先预测，再测量</a></li>
-        <li><a href="#feedback">4 数量为什么会上下波动？</a></li>
-        <li><a href="#phases">5 相图</a></li>
-        <li><a href="#furs">6 加拿大的雪兔和猞猁</a></li>
+        <li><a href="#prediction">4 先预测，再测量</a></li>
+        <li><a href="#feedback">5 数量为什么会上下波动？</a></li>
+        <li><a href="#phases">6 相图</a></li>
+        <li><a href="#furs">7 加拿大的雪兔和猞猁</a></li>
       </ul>
       <p>第 3 部分：沃尔泰拉规律</p>
       <ul>
-        <li><a href="#rules">7 三条规律</a></li>
-        <li><a href="#trapping">8 人为干预</a></li>
+        <li><a href="#rules">8 三条规律</a></li>
+        <li><a href="#storm">9 一场雷暴</a></li>
+        <li><a href="#trapping">10 人为干预</a></li>
       </ul>
       <p>第 4 部分：两个物种需要什么</p>
       <ul>
-        <li><a href="#hiding">9 藏身处</a></li>
-        <li><a href="#other-prey">10 其他猎物</a></li>
-        <li><a href="#growth">11 没有猞猁的雪兔</a> <span class="level">提高水平</span></li>
+        <li><a href="#hiding">11 藏身处</a></li>
+        <li><a href="#litters">12 更多幼崽</a></li>
+        <li><a href="#growth">13 没有猞猁的雪兔</a> <span class="level">提高水平</span></li>
       </ul>
       <p>第 5 部分：随机性与模型</p>
       <ul>
-        <li><a href="#chance">12 随机性</a></li>
-        <li><a href="#limits">13 模型的局限</a></li>
+        <li><a href="#chance">14 随机性</a></li>
+        <li><a href="#limits">15 模型的局限</a></li>
       </ul>
     </nav>
 
 
     <h2>第 1 部分：山谷</h2>
 
-    <h3 id="page">1 模拟</h3>
+    <h3 id="programmed">1 程序中设定了什么</h3>
+    <p>山谷位于加拿大，四周群山环绕，草地上生活着<strong>雪兔</strong>（白靴兔）和<strong>加拿大猞猁</strong>。每只动物都单独计算，每秒十次。</p>
+    <p>程序中只设定了草怎样生长，以及每只动物怎样行动。所有这些规则都写在本章里。之后就没有人再干预：山谷自由发展，曲线显示会得到什么结果。</p>
+    <p>时间以速度 1× 为准。长度单位是一只雪兔的身长。带星号*的数值可以用滑块改变。</p>
+    <h4>开始时</h4>
     <p>
-      山谷位于加拿大，四周群山环绕，里面生活着<strong>雪兔</strong>（白靴兔）和<strong>加拿大猞猁</strong>。每只动物都单独计算：它四处走动、进食、遇到配偶、生下幼崽，然后死去。
+      草地的大小为 300 × 300 个身长。各处的草都在 3 到 5 级（见下文），大约 234* 丛灌木可供藏身，每丛宽 4 个身长，位置随机。开始时有 320* 只雪兔和 40*
+      只猞猁，位置随机。它们的年龄不超过 60 秒，饱食度为 80%，大约一半是雌性。
     </p>
+    <h4>草怎样生长</h4>
+    <ul>
+      <li>草地由 2,500 块 6 × 6 个身长的小块组成。每块的草有 0 级（光秃）到 5 级（长满）。吃一顿减少一级。</li>
+      <li>草的生长速度始终相同：每 12 秒长一级，从光秃到长满大约需要 60 秒*。</li>
+      <li>光秃的地面长出第一级通常需要更长时间，为 5 到 31 秒。具体多久由随机性决定。</li>
+      <li>每丛灌木的叶子够吃五顿，每 3 秒重新长出一顿。</li>
+    </ul>
+    <figure>
+      <svg viewBox="0 0 620 176" role="img" aria-label="
+        从 0 级（棕色）到 5 级（绿色）的六个方块。 上方是草从一级长到下一级所需的时间， 下方是哪些雪兔在那里吃草， 以及是否吸引吃饱的雪兔。">
+        <rect x="36" y="34" width="60" height="60" rx="4" fill="#8f7b60" stroke="#3a4750" />
+        <text x="66" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">0</text>
+        <path class="axis" d="M 101 64 H 122" />
+        <path fill="#3a4750" d="M 129 64 l -9 -5 v 10 Z" />
+        <text x="115" y="22" text-anchor="middle">5–31 秒</text>
+        <rect x="134" y="34" width="60" height="60" rx="4" fill="#8b805d" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 142 85.6 l -3 -8 M 146 85.6 v -12 M 150 85.6 l 3 -8" />
+        <text x="164" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">1</text>
+        <path class="axis" d="M 199 64 H 220" />
+        <path fill="#3a4750" d="M 227 64 l -9 -5 v 10 Z" />
+        <text x="213" y="22" text-anchor="middle">12 秒</text>
+        <rect x="232" y="34" width="60" height="60" rx="4" fill="#88865a" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 240 85.6 l -3 -8 M 244 85.6 v -12 M 248 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 276 85.6 l -3 -8 M 280 85.6 v -12 M 284 85.6 l 3 -8" />
+        <text x="262" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">2</text>
+        <path class="axis" d="M 297 64 H 318" />
+        <path fill="#3a4750" d="M 325 64 l -9 -5 v 10 Z" />
+        <text x="311" y="22" text-anchor="middle">12 秒</text>
+        <rect x="330" y="34" width="60" height="60" rx="4" fill="#848b58" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 338 85.6 l -3 -8 M 342 85.6 v -12 M 346 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 374 85.6 l -3 -8 M 378 85.6 v -12 M 382 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 356 90.4 l -3 -8 M 360 90.4 v -12 M 364 90.4 l 3 -8" />
+        <text x="360" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">3</text>
+        <path class="axis" d="M 395 64 H 416" />
+        <path fill="#3a4750" d="M 423 64 l -9 -5 v 10 Z" />
+        <text x="409" y="22" text-anchor="middle">12 秒</text>
+        <rect x="428" y="34" width="60" height="60" rx="4" fill="#819155" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 436 85.6 l -3 -8 M 440 85.6 v -12 M 444 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 472 85.6 l -3 -8 M 476 85.6 v -12 M 480 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 454 90.4 l -3 -8 M 458 90.4 v -12 M 462 90.4 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 431.2 61.6 l -3 -8 M 435.2 61.6 v -12 M 439.2 61.6 l 3 -8" />
+        <text x="458" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">4</text>
+        <path class="axis" d="M 493 64 H 514" />
+        <path fill="#3a4750" d="M 521 64 l -9 -5 v 10 Z" />
+        <text x="507" y="22" text-anchor="middle">12 秒</text>
+        <rect x="526" y="34" width="60" height="60" rx="4" fill="#7d9652" stroke="#3a4750" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 534 85.6 l -3 -8 M 538 85.6 v -12 M 542 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 570 85.6 l -3 -8 M 574 85.6 v -12 M 578 85.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 552 90.4 l -3 -8 M 556 90.4 v -12 M 560 90.4 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 529.2 61.6 l -3 -8 M 533.2 61.6 v -12 M 537.2 61.6 l 3 -8" />
+        <path fill="none" stroke="#2f5d1e" stroke-width="2" d="M 574.8 61.6 l -3 -8 M 578.8 61.6 v -12 M 582.8 61.6 l 3 -8" />
+        <text x="556" y="68" class="letter" text-anchor="middle" style="font-size: 22px; fill: #ffffff">5</text>
+        <path class="axis" d="M 36 104 v 6 H 96 v -6" />
+        <text x="66" y="127" text-anchor="middle">光秃</text>
+        <path class="axis" d="M 134 104 v 6 H 292 v -6" />
+        <text x="213" y="127" text-anchor="middle">只有饥饿的雪兔吃</text>
+        <path class="axis" d="M 330 104 v 6 H 586 v -6" />
+        <text x="458" y="127" text-anchor="middle">所有雪兔都吃</text>
+        <path class="axis" d="M 36 144 v 6 H 194 v -6" />
+        <text x="115" y="167" text-anchor="middle">排斥</text>
+        <path class="axis" d="M 232 144 v 6 H 390 v -6" />
+        <text x="311" y="167" text-anchor="middle">无影响</text>
+        <path class="axis" d="M 428 144 v 6 H 586 v -6" />
+        <text x="507" y="167" text-anchor="middle">吸引</text>
+      </svg>
+      <figcaption>图 1：草的等级。上方：从一级到下一级需要多久。下方：谁在那里吃草，以及那里是否吸引吃饱的雪兔。</figcaption>
+    </figure>
+    <h4>动物的各项数值</h4>
+    <table>
+      <thead>
+        <tr><td></td><th scope="col">雪兔</th><th scope="col">猞猁</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">食物</th><td>草，躲藏时吃树叶</td><td>雪兔</td></tr>
+        <tr><th scope="row">每秒跑</th><td>2 个身长，没有目标时 1</td><td>6 个身长，寻找雪兔时 3，吃饱时 2</td></tr>
+        <tr><th scope="row">能看到食物的距离</th><td>40 个身长</td><td>180 个身长*（30 秒的路程）</td></tr>
+        <tr><th scope="row">能看到配偶的距离</th><td>40 个身长*（20 秒的路程）</td><td>180 个身长*</td></tr>
+        <tr><th scope="row">与同类保持的距离</th><td>8 个身长</td><td>40 个身长</td></tr>
+        <tr><th scope="row">吃一顿需要</th><td>0.8 秒</td><td>1.5 秒</td></tr>
+        <tr><th scope="row">再次寻找食物</th><td>上一顿之后 3 秒</td><td>上一顿之后 3 秒</td></tr>
+        <tr><th scope="row">饿死</th><td>30 秒*没有食物</td><td>80 秒*没有食物</td></tr>
+        <tr><th scope="row">成年</th><td>14 秒</td><td>14 秒</td></tr>
+        <tr><th scope="row">怀孕</th><td>8 秒</td><td>6 秒</td></tr>
+        <tr><th scope="row">生下幼崽</th><td>每胎最多 8* 只</td><td>每胎最多 2* 只</td></tr>
+        <tr><th scope="row">生产后间歇</th><td>7 秒</td><td>4 秒</td></tr>
+        <tr><th scope="row">老死</th><td>从不</td><td>180 秒</td></tr>
+      </tbody>
+    </table>
+    <p>
+      视距是指向前看的距离。向两侧只能看到这个距离的 40%，向后 25%。如果两只动物想要同一块草、同一只雪兔或同一个配偶，由较近的一只得到，另一只选择次好的。两只动物相距不到 0.9
+      个身长时，就算追上了。到了草地边缘，所有动物都会掉头。
+    </p>
+    <h4>饱与饿</h4>
+    <p>
+      每只动物都有<strong>饱食度</strong>。雪兔每 3 秒吃一顿、猞猁每 5 秒吃一顿时，饱食度为 100%。如果只吃一半的次数，就是
+      50%。具体的算法是：每吃一顿，雪兔的饱食度增加 37.5 个百分点，猞猁增加 42 个百分点。没有食物时，雪兔的饱食度在 8 秒内、猞猁的在 12 秒内降到三分之一多一点。
+    </p>
+    <h4>雪兔做什么，最重要的在前</h4>
+    <ol>
+      <li>
+        <strong>逃跑：</strong>它会发现距离不到 12 个身长的猞猁，这段距离猞猁 2 秒就能跑完。这时年幼的雪兔和怀孕的雌兔会跑进最远 10
+        个身长以内的灌木，其他雪兔只跑进最远 4 个身长以内的灌木。只有能比猞猁先到时，它们才这样做，否则就直接跑开。躲在灌木里时，没有猞猁能找到它们。15 秒没有吃过东西的雪兔不再理会猞猁。
+      </li>
+      <li>
+        <strong>吃草：</strong>它吃脚下的草，或者跑到最近的一块草地。吃饱的雪兔很挑剔，只吃 3 级以上的草。饱食度低于 15% 时，雪兔也吃 1 级和 2 级的草。
+      </li>
+      <li><strong>寻找配偶</strong>，如果它足够饱（见下文）。</li>
+      <li><strong>继续前行：</strong>没有目标时，它慢慢跳向草为 4 级或 5 级的地方，避开光秃的地方。为此它心里有一张整个草地的地图。</li>
+    </ol>
+    <h4>猞猁做什么，最重要的在前</h4>
+    <ol>
+      <li><strong>寻找配偶</strong>，如果它足够饱。</li>
+      <li><strong>休息：</strong>吃完一顿后，它 3 秒内不捕猎。</li>
+      <li><strong>捕猎：</strong>它跑向看到的最近的雪兔，一追上就吃掉。它看不到灌木里的雪兔，遇到灌木会绕开。已经在躲避另一只猞猁的雪兔，它会留给那一只。</li>
+      <li><strong>搜寻：</strong>如果看不到可以捕食的雪兔，它就小跑到雪兔多而猞猁少的地方。它心里也有一张整个草地的地图。</li>
+    </ol>
+    <p>动物怎样转弯，心里的地图怎样计算，见<a href="../about/zh.html#calculation">背景知识</a>页面。</p>
+    <h4>它们怎样繁殖</h4>
+    <p>雌性成年、没有怀孕、间歇期已过，而且饱食度至少为 50% 时，就会寻找配偶。雄性也必须成年并且同样饱。双方朝对方跑去，相遇后雌性就怀孕了。</p>
+    <p>生下多少幼崽，取决于母亲在生产时有多饱：</p>
+    <table>
+      <thead>
+        <tr><th scope="col">母亲的饱食度</th><th scope="col">雪兔幼崽</th><th scope="col">猞猁幼崽</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>50% 或更低</td><td>0</td><td>0</td></tr>
+        <tr><td>75%</td><td>4</td><td>1</td></tr>
+        <tr><td>100% 或更高</td><td>8*</td><td>2*</td></tr>
+      </tbody>
+    </table>
+    <p>
+      在这些数值之间，数量均匀增加。如果不是整数，就由随机性决定：2.5 会变成两只或三只幼崽。所以要生下幼崽，雌兔平均至少每 6 秒要吃一顿，母猞猁至少每 10
+      秒。食物往往只够生下很少的幼崽：许多次运行平均下来，每胎有 2.3 只雪兔或 0.7 只猞猁。
+    </p>
+    <p>幼崽开始时的饱食度为 50%，马上就独自生活。小雪兔先从母亲身边跳开 1.5 秒。幼崽是雌性还是雄性，由随机性决定。</p>
+    <figure>
+      <svg viewBox="0 0 620 234" role="img" aria-label="
+        两条从 0 到 60 秒的时间线。 雌兔在 14 秒前是幼崽， 之后 8 秒怀孕和 7 秒间歇交替出现， 在 24、41 和 58 秒生产。 母猞猁怀孕 6 秒， 间歇
+        4 秒， 在 22、34、46 和 58 秒生产。">
+        <text x="68" y="57" class="letter" text-anchor="end">雌兔</text>
+        <path class="axis" d="M 78 52 H 606" />
+        <rect x="78" y="38" width="123.2" height="28" fill="#d5ddd8" stroke="#3a4750" />
+        <rect x="218.8" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="289.2" y="38" width="61.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 289.2 36 l -5 -9 h 10 Z" />
+        <text x="289.2" y="22" class="letter" text-anchor="middle">+8</text>
+        <rect x="368.4" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="438.8" y="38" width="61.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 438.8 36 l -5 -9 h 10 Z" />
+        <text x="438.8" y="22" class="letter" text-anchor="middle">+8</text>
+        <rect x="518" y="38" width="70.4" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="588.4" y="38" width="17.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 588.4 36 l -5 -9 h 10 Z" />
+        <text x="588.4" y="22" class="letter" text-anchor="middle">+8</text>
+        <text x="68" y="131" class="letter" text-anchor="end">母猞猁</text>
+        <path class="axis" d="M 78 126 H 606" />
+        <rect x="78" y="112" width="123.2" height="28" fill="#d5ddd8" stroke="#3a4750" />
+        <rect x="218.8" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="271.6" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 271.6 110 l -5 -9 h 10 Z" />
+        <text x="271.6" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="324.4" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="377.2" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 377.2 110 l -5 -9 h 10 Z" />
+        <text x="377.2" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="430" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="482.8" y="112" width="35.2" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 482.8 110 l -5 -9 h 10 Z" />
+        <text x="482.8" y="96" class="letter" text-anchor="middle">+2</text>
+        <rect x="535.6" y="112" width="52.8" height="28" fill="#f0a66b" stroke="#3a4750" />
+        <rect x="588.4" y="112" width="17.6" height="28" fill="#bcd5ef" stroke="#3a4750" />
+        <path fill="#3a4750" d="M 588.4 110 l -5 -9 h 10 Z" />
+        <text x="588.4" y="96" class="letter" text-anchor="middle">+2</text>
+        <path class="axis" d="M 78 160 H 606" />
+        <path class="axis" d="M 78 160 v 5" />
+        <text x="78" y="181" text-anchor="middle">0</text>
+        <path class="axis" d="M 166 160 v 5" />
+        <text x="166" y="181" text-anchor="middle">10</text>
+        <path class="axis" d="M 254 160 v 5" />
+        <text x="254" y="181" text-anchor="middle">20</text>
+        <path class="axis" d="M 342 160 v 5" />
+        <text x="342" y="181" text-anchor="middle">30</text>
+        <path class="axis" d="M 430 160 v 5" />
+        <text x="430" y="181" text-anchor="middle">40</text>
+        <path class="axis" d="M 518 160 v 5" />
+        <text x="518" y="181" text-anchor="middle">50</text>
+        <path class="axis" d="M 606 160 v 5" />
+        <text x="606" y="181" text-anchor="middle">60</text>
+        <text x="342" y="201" text-anchor="middle">秒</text>
+        <rect x="78" y="213" width="16" height="14" fill="#d5ddd8" stroke="#3a4750" />
+        <text x="101" y="225">幼崽</text>
+        <rect x="208" y="213" width="16" height="14" fill="#f0a66b" stroke="#3a4750" />
+        <text x="231" y="225">怀孕</text>
+        <rect x="338" y="213" width="16" height="14" fill="#bcd5ef" stroke="#3a4750" />
+        <text x="361" y="225">间歇</text>
+        <path fill="#3a4750" d="M 473 225 l -5 -9 h 10 Z" />
+        <text x="486" y="225">生产</text>
+      </svg>
+      <figcaption>图 2：雌性最快多久生一胎。这里假设它总是完全吃饱，并在 2 秒内找到配偶。</figcaption>
+    </figure>
+    <h4>它们怎样死去</h4>
+    <p>雪兔被吃掉或饿死。猞猁饿死或老死。没有其他死因。被吃掉的雪兔留下骨架，其他动物留下尸体，都保留 15 秒*。</p>
+    <h4>从外面来的动物</h4>
+    <p>
+      平均每分钟*有一只成年雪兔和一只成年猞猁经山口进入山谷。这样，一个物种就不会仅仅因为碰巧只剩下雄性或只剩下雌性而灭绝。只有当有人开启时，才会有雷暴、陷阱和猎人（第 9 章和第 10 章）。
+    </p>
+    <p class="key">程序中没有设定的是：有多少雪兔和猞猁、它们的数量会上下波动，以及波动持续多久。这些既没有方程，也没有目标值，而是由规则产生的。</p>
+    <p>
+      这些数值是通过反复尝试找到的，并不是在自然界中测得的：两个物种都应当能长期生存，而且猞猁应当在草变少之前限制雪兔的数量。这意味着什么，见<a href="#limits">第 15
+      章</a>。
+    </p>
+
+    <h3 id="page">2 页面</h3>
     <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
-        页面示意图。 背景是群山环绕的山谷。 左上角的方框显示动物数量， 下面的方框显示曲线， 右侧的方框是设置。 底部是一排按钮。 字母 A 到 F
+        页面示意图。 背景是群山环绕的山谷。 左上角的方框显示动物数量， 下面的方框显示曲线， 右侧的方框是设置。 底部是一排按钮， 其右上方是六个视图按钮。 字母 A 到 H
         标出下表中的各个部分。">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
-          M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540
-          132 L 609 76
+          M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540 132 L 609 76
           V 190 H 11 Z" />
         <path fill="#748447" d="M 11 168 H 609 V 306 H 11 Z" />
         <path fill="#2b5544" d="
-          M 270 186 l 10 -30 l 10 30 Z M 306 178 l 9 -26 l 9 26 Z M 396 190 l 10 -30 l 10
-          30 Z
+          M 270 186 l 10 -30 l 10 30 Z M 306 178 l 9 -26 l 9 26 Z M 396 190 l 10 -30 l 10 30 Z
           M 344 212 l 11 -32 l 11 32 Z" />
         <ellipse cx="292" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="318" cy="226" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <ellipse cx="418" cy="232" rx="6" ry="4" fill="#cfa678" />
         <!-- Numbers, curves and settings -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
@@ -101,94 +319,121 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
-        <rect class="box" x="440" y="20" width="158" height="210" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 64 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 64 H 506" />
-        <circle cx="506" cy="64" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 98 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 98 H 486" />
-        <circle cx="486" cy="98" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 132 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 132 H 540" />
-        <circle cx="540" cy="132" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 166 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 166 H 470" />
-        <circle cx="470" cy="166" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 200 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 200 H 556" />
-        <circle cx="556" cy="200" r="6" fill="#53625a" />
+        <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
+        <circle cx="506" cy="52" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
+        <circle cx="486" cy="82" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
+        <circle cx="540" cy="112" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
+        <circle cx="470" cy="142" r="6" fill="#53625a" />
+        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
+        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <!-- Buttons that move the view -->
+        <g transform="translate(0 -6)">
+          <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="546" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="572" y="212" width="24" height="22" rx="4" />
+          <rect class="box" x="520" y="236" width="24" height="22" rx="4" />
+          <rect class="box" x="546" y="236" width="24" height="22" rx="4" />
+          <rect class="box" x="572" y="236" width="24" height="22" rx="4" />
+          <path fill="#1f5a45" d="
+            M 527 222 H 537 V 224 H 527 Z M 531 218 H 533 V 228 H 531 Z M 579 222 H 589 V 224 H 579 Z
+            M 558 216 L 564 223 H 560 V 230 H 556 V 223 H 552 Z M 558 254 L 552 247 H 556 V 240 H 560
+            V 247 H 564 Z M 525 244 L 531 239 V 249 Z M 591 244 L 585 239 V 249 Z" />
+          <path fill="none" stroke="#1f5a45" stroke-width="2" d="
+            M 538 253 V 249 A 5 5 0 0 0 533 244 H 530 M 578 253 V 249 A 5 5 0 0 1 583 244 H 586" />
+        </g>
         <!-- Toolbar -->
         <rect class="box" x="22" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="124" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="158" y="256" width="26" height="28" rx="4" />
-        <rect class="box" x="184" y="256" width="26" height="28" rx="4" />
-        <rect class="box" x="210" y="256" width="32" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="356" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="430" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
+        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
+        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
+        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z" />
+          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
           M 106 271 A 6 6 0 1 1 100 265" />
+        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
+        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
+        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
+        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
         <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="300" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
-        <text x="389" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
-        <text x="469" y="249" class="letter" text-anchor="middle">F</text>
+        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
+        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
+        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
       </svg>
-      <figcaption>图 1：显示曲线和设置时的页面。</figcaption>
+      <figcaption>图 3：显示曲线和设置时的页面。</figcaption>
     </figure>
     <table>
       <thead>
         <tr><th scope="col">部分</th><th scope="col">作用</th></tr>
       </thead>
       <tbody>
-        <tr><td>A：数量</td><td>显示山谷中的日期和现有的动物数量，包括幼崽和怀孕的雌性</td></tr>
+        <tr><td>A：数量</td><td>显示山谷中的时间和现有的动物数量，包括幼崽和怀孕的雌性</td></tr>
         <tr><td>B：开始、暂停、重置</td><td>让时间运行、停下来，或在询问之后完全从头开始</td></tr>
-        <tr><td>C：速度</td><td>每秒 1、10、60 或 240 天</td></tr>
-        <tr><td>D：曲线</td><td>显示到目前为止有过多少动物；起初是隐藏的</td></tr>
-        <tr><td>E：设置</td><td>改变动物和山谷的特性</td></tr>
-        <tr><td>F：语言</td><td>改变页面的语言</td></tr>
+        <tr><td>C：速度</td><td>1、2、5 或 10 倍速</td></tr>
+        <tr><td>D：雷暴</td><td>闪电杀死一半雪兔和一半猞猁</td></tr>
+        <tr><td>E：曲线</td><td>显示最近 20 分钟内有多少动物；起初是隐藏的</td></tr>
+        <tr><td>F：设置</td><td>改变动物和山谷的特性，并可开启狩猎模式；起初是隐藏的</td></tr>
+        <tr><td>G：语言</td><td>改变页面的语言</td></tr>
+        <tr><td>H：视图按钮</td><td>按住按钮时，视图前进、后退、转动、放大或缩小</td></tr>
       </tbody>
     </table>
-    <p>视图可以旋转（用鼠标或一根手指拖动），也可以放大（用鼠标滚轮或两根手指）。</p>
+    <p>方向键以及 + 键和 − 键的作用与这些按钮相同。此外，视图还可以旋转（用鼠标或一根手指拖动）、放大（用鼠标滚轮或两根手指）和移动（用鼠标右键或两根手指拖动）。</p>
 
     <section class="experiment" id="experiment-1">
-      <h4>实验 1：观察动物</h4>
-      <p><strong>准备：</strong>重置。选择速度 1 天/秒。</p>
+      <h4>实验 1：观察规则</h4>
+      <p><strong>准备：</strong>重置。选择速度 1×。</p>
       <ol>
-        <li>放大到靠近动物的地方，跟踪个别雪兔和猞猁。</li>
-        <li>选择速度 10，在第 40 天过后不久按“暂停”。有什么变化？</li>
-        <li>按“开始”继续运行，到第 200 天左右再停下来。</li>
+        <li>放大到靠近动物的地方。跟踪一只雪兔半分钟，依次记下它做了什么。</li>
+        <li>跟踪一只正在捕猎的猞猁。</li>
+        <li>用秒表测量一具骨架保留多久。</li>
+        <li>再次重置，选择速度 10×。在 1:15 分钟过后不久按“暂停”，按“开始”继续运行，到 3:00 分钟后再停下来。每次都记下动物的数量。</li>
       </ol>
       <ol class="questions">
-        <li>怎样辨认幼崽、怀孕的雌性和饿死的动物？</li>
-        <li>雪兔在哪里不会被猞猁抓到？</li>
+        <li>怎样辨认幼崽、怀孕的雌性、被吃掉的动物和饿死的动物？</li>
+        <li>猞猁来时，雪兔会怎么做？</li>
         <li>地面的颜色说明了什么？</li>
-        <li>为什么第一年有那么多雪兔饿死？</li>
+        <li>第 1 章中的哪些规则可以观察到，哪些观察不到？</li>
+        <li>为什么雪兔先增多，然后又减少？</li>
       </ol>
       <details>
         <summary>结果</summary>
-        <p>幼崽体形小，头和眼睛都很大。怀孕的雌性更圆。饿死的动物侧躺在地上，呈灰色，60 天后消失。</p>
-        <p>雪兔躲在灌木里是安全的。但每丛灌木只容得下一只。</p>
-        <p>地面是绿色的地方植物很多。黄褐色的地方，植物已被雪兔吃掉。</p>
+        <p>幼崽体形小，头和眼睛都很大。怀孕的雌性在生产之前越来越圆。被吃掉的雪兔留下骨架。饿死的动物侧躺在地上，呈灰色，老死的猞猁也是这样。</p>
+        <p>雪兔会从猞猁身边逃开。主要是年幼的雪兔和怀孕的雌兔躲进附近的灌木里。猞猁离开后，它们又会出来。</p>
+        <p>地面是绿色的地方草很多。棕色的地方，草已被雪兔吃掉。</p>
+        <p>容易看到的例如：雪兔大约每 3 秒吃一顿，骨架保留 15 秒。看不到的是饱食度和心里的地图，只能从它们的作用中看出来。</p>
         <p>
-          开始时几乎所有的雌兔同时怀孕。所以 37 天后一下子生下大约 2,000
-          只幼崽，雪兔的数量翻了一倍。植物养活不了这么多动物，因此最初两到三年数量大起大落。后来出生的时间就分散到全年了。
+          1:15 分钟后，山谷中大约有 1,420 只雪兔和 130 只猞猁；3:00 分钟后，雪兔只剩大约 360 只，猞猁却有 340
+          只。开始时草多、天敌少，雌兔每胎幼崽很多。然后猞猁也大量繁殖。很快，它们吃掉的雪兔就比出生的还多。
         </p>
       </details>
     </section>
 
-    <h3 id="food-chain">2 谁吃谁？</h3>
+    <h3 id="food-chain">3 谁吃谁？</h3>
     <p>
       植物自己合成富含能量的物质，它们是<strong>生产者</strong>。动物必须进食，所以叫做<strong>消费者</strong>。细菌和真菌等<strong>分解者</strong>分解剩下的残余物。
     </p>
@@ -198,13 +443,13 @@
       <ol class="questions">
         <li>山谷中的食物链是怎样的？谁是生产者，谁是初级消费者，谁是次级消费者？</li>
         <li>哪些生物在任何真实的山谷中都有，却在模拟中没有？</li>
-        <li>山谷中平均大约有 1,900 只雪兔和 270 只猞猁。为什么猞猁不可能和雪兔一样多？</li>
+        <li>山谷中平均大约有 870 只雪兔和 180 只猞猁。为什么猞猁不可能和雪兔一样多？</li>
       </ol>
       <details>
         <summary>答案</summary>
         <ol class="questions">
           <li>植物 → 雪兔 → 猞猁。植物是生产者，雪兔是初级消费者，猞猁是次级消费者。</li>
-          <li>例如分解者：饿死的动物就这样消失了。此外也没有其他捕食者、其他植食动物和病原体。</li>
+          <li>例如分解者：死去的动物和骨架就这样消失了。此外也没有其他捕食者、其他植食动物和病原体。</li>
           <li>雪兔把食物中的大部分能量用于维持自己的生命，只有一小部分留在身体里，传给猞猁。所以许多雪兔只能养活少数猞猁。</li>
         </ol>
       </details>
@@ -213,8 +458,8 @@
 
     <h2>第 2 部分：上下波动</h2>
 
-    <h3 id="prediction">3 先预测，再测量</h3>
-    <p>开始时山谷中有 2,000 只雪兔和 100 只猞猁。接下来会怎样？</p>
+    <h3 id="prediction">4 先预测，再测量</h3>
+    <p>开始时山谷中有 320 只雪兔和 40 只猞猁。接下来会怎样？</p>
 
     <section class="task" id="task-2">
       <h4>练习 2：做出预测</h4>
@@ -222,7 +467,7 @@
       <ol class="questions">
         <li>雪兔很多时，猞猁的数量会怎样变化？</li>
         <li>之后雪兔的数量会怎样变化？</li>
-        <li>画出未来 40 年两条曲线的草图：横轴为时间，纵轴为动物数量。</li>
+        <li>画出接下来 20 分钟两条曲线的草图：横轴为时间，纵轴为动物数量。</li>
       </ol>
       <details>
         <summary>答案</summary>
@@ -235,16 +480,16 @@
     </section>
 
     <section class="experiment" id="experiment-2">
-      <h4>实验 2：山谷里的 40 年</h4>
-      <p><strong>准备：</strong>重置。选择速度 240。</p>
+      <h4>实验 2：山谷里的 20 分钟</h4>
+      <p><strong>准备：</strong>重置。选择速度 10×。</p>
       <ol>
-        <li>等到第 41 年开始（大约一分钟），按“暂停”。</li>
+        <li>等到山谷中过去 20 分钟（实际两分钟），按“暂停”。</li>
         <li>按“显示曲线”，把曲线与自己的草图比较。</li>
-        <li>把鼠标移到曲线上，或点按曲线。记下雪兔和猞猁每个高峰的年份和数量。前五年不算，因为它们仍受开始状态的影响。</li>
+        <li>把鼠标移到曲线上，或点按曲线。记下雪兔和猞猁每个高峰的时间和动物数量。</li>
       </ol>
       <ol class="questions">
-        <li>雪兔的两个高峰之间相隔多少年？</li>
-        <li>猞猁的高峰比雪兔晚多少年？</li>
+        <li>雪兔的两个高峰之间相隔多久？</li>
+        <li>猞猁的高峰比雪兔晚多久？</li>
         <li>数量的变化有多大？</li>
       </ol>
       <details>
@@ -253,138 +498,128 @@
           <thead>
             <tr>
               <th scope="col">高峰</th>
-              <th scope="col">雪兔：年份</th>
+              <th scope="col">雪兔：分钟</th>
               <th scope="col">雪兔：数量</th>
-              <th scope="col">猞猁：年份</th>
+              <th scope="col">猞猁：分钟</th>
               <th scope="col">猞猁：数量</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>8.4</td><td>3,222</td><td>13.8</td><td>524</td></tr>
-            <tr><td>2</td><td>18.1</td><td>3,045</td><td>22.5</td><td>521</td></tr>
-            <tr><td>3</td><td>27.3</td><td>3,027</td><td>31.6</td><td>527</td></tr>
-            <tr><td>4</td><td>35.7</td><td>3,044</td><td>39.4</td><td>518</td></tr>
+            <tr><td>1</td><td>1:19</td><td>1,451</td><td>2:23</td><td>362</td></tr>
+            <tr><td>2</td><td>6:19</td><td>1,700</td><td>7:31</td><td>448</td></tr>
+            <tr><td>3</td><td>11:12</td><td>1,562</td><td>12:44</td><td>408</td></tr>
+            <tr><td>4</td><td>16:23</td><td>2,034</td><td>18:02</td><td>465</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 330" role="img" aria-label="
-            上下两幅图，横轴为 40 年。 上图中雪兔的数量在大约 600 和 3200 之间波动， 下图中猞猁的数量在大约 70 和 530 之间波动。
-            两者都是每九年出现一个高峰， 猞猁的高峰较晚。">
-            <path class="grid" d="M 62 34 H 604 M 62 90 H 604" />
+            上下两幅图， 横轴为 20 分钟。 上图中雪兔的数量在大约 300 和 2000 之间波动， 下图中猞猁的数量在 40 和 470 之间波动。
+            两者大约每五分钟出现一次高峰， 猞猁的高峰较晚。">
+            <path class="grid" d="M 62 95.1 H 604 M 62 44.2 H 604" />
             <path class="axis" d="M 62 34 V 146 H 604" />
             <text x="54" y="151" text-anchor="end">0</text>
-            <text x="54" y="95" text-anchor="end">2,500</text>
-            <text x="54" y="39" text-anchor="end">5,000</text>
+            <text x="54" y="100.1" text-anchor="end">1,000</text>
+            <text x="54" y="49.2" text-anchor="end">2,000</text>
             <circle cx="76" cy="21" r="5" fill="#257de0" />
             <text x="87" y="26">雪兔</text>
             <path class="curve hares" d="
-              M 62 101.2 64.2 65.4 66.5 82.3 68.7 77.2 70.9 97.1 73.1 90.4 75.4 97.2 77.6 86.7
-              79.8 81.7 82 90.9 84.3 88.8 86.5 82.7 88.7 81 91 90.3 93.2 88.6 95.4 88.6
-              97.6 90 99.9 93.6 102.1 90.5 104.3 93.6 106.5 98.7 108.8 101.9 111 103.4
-              113.2 107.4 115.5 112.2 117.7 114.2 119.9 116.6 122.1 120.8 124.4 123.4
-              126.6 123.8 128.8 126.2 131 128 133.3 129.5 135.5 129.9 137.7 131.1 140 130.9
-              142.2 130.3 144.4 128.5 146.6 127 148.9 125.3 151.1 123.9 153.3 121.6
-              155.6 118.2 157.8 115.1 160 112.2 162.2 107.9 164.5 103 166.7 97.6 168.9 93.4
-              171.1 87.2 173.4 80.2 175.6 76.8 177.8 77.6 180.1 81.4 182.3 83.5 184.5 85.3
-              186.7 81.7 189 76.4 191.2 77.7 193.4 84.4 195.6 86.6 197.9 84.4 200.1 81.1
-              202.3 80.5 204.6 82.1 206.8 85.8 209 85.1 211.2 86.7 213.5 86.3 215.7 87.5
-              217.9 89.4 220.1 88.3 222.4 90.3 224.6 91.7 226.8 93.4 229.1 95.8 231.3 99.1
-              233.5 103 235.7 105.7 238 110.7 240.2 114.5 242.4 117.9 244.6 120.9 246.9 123.6
-              249.1 126.4 251.3 127.5 253.6 128.6 255.8 130.2 258 131 260.2 131.8 262.5 131.9
-              264.7 131.6 266.9 130.8 269.1 130 271.4 128.7 273.6 126.8 275.8 125.3
-              278.1 123.2 280.3 119.8 282.5 115.4 284.7 112.7 287 108.2 289.2 102.2 291.4 96.3
-              293.6 90 295.9 84.4 298.1 83.3 300.3 81.9 302.6 81.7 304.8 79.5 307 78.8
-              309.2 78.9 311.5 81.8 313.7 83.7 315.9 82.2 318.2 80 320.4 80.2 322.6 82.3
-              324.8 82.7 327.1 85.1 329.3 83.2 331.5 86.4 333.7 86.9 336 88 338.2 85.7
-              340.4 87.6 342.7 90.4 344.9 93.7 347.1 94.9 349.3 96.4 351.6 99.9 353.8 104.2
-              356 107 358.2 109.7 360.5 114.9 362.7 118.4 364.9 120.3 367.2 123.5 369.4 126.2
-              371.6 127.7 373.8 127.7 376.1 128.5 378.3 129.7 380.5 130 382.7 130 385 129.7
-              387.2 128.3 389.4 126.4 391.7 125.1 393.9 123.4 396.1 120.4 398.3 117.3
-              400.6 114 402.8 110.9 405 105.9 407.2 101.1 409.5 96.4 411.7 91.9 413.9 87.5
-              416.2 85 418.4 83.1 420.6 81.3 422.8 80.1 425.1 81.4 427.3 81.7 429.5 81.8
-              431.7 80.1 434 81 436.2 82 438.4 83.5 440.7 84.6 442.9 84.6 445.1 83.1
-              447.3 82.5 449.6 83.4 451.8 85.2 454 85 456.2 84.7 458.5 85 460.7 86.2
-              462.9 87.9 465.2 91.9 467.4 93.8 469.6 95.3 471.8 96.9 474.1 99.7 476.3 103.9
-              478.5 109.8 480.8 111.8 483 114.3 485.2 118.5 487.4 121.4 489.7 124.6
-              491.9 127.1 494.1 128.4 496.3 130.2 498.6 130.1 500.8 130.5 503 131.6
-              505.3 130.2 507.5 128.5 509.7 128.1 511.9 127 514.2 124.7 516.4 123.5
-              518.6 120.7 520.8 118.3 523.1 113.3 525.3 112.4 527.5 107.2 529.8 102.2 532 98.5
-              534.2 95.4 536.4 89.5 538.7 86.1 540.9 85.8 543.1 82.1 545.3 78.3 547.6 79.4
-              549.8 81 552 84.3 554.3 85.3 556.5 85.5 558.7 86.6 560.9 84.8 563.2 84.1
-              565.4 87.4 567.6 88.7 569.8 87.5 572.1 90.6 574.3 92 576.5 93.9 578.8 95.9
-              581 99.4 583.2 104 585.4 108.4 587.7 112.3 589.9 115.5 592.1 119.3 594.3 122.1
-              596.6 125 598.8 126.8 601 127.7 603.3 128.9" />
-            <circle cx="175.8" cy="73.8" r="4.5" fill="#212529" />
-            <circle cx="307.3" cy="77.8" r="4.5" fill="#212529" />
-            <circle cx="431.9" cy="78.2" r="4.5" fill="#212529" />
-            <circle cx="545.7" cy="77.8" r="4.5" fill="#212529" />
-            <path class="grid" d="M 62 190 H 604 M 62 246 H 604" />
+                M 62 129.7 64.3 129.9 66.5 128.6 68.8 119.9 71 112.6 73.3 110.4 75.6 109.1 77.8 106.6
+                80.1 99.9 82.3 91.6 84.6 86.4 86.8 85.3 89.1 82.9 91.4 80.6 93.6 76.4 95.9 73.5 98.1
+                72.5 100.4 75.4 102.7 77 104.9 78.4 107.2 82 109.4 86.3 111.7 90.6 113.9 95 116.2 100.5
+                118.5 105.3 120.7 110.4 123 113.6 125.2 116 127.5 118.2 129.8 120 132 122.3 134.3 123.8
+                136.5 125 138.8 126.2 141 127.3 143.3 127.9 145.6 128.7 147.8 129.2 150.1 129.4 152.3
+                129.4 154.6 129.6 156.9 129.5 159.1 130.2 161.4 130.2 163.6 129.3 165.9 127.6 168.1 126
+                170.4 126.1 172.7 126.1 174.9 125.3 177.2 124.9 179.4 126.1 181.7 124.8 184 124 186.2
+                123.4 188.5 120.6 190.7 120.6 193 119.3 195.2 117.7 197.5 114.8 199.8 109.1 202 106.5
+                204.3 101.5 206.5 98.7 208.8 93.1 211.1 87.5 213.3 82.7 215.6 80.7 217.8 76.8 220.1 75.8
+                222.3 71.3 224.6 65 226.9 65 229.1 63.4 231.4 62 233.6 59.9 235.9 62.2 238.2 64.4 240.4
+                65.9 242.7 72 244.9 75.9 247.2 82.4 249.4 88.4 251.7 92.9 254 98.2 256.2 101.2 258.5
+                106.1 260.7 111.1 263 114.4 265.3 117.2 267.5 119.4 269.8 121.4 272 122.9 274.3 124.2
+                276.5 124.9 278.8 125.7 281.1 126.3 283.3 127 285.6 127.5 287.8 127.9 290.1 128.3 292.4
+                128.8 294.6 128.2 296.9 128.1 299.1 127.5 301.4 126.7 303.6 124.8 305.9 125.9 308.2 125
+                310.4 125.8 312.7 126.9 314.9 126 317.2 125.9 319.5 123.5 321.7 122.5 324 122.7 326.2
+                119.3 328.5 117.4 330.7 113.3 333 111.8 335.3 109.4 337.5 105.9 339.8 103.4 342 100.8
+                344.3 95 346.6 90.8 348.8 87.4 351.1 83.3 353.3 80.5 355.6 76.1 357.8 74 360.1 71.1
+                362.4 69.3 364.6 67.1 366.9 68.1 369.1 68.6 371.4 68.3 373.7 69.1 375.9 71.7 378.2 74.8
+                380.4 78 382.7 81.1 384.9 83.4 387.2 87.8 389.5 92.8 391.7 97.1 394 103 396.2 107 398.5
+                111 400.8 113.5 403 116.1 405.3 118.7 407.5 120.7 409.8 122.1 412 123.4 414.3 124.6
+                416.6 125.5 418.8 126.6 421.1 127.5 423.3 127.7 425.6 128 427.9 128.4 430.1 127.9 432.4
+                128.2 434.6 128 436.9 127.7 439.1 127.1 441.4 127.8 443.7 128.2 445.9 128.1 448.2 127.7
+                450.4 126.4 452.7 127.1 455 127 457.2 126.6 459.5 125.4 461.7 121.3 464 119.4 466.2
+                116.3 468.5 113.5 470.8 111 473 105.6 475.3 100.6 477.5 97.5 479.8 92 482.1 86.1 484.3
+                80 486.6 74.3 488.8 70.3 491.1 63 493.3 57.6 495.6 52.6 497.9 49.7 500.1 46.3 502.4 45
+                504.6 44 506.9 42.7 509.2 44.1 511.4 44.7 513.7 43 515.9 46.3 518.2 47.3 520.4 51.3
+                522.7 55.1 525 59.8 527.2 64.5 529.5 71.6 531.7 78.3 534 86.2 536.3 93.5 538.5 99.5
+                540.8 104.7 543 109.8 545.3 114 547.5 117 549.8 119.6 552.1 121.7 554.3 123.5 556.6
+                124.7 558.8 125.6 561.1 126.6 563.4 127.1 565.6 127.4 567.9 127.8 570.1 127.6 572.4
+                127.7 574.6 128 576.9 128.5 579.2 128.4 581.4 128.7 583.7 128.7 585.9 128.9 588.2 128.2
+                590.4 126.8 592.7 126.1 595 124 597.2 124.6 599.5 122.8 601.7 122 604 119.4" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
             <path class="axis" d="M 62 190 V 302 H 604" />
             <text x="54" y="307" text-anchor="end">0</text>
-            <text x="54" y="251" text-anchor="end">300</text>
-            <text x="54" y="195" text-anchor="end">600</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
             <circle cx="76" cy="177" r="5" fill="#e0590f" />
             <text x="87" y="182">猞猁</text>
             <path class="curve lynxes" d="
-              M 62 283.3 64.2 284.3 66.5 272.7 68.7 272.7 70.9 273.8 73.1 273.3 75.4 273.8
-              77.6 264.5 79.8 257.4 82 258.7 84.3 259.4 86.5 260 88.7 262.1 91 244.3
-              93.2 239.5 95.4 241.5 97.6 242.6 99.9 245.1 102.1 242.3 104.3 223.2 106.5 221.4
-              108.8 224.7 111 226.6 113.2 229.8 115.5 220.1 117.7 203.1 119.9 202.9
-              122.1 207.5 124.4 213.1 126.6 217.1 128.8 215.4 131 217.8 133.3 223.8
-              135.5 236.7 137.7 246 140 256.6 142.2 264.7 144.4 271.2 146.6 275.5 148.9 279.8
-              151.1 283.7 153.3 285.4 155.6 285.4 157.8 284.8 160 284.8 162.2 285.8
-              164.5 285.2 166.7 283.9 168.9 282.8 171.1 281.7 173.4 280.7 175.6 281.5
-              177.8 281.1 180.1 279.4 182.3 277.9 184.5 277 186.7 276.8 189 277 191.2 275.7
-              193.4 273.6 195.6 271 197.9 269 200.1 269.1 202.3 268.8 204.6 263.7 206.8 262.2
-              209 259.4 211.2 255.9 213.5 257.2 215.7 252.9 217.9 245.1 220.1 241.5
-              222.4 236.9 224.6 236.1 226.8 234.6 229.1 228.3 231.3 222.7 233.5 217.6
-              235.7 215 238 215.8 240.2 213.9 242.4 207.9 244.6 206.1 246.9 204.7 249.1 204.2
-              251.3 213.7 253.6 221.7 255.8 229.9 258 238.5 260.2 247.5 262.5 255 264.7 263.4
-              266.9 271.8 269.1 276.4 271.4 279 273.6 282.4 275.8 282.8 278.1 285 280.3 286.7
-              282.5 287.6 284.7 287.8 287 288.6 289.2 287.8 291.4 287.8 293.6 287.3
-              295.9 285.4 298.1 283.5 300.3 284.3 302.6 282 304.8 281.5 307 280.5 309.2 279.8
-              311.5 277.9 313.7 277 315.9 274.2 318.2 272.3 320.4 270.8 322.6 267.5
-              324.8 266.2 327.1 263.5 329.3 259.1 331.5 258.1 333.7 255 336 251.8 338.2 248.6
-              340.4 242.5 342.7 238 344.9 237.8 347.1 232.4 349.3 231.1 351.6 226.8
-              353.8 218.2 356 215.4 358.2 214.8 360.5 211.8 362.7 211.5 364.9 208.5
-              367.2 204.7 369.4 209.2 371.6 212.8 373.8 220.2 376.1 230.5 378.3 240.8
-              380.5 246.4 382.7 253.8 385 261.7 387.2 267.7 389.4 275.5 391.7 277.7
-              393.9 279.8 396.1 280.2 398.3 281.1 400.6 281.5 402.8 282.2 405 283.3
-              407.2 281.8 409.5 281.5 411.7 281.3 413.9 280.3 416.2 281.1 418.4 280.3
-              420.6 278.1 422.8 277.2 425.1 276.1 427.3 274.9 429.5 275.9 431.7 271.9
-              434 270.5 436.2 270.1 438.4 267.8 440.7 265.6 442.9 266 445.1 263.9 447.3 261.1
-              449.6 260.6 451.8 255.7 454 254.4 456.2 253.8 458.5 249.2 460.7 247.3
-              462.9 242.1 465.2 238 467.4 237.4 469.6 233.9 471.8 228.8 474.1 224.7 476.3 218
-              478.5 214.6 480.8 213.9 483 213.7 485.2 211.8 487.4 211.3 489.7 205.1
-              491.9 207.4 494.1 215.6 496.3 221 498.6 229.8 500.8 239.3 503 244.7 505.3 255.3
-              507.5 263.9 509.7 269.1 511.9 274.6 514.2 277.5 516.4 281.5 518.6 283.5
-              520.8 284.1 523.1 284.8 525.3 284.8 527.5 284.3 529.8 284.5 532 283 534.2 282.2
-              536.4 281.8 538.7 280.9 540.9 279.2 543.1 278.3 545.3 274.6 547.6 273.1
-              549.8 272.9 552 269.3 554.3 266.2 556.5 263.4 558.7 261.1 560.9 259.4
-              563.2 257.4 565.4 252.2 567.6 246.7 569.8 243 572.1 240.2 574.3 238.2
-              576.5 232.7 578.8 226.4 581 222.1 583.2 218 585.4 213.1 587.7 211.5 589.9 209.2
-              592.1 206.6 594.3 206.1 596.6 205.9 598.8 209.6 601 214.1 603.3 225.5" />
-            <circle cx="249" cy="204.2" r="4.5" fill="#212529" />
-            <circle cx="366.9" cy="204.7" r="4.5" fill="#212529" />
-            <circle cx="490.2" cy="203.6" r="4.5" fill="#212529" />
-            <circle cx="595.9" cy="205.3" r="4.5" fill="#212529" />
-            <text x="62" y="322" text-anchor="middle">第 0 年</text>
-            <text x="197.5" y="322" text-anchor="middle">10</text>
-            <text x="333" y="322" text-anchor="middle">20</text>
-            <text x="468.5" y="322" text-anchor="middle">30</text>
-            <text x="604" y="322" text-anchor="end">40</text>
+                M 62 293 64.3 293 66.5 291.9 68.8 291.2 71 290.4 73.3 289.9 75.6 289 77.8 287.7 80.1
+                286.8 82.3 285.9 84.6 284.8 86.8 283 89.1 280.7 91.4 278.7 93.6 276.2 95.9 273.6 98.1
+                270.4 100.4 268 102.7 263.7 104.9 259 107.2 255.6 109.4 249.8 111.7 244.9 113.9 239.1
+                116.2 235 118.5 230.3 120.7 227.6 123 224.5 125.2 222.7 127.5 221.6 129.8 221.8 132
+                222.3 134.3 222.9 136.5 224 138.8 224.5 141 226.1 143.3 226.1 145.6 228.1 147.8 229.9
+                150.1 235.5 152.3 241.1 154.6 247.3 156.9 254.7 159.1 262.1 161.4 267.7 163.6 271.1
+                165.9 273.1 168.1 277.6 170.4 280 172.7 282.1 174.9 282.7 177.2 284.8 179.4 285.6 181.7
+                286.5 184 286.3 186.2 286.1 188.5 286.3 190.7 286.8 193 287.7 195.2 289 197.5 288.6
+                199.8 288.8 202 288.1 204.3 288.3 206.5 287 208.8 287.7 211.1 287.2 213.3 285.6 215.6
+                284.5 217.8 283.9 220.1 283.4 222.3 280.5 224.6 278.5 226.9 275.3 229.1 272.4 231.4
+                269.1 233.6 265.7 235.9 260.3 238.2 255.6 240.4 251.8 242.7 244.2 244.9 236.1 247.2
+                231.9 249.4 222 251.7 218.2 254 213.1 256.2 210.2 258.5 207.7 260.7 204.8 263 202.3
+                265.3 202.1 267.5 202.1 269.8 201.6 272 202.5 274.3 203.2 276.5 203.4 278.8 205 281.1
+                207.5 283.3 213.3 285.6 218.9 287.8 229 290.1 237.3 292.4 244.7 294.6 251.2 296.9 259
+                299.1 265.5 301.4 270 303.6 275.1 305.9 278 308.2 280.3 310.4 281.8 312.7 282.3 314.9
+                283.6 317.2 284.1 319.5 284.3 321.7 283.9 324 285.2 326.2 286.8 328.5 287 330.7 289.5
+                333 289 335.3 289.7 337.5 288.1 339.8 287.7 342 287.2 344.3 287.2 346.6 287 348.8 287.2
+                351.1 286.5 353.3 285.2 355.6 284.1 357.8 282.5 360.1 281.6 362.4 279.2 364.6 276.7
+                366.9 274.4 369.1 271.1 371.4 268.2 373.7 263 375.9 260.8 378.2 255 380.4 250.9 382.7
+                245.6 384.9 240.8 387.2 235 389.5 229 391.7 224.9 394 220.9 396.2 216.9 398.5 214 400.8
+                212.6 403 212.6 405.3 211.7 407.5 210.6 409.8 211.5 412 212 414.3 212 416.6 213.1 418.8
+                215.8 421.1 219.6 423.3 225.4 425.6 229.6 427.9 235.9 430.1 242.2 432.4 251.4 434.6 259
+                436.9 265 439.1 268.2 441.4 272.9 443.7 278 445.9 280.7 448.2 281.6 450.4 283.6 452.7
+                284.3 455 286.8 457.2 286.3 459.5 286.8 461.7 287.2 464 287.9 466.2 287.9 468.5 288.6
+                470.8 289.5 473 290.6 475.3 290.6 477.5 290.6 479.8 290.6 482.1 290.8 484.3 291.5 486.6
+                291.5 488.8 291.7 491.1 289.7 493.3 289.2 495.6 288.8 497.9 287 500.1 286.1 502.4 284.5
+                504.6 282.5 506.9 280.5 509.2 277.8 511.4 275.3 513.7 272.7 515.9 268.6 518.2 264.8
+                520.4 260.8 522.7 256.5 525 250.5 527.2 244.7 529.5 236.4 531.7 228.1 534 221.6 536.3
+                212.6 538.5 208.1 540.8 203.2 543 201.4 545.3 200.1 547.5 199 549.8 198.5 552.1 198.5
+                554.3 199.4 556.6 200.3 558.8 201 561.1 202.1 563.4 203.2 565.6 205 567.9 209 570.1 214
+                572.4 223.2 574.6 233.2 576.9 244 579.2 252.9 581.4 260.8 583.7 268.8 585.9 274.7 588.2
+                278.9 590.4 282.1 592.7 283 595 283.6 597.2 285.2 599.5 285.9 601.7 285.9 604 285.4" />
+            <circle cx="97.7" cy="72.1" r="4.5" fill="#212529" />
+            <circle cx="233.2" cy="59.5" r="4.5" fill="#212529" />
+            <circle cx="365.5" cy="66.5" r="4.5" fill="#212529" />
+            <circle cx="506" cy="42.5" r="4.5" fill="#212529" />
+            <circle cx="126.6" cy="220.9" r="4.5" fill="#212529" />
+            <circle cx="265.7" cy="201.6" r="4.5" fill="#212529" />
+            <circle cx="407.1" cy="210.6" r="4.5" fill="#212529" />
+            <circle cx="550.7" cy="197.8" r="4.5" fill="#212529" />
+            <text x="62" y="322" text-anchor="middle">第 0 分钟</text>
+            <text x="197.5" y="322" text-anchor="middle">5</text>
+            <text x="333" y="322" text-anchor="middle">10</text>
+            <text x="468.5" y="322" text-anchor="middle">15</text>
+            <text x="604" y="322" text-anchor="end">20</text>
           </svg>
-          <figcaption>图 2：山谷里的 40 年。圆点是表中的高峰。</figcaption>
+          <figcaption>图 4：山谷里的 20 分钟。圆点是表中的高峰。</figcaption>
         </figure>
-        <p>雪兔的两个高峰之间相隔 8 到 10 年，平均大约 9 年。猞猁大约晚 4 到 5 年。</p>
-        <p>雪兔的数量在大约 600 和 3,200 之间波动，相差五倍多。猞猁在 70 和 530 之间，相差七倍多。</p>
+        <p>雪兔的两个高峰之间相隔大约五分钟。猞猁晚一分钟到一分半钟。</p>
+        <p>第一个高峰之后，雪兔的数量在 305 和 2,034 之间波动，相差六倍多。猞猁在 45 和 465 之间，相差十倍多。</p>
         <p class="key">捕食者和猎物的数量有规律地上下波动。捕食者的变化晚于猎物。</p>
       </details>
     </section>
 
-    <h3 id="feedback">4 数量为什么会上下波动？</h3>
+    <h3 id="feedback">5 数量为什么会上下波动？</h3>
     <p>
-      雪兔和猞猁相互影响。这可以用箭头和符号来表示。<strong>加号</strong>表示：越多就越多，越少就越少。<strong>减号</strong>表示：越多就越少，越少就越多。
+      第 1
+      章的规则里并没有上下波动。它的出现是因为雪兔和猞猁相互影响。这可以用箭头和符号来表示。<strong>加号</strong>表示：越多就越多，越少就越少。<strong>减号</strong>表示：越多就越少，越少就越多。
     </p>
 
     <section class="task" id="task-3">
@@ -392,7 +627,7 @@
       <ol class="questions">
         <li>画两个方框，“雪兔”和“猞猁”，并在两个方向上各画一个箭头。每个箭头应标什么符号？</li>
         <li>沿着箭头走一圈：雪兔增多，最后对雪兔自己有什么影响？</li>
-        <li>数量为什么不会直接稳定在固定值？</li>
+        <li>数量为什么不会直接稳定在固定值？请在第 1 章中查一查，饥饿的猞猁能活多久，小猞猁什么时候自己生下幼崽。</li>
       </ol>
       <details>
         <summary>答案</summary>
@@ -416,27 +651,27 @@
             <text x="310" y="160" text-anchor="middle">天敌更多</text>
             </g>
           </svg>
-          <figcaption>图 3：雪兔和猞猁怎样相互影响。</figcaption>
+          <figcaption>图 5：雪兔和猞猁怎样相互影响。</figcaption>
         </figure>
         <ol class="questions">
           <li>从雪兔到猞猁是加号，从猞猁到雪兔是减号。</li>
           <li>雪兔增多使猞猁增多，而猞猁增多又使雪兔减少。变化自己抑制了自己。这叫做<strong>负反馈</strong>。</li>
           <li>
-            反馈的作用有延迟。母猞猁怀孕 63
-            天，它的幼崽大约一年后才有自己的后代。所以雪兔已经在减少时，猞猁在很长一段时间内仍在增加。反过来，要有足够多的猞猁饿死也需要时间。因此两个物种总是一再“过头”。
+            反馈的作用有延迟。母猞猁怀孕 6 秒，它的幼崽 14 秒后才成年。所以雪兔已经在减少时，猞猁在一段时间内仍在增加。反过来，饥饿的猞猁还能活最多 80
+            秒，并抓住它找到的每一只雪兔。因此两个物种总是一再“过头”。
           </li>
         </ol>
       </details>
     </section>
 
-    <h3 id="phases">5 相图</h3>
+    <h3 id="phases">6 相图</h3>
     <p>在<strong>相图</strong>中，横轴是雪兔的数量，纵轴是猞猁的数量。线上的每一点都是一个时刻。时间本身不在任何一条轴上。</p>
 
     <section class="experiment" id="experiment-3">
       <h4>实验 3：绕着圈走</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”和“相图”，选择速度 240。</p>
+      <p><strong>准备：</strong>重置。按“显示曲线”和“相图”，选择速度 10×。</p>
       <ol>
-        <li>观察圆点怎样移动，直到大约第 25 年。</li>
+        <li>观察圆点怎样移动，直到大约第 20 分钟。</li>
         <li>把线描下来，并用箭头标出圆点移动的方向。</li>
         <li>把线分成四段：雪兔是增加还是减少？猞猁呢？</li>
       </ol>
@@ -449,58 +684,65 @@
         <summary>结果</summary>
         <figure>
           <svg viewBox="0 0 620 370" role="img" aria-label="
-            相图： 横轴为雪兔， 纵轴为猞猁。 线沿逆时针方向形成两个几乎相同的环。 A 在下方， B 在右侧， C 在上方， D 在左侧。">
+            相图： 横轴为雪兔， 纵轴为猞猁。 线按逆时针方向形成三个环。 A 在下方， B 在右侧， C 在上方， D 在左侧。">
             <path class="grid" d="
-              M 220.6 38 V 318 M 369.1 38 V 318 M 517.7 38 V 318 M 72 224.7 H 592 M 72 131.3 H
-              592
-              M 72 38 H 592" />
+              M 202 38 V 318 M 332 38 V 318 M 462 38 V 318 M 592 38 V 318
+              M 72 262 H 592 M 72 206 H 592 M 72 150 H 592
+              M 72 94 H 592 M 72 38 H 592" />
             <path class="axis" d="M 72 38 V 318 H 592" />
             <text x="72" y="338" text-anchor="middle">0</text>
-            <text x="220.6" y="338" text-anchor="middle">1,000</text>
-            <text x="369.1" y="338" text-anchor="middle">2,000</text>
-            <text x="517.7" y="338" text-anchor="middle">3,000</text>
+            <text x="202" y="338" text-anchor="middle">500</text>
+            <text x="332" y="338" text-anchor="middle">1,000</text>
+            <text x="462" y="338" text-anchor="middle">1,500</text>
+            <text x="592" y="338" text-anchor="end">2,000</text>
             <text x="64" y="323" text-anchor="end">0</text>
-            <text x="64" y="229.7" text-anchor="end">200</text>
-            <text x="64" y="136.3" text-anchor="end">400</text>
-            <text x="64" y="43" text-anchor="end">600</text>
+            <text x="64" y="267" text-anchor="end">100</text>
+            <text x="64" y="211" text-anchor="end">200</text>
+            <text x="64" y="155" text-anchor="end">300</text>
+            <text x="64" y="99" text-anchor="end">400</text>
+            <text x="64" y="43" text-anchor="end">500</text>
             <text x="592" y="360" text-anchor="end">雪兔</text>
             <text x="10" y="24">猞猁</text>
             <path class="curve" d="
-              M 170.3 190.7 170.3 206.7 171.8 221.1 174.9 234.1 180.3 245.4 187 254.6
-              195.1 261.9 205 267.1 217.6 271.1 232.1 274.4 248.4 276.9 266.5 278.8
-              287.6 280.5 311.5 281.5 338.5 281.9 366.9 281.6 394.4 280.6 420.3 279.2
-              443.2 277.6 462.4 275.6 479.6 273.5 492.1 271.2 500.4 269.3 504.5 267.2
-              505.1 265.1 503.6 262.6 502.9 259.9 503 256.9 502.6 253.4 500.5 249.7
-              497.5 245.6 495 241.4 494.2 236.8 494.1 231.6 491.1 226.5 485 221.5 479.5 216.2
-              474.8 210.6 472.9 204.7 470.4 198 466.7 190.5 460.9 183.4 454.1 176.3 447 168.7
-              438.2 161.4 426.4 153.8 412.4 145.6 397.3 137.6 380.8 130 365 122.3 347.7 115.1
-              329.5 108.1 309.9 101.7 291 95.6 272.8 91.1 255.3 88.7 239.6 87.6 225.2 89.1
-              213.7 93.9 204.9 101.7 196.9 112.9 191.1 126.8 186.7 142.3 184.1 158.9
-              183.1 175.6 183.3 191.9 185.5 207.1 189.4 220.2 195 232.2 203 242.2 213.3 250.1
-              225.3 256.4 238.6 260.9 253.1 263.8 269.6 265.9 288.9 267 310.1 267.7 332.1 268
-              355.2 268 379.1 267.7 402.5 267.3 424.6 266.6 445.2 265.3 462.7 264 476.8 262.4
-              487.6 260.6 494.8 258.7 498.5 257 500.9 254.6 504 251.7 503.7 249.2 502.3 246.6
-              500.2 243.8 497 240.6 495.8 237.6 494.4 234.2 492.3 231.2 489.9 228.1
-              489.1 224.8 487.7 220.7 486.3 216.7 485 212.8 484.4 208.5 482 203.6 479.1 198.5
-              474.7 192.9 468.5 186.5 462.1 180.5 454.1 174.7 444.6 167.7 433.8 160.5
-              421.8 152.9 408.2 144.8 392.6 136.3 376.6 128.1 360 120.2 343.3 113 324.7 106.7
-              304.3 101.3 284.9 96.3 266.3 91.9 249.9 89.3 234.2 89.2 219.9 90.9 207.1 95.2
-              196.6 102.4 188.9 112.5 182.2 125.7 178.3 142 177.4 158.9 177.5 175.4
-              179.7 192.1" />
-            <path fill="#1f5a45" d="M 424.4 278.9 L 409.1 285.9 L 408.4 273.8 Z" />
-            <path fill="#1f5a45" d="M 467.9 192.6 L 479.7 204.5 L 468.5 209.3 Z" />
-            <path fill="#1f5a45" d="M 263.9 89.3 L 280.5 86.4 L 278.1 98.4 Z" />
-            <path fill="#1f5a45" d="M 192.7 228.6 L 181.3 216.2 L 192.7 211.8 Z" />
-            <text x="415.4" y="309.5" class="letter" text-anchor="middle"
+                M 185 278.6 190.4 279.2 197.1 279.7 203.7 281.3 211 282.6 222.2 283.7 237.4 284.2 255.7
+                284.2 275.9 283.5 296.4 282.7 319 282.2 343 281.3 366.4 279.6 388.9 277.7 406 275.4
+                421.5 272.2 438.7 268.9 456 264.4 472.3 258.1 486 251.4 496.2 243.5 500.9 234.7 501.1
+                225.1 498.1 214.2 487.7 202.2 471 187.9 451.4 173.2 425.8 156.6 398.2 139.4 371.1 123.7
+                344.5 109.4 320.8 97.8 297.6 89 275.3 81.5 254.8 76.1 236.3 72.1 221.2 69.4 209.1 68.3
+                199.1 68.9 191.4 69.5 185.1 71.1 180.2 73.5 176.2 78.4 172.7 86.4 169.6 98.6 166.8 115.5
+                164.4 134.6 163.3 154.5 162.6 173.9 163.3 192.1 164.8 208.2 168.4 223.8 171.6 237.4
+                174.4 248.3 176.6 256.9 175.5 262.5 174.1 266.7 173.3 269.6 174 271.3 177.9 272.6 183.1
+                273.6 189.6 274.6 198.1 276.5 207.9 278.7 220.5 281.5 234.2 284 248.3 284.9 262.8 285.1
+                276 284.2 291.5 282.9 310 281.8 329 281.1 349.4 280.6 371.2 279.6 390.4 278.1 407.9
+                275.7 424.8 272.7 439.2 269.6 451.9 265.3 462.2 261.1 467.9 255.3 470.2 248.3 469.9
+                240.5 466.1 231.4 459.6 222.2 449.6 211.9 436.1 201.2 420.7 189.4 404.7 177 386.3 163.7
+                366.7 150.4 343.8 138.3 319.1 126.4 295.4 115.5 273.5 107.2 254.8 100.5 238.9 95.7 224.8
+                93.4 213.1 91.9 202.9 91.7 194.4 91.6 187.8 92.4 182.1 94.9 176.6 98.4 172 104.8 168.5
+                114.1 165.7 125.7 164.3 139.1 163.8 154.3 163.6 172.1 163.8 190.3 164.7 207.1 165.2
+                222.2 165.2 234.7 165.1 245.6 165.1 254.5 165.5 262.4 167.1 267.7 168.8 271.4 170 274.7
+                171.4 277.1 176.2 279 183.7 280.3 195.1 281.3 209.3 282.4 223.3 283.6 238.5 285.1 257
+                286.3 276.5 287.7 297.7 288.8 323.6 289.3 349.9 290.1 377.5 290.7 406.6 291.2 434.6
+                291.3 463.4 290.2 492.6 288.5 519.2 286.2 544 283.5 562.1 281 574.6 277.7 585.6 273.6
+                591.7 269.1 593.4 263.9 595 258 592.3 251.4 587.2 243.8 581.3 235 570.3 225.5 553.6
+                214.6 535.1 202.1 510.6 187.9 481.7 171.3 450 153.8 414.3 134.5 377.9 116.2 343.8 100.2
+                312.2 85.9 283.8 75.7 259.6 68.5 239.3 63.4 222.3 61.1 208.4 60.1 197.6 60.5 188.9 61.8
+                181.9 63.9 176.7 66.1 172.6 68.5 169.7 72.6 167.3 78.7 166.2 88.8 165.3 104.3 164.2
+                123.9 163.7 146.9 162.6 170.5 161.3 193.2 160.6 213.5 160.2 230.8 161.3 245.9 164.3
+                256.8 168.9 264.3" />
+            <path fill="#1f5a45" d="M 305.7 289.1 L 290.5 294.6 L 290.9 282.6 Z" />
+            <path fill="#1f5a45" d="M 582.8 237.1 L 596.1 246.4 L 586 253 Z" />
+            <path fill="#1f5a45" d="M 276.2 73.3 L 292.4 72.2 L 288.6 83.6 Z" />
+            <path fill="#1f5a45" d="M 164.9 112.3 L 159.7 97 L 171.7 97.6 Z" />
+            <text x="300" y="309" class="letter" text-anchor="middle"
                   style="font-size: 20px">A</text>
-            <text x="497.5" y="200.8" class="letter" text-anchor="middle"
+            <text x="572" y="250" class="letter" text-anchor="middle"
                   style="font-size: 20px">B</text>
-            <text x="278.8" y="77.1" class="letter" text-anchor="middle"
+            <text x="330" y="62" class="letter" text-anchor="middle"
                   style="font-size: 20px">C</text>
-            <text x="149.4" y="226.2" class="letter" text-anchor="middle"
+            <text x="108" y="190" class="letter" text-anchor="middle"
                   style="font-size: 20px">D</text>
           </svg>
-          <figcaption>图 4：相图中的第 15 到 33 年，按一年取平均。</figcaption>
+          <figcaption>图 6：相图中的 4:30 到 19:30 分钟，每次取 20 秒的平均值。</figcaption>
         </figure>
         <p>圆点沿逆时针方向移动。</p>
         <table>
@@ -513,17 +755,17 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>A（下方）</td><td>增加</td><td>很少</td><td>几乎没有天敌。</td></tr>
-            <tr><td>B（右侧）</td><td>很多</td><td>增加</td><td>猞猁找到很多食物，幼崽很多。</td></tr>
+            <tr><td>A（下方）</td><td>增加</td><td>很少</td><td>几乎没有天敌，草很多。</td></tr>
+            <tr><td>B（右侧）</td><td>很多</td><td>增加</td><td>猞猁吃得饱，幼崽很多。</td></tr>
             <tr><td>C（上方）</td><td>减少</td><td>很多</td><td>许多猞猁吃掉许多雪兔。</td></tr>
-            <tr><td>D（左侧）</td><td>很少</td><td>减少</td><td>猞猁找不到足够的食物而饿死。</td></tr>
+            <tr><td>D（左侧）</td><td>很少</td><td>减少</td><td>饥饿的猞猁没有幼崽，许多饿死。</td></tr>
           </tbody>
         </table>
-        <p>大约九年后，圆点几乎回到原来的位置。线形成一个环。</p>
+        <p>大约五分钟后，圆点几乎回到原来的位置。线形成一个环。</p>
       </details>
     </section>
 
-    <h3 id="furs">6 加拿大的雪兔和猞猁</h3>
+    <h3 id="furs">7 加拿大的雪兔和猞猁</h3>
     <p>在自然界中，雪兔和猞猁的数量也会波动。哈得孙湾公司的账册显示了这一点。这家公司向猎人收购毛皮，并记下数量。</p>
 
     <section class="task" id="task-4">
@@ -598,18 +840,21 @@
           <text x="399.9" y="57.6" text-anchor="end">雪兔</text>
           <text x="490" y="128.4">猞猁</text>
         </svg>
-        <figcaption>图 5：哈得孙湾公司在 1900 年到 1920 年收到的毛皮。</figcaption>
+        <figcaption>图 7：哈得孙湾公司在 1900 年到 1920 年收到的毛皮。</figcaption>
       </figure>
       <ol class="questions">
         <li>哪些年份雪兔的毛皮最多，哪些年份猞猁的毛皮最多？</li>
-        <li>周期有多长，猞猁晚多少年？与实验 2 比较。</li>
+        <li>周期有多长，猞猁晚多久？与实验 2 比较：各占周期的几分之几？</li>
         <li>毛皮不等于活的动物。毛皮的数量还可能取决于什么？</li>
       </ol>
       <details>
         <summary>答案</summary>
         <ol class="questions">
           <li>雪兔：1903 年和 1913 年。猞猁：1904 年和 1915 年。</li>
-          <li>两个高峰之间相隔 10 到 11 年，猞猁晚 1 到 2 年。模拟中的周期差不多长，但猞猁晚 4 到 5 年，差得多。在这一点上，模型与自然界不一致。</li>
+          <li>
+            两个高峰之间相隔 10 到 11 年，猞猁晚 1 到 2
+            年，即周期的十分之一到五分之一。在模拟中一切只需几分钟，因为那里的时间是快进的。猞猁晚周期的四分之一多一点，比自然界中稍晚。
+          </li>
           <li>例如取决于有多少猎人，以及一张毛皮能卖多少钱。此外，饥饿的动物更容易落入陷阱。所以毛皮的数量只能大致说明有多少动物。</li>
         </ol>
       </details>
@@ -618,7 +863,7 @@
 
     <h2>第 3 部分：沃尔泰拉规律</h2>
 
-    <h3 id="rules">7 三条规律</h3>
+    <h3 id="rules">8 三条规律</h3>
     <p>数学家维托·沃尔泰拉在 1926 年用两个方程描述了捕食者和猎物。由此可以得出三条规律：</p>
     <ol>
       <li><strong>周期性波动：</strong>捕食者和猎物的数量有规律地上下波动，捕食者的变化较晚。</li>
@@ -629,17 +874,17 @@
 
     <section class="experiment" id="experiment-4">
       <h4>实验 4：平均值</h4>
-      <p><strong>准备：</strong>打开一个电子表格。重置。按“显示曲线”，选择速度 240。</p>
+      <p><strong>准备：</strong>打开一个电子表格。重置。按“显示曲线”，选择速度 10×。</p>
       <ol>
-        <li>等到第 81 年开始（两分钟多一点），按“暂停”。</li>
-        <li>按“复制测量值”，粘贴到表格中。共有三列：年、雪兔、猞猁。如果所有内容都在一列里，可以用“分列”功能，分隔符选逗号。</li>
-        <li>计算雪兔和猞猁在第 10 到 40 年的平均值（第 367 到 1462 行），然后计算第 50 到 80 年的平均值（第 1827 到 2922 行）。</li>
-        <li>把“开始时的雪兔”设为 1,000，“开始时的猞猁”设为 50。按“重新开始”，运行到第 41 年，再计算第 10 到 40 年的平均值。</li>
+        <li>等到过去 25 分钟（实际两分半钟），按“暂停”。</li>
+        <li>按“复制测量值”，粘贴到表格中。共有三列：时间（秒）、雪兔、猞猁。如果所有内容都在一列里，可以用“分列”功能，分隔符选逗号。</li>
+        <li>计算雪兔和猞猁在第 5 到 25 分钟的平均值（第 302 到 1502 行）。</li>
+        <li>把“开始时的雪兔”设为 640，“开始时的猞猁”设为 80。按“重新开始”，运行到第 25 分钟，再计算平均值。用 1,000 只雪兔和 20 只猞猁重复一遍。</li>
       </ol>
       <ol class="questions">
         <li>三组平均值相差多少？</li>
         <li>这符合第二条规律吗？</li>
-        <li>为什么从第 10 年才开始计算？</li>
+        <li>为什么从第 5 分钟才开始计算？</li>
       </ol>
       <details>
         <summary>结果</summary>
@@ -647,37 +892,178 @@
           <thead>
             <tr>
               <th scope="col">开始时的动物</th>
-              <th scope="col">年份</th>
-              <th scope="col">雪兔平均值</th>
-              <th scope="col">猞猁平均值</th>
+              <th scope="col">雪兔，第一次运行</th>
+              <th scope="col">猞猁，第一次运行</th>
+              <th scope="col">雪兔，20 次运行</th>
+              <th scope="col">猞猁，20 次运行</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>2,000 只雪兔，100 只猞猁</td><td>10 到 40</td><td>1,934</td><td>267</td></tr>
-            <tr><td>2,000 只雪兔，100 只猞猁</td><td>50 到 80</td><td>1,958</td><td>236</td></tr>
-            <tr><td>1,000 只雪兔，50 只猞猁</td><td>10 到 40</td><td>2,020</td><td>237</td></tr>
+            <tr><td>320 只雪兔，40 只猞猁</td><td>842</td><td>199</td><td>869</td><td>177</td></tr>
+            <tr><td>640 只雪兔，80 只猞猁</td><td>848</td><td>188</td><td>861</td><td>185</td></tr>
+            <tr><td>1,000 只雪兔，20 只猞猁</td><td>839</td><td>187</td><td>843</td><td>182</td></tr>
           </tbody>
         </table>
-        <p>雪兔的平均值最多相差 5%，猞猁相差 13%。这很少，因为数量本身的变化要大得多。</p>
-        <p>这与第二条规律很相符。平均值并不完全相同，因为山谷中有随机因素，而且 30 年不是周期的整数倍。</p>
-        <p>最初几年仍受开始状态的影响。</p>
+        <p>在第一次运行中，雪兔的平均值相差 1%，猞猁相差 6%。在 20 次运行的平均值中，开始时的数量也几乎没有影响。这与第二条规律很相符。</p>
+        <p>平均值并不完全相同，因为山谷中有随机因素。在第一行的 20 次运行中，雪兔的平均值在 645 和 1,071 之间。可见 20 分钟也还算不上“长时间”。</p>
+        <p>最初几分钟仍受开始状态的影响：从 1,000 只雪兔和 20 只猞猁开始，41 秒后山谷中就有将近 3,000 只雪兔。</p>
       </details>
     </section>
 
-    <h3 id="trapping">8 人为干预</h3>
-    <p>滑块“人为干预：陷阱捕猎”设置陷阱，雪兔和猞猁落入陷阱的机会相同。“每年 31%”的意思是：在原本能活过这一年的 100 只动物中，有 31 只落入陷阱。</p>
+    <h3 id="storm">9 一场雷暴</h3>
+    <p>带闪电的按钮会引发一场雷暴。在五秒钟内，闪电杀死一半雪兔和一半猞猁。哪些动物被击中由随机性决定。所以两个物种按相同比例减少，就像第三条规律所说的那样，但只有一次。</p>
 
     <section class="experiment" id="experiment-5">
-      <h4>实验 5：陷阱捕猎</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 240。</p>
+      <h4>实验 5：闪电</h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
       <ol>
-        <li>把“人为干预：陷阱捕猎”设为 17%。用方向键可以调得更准。按“重新开始”，运行到第 41 年。</li>
-        <li>像实验 4 那样计算第 10 到 40 年的平均值，或者从曲线上估计。</li>
-        <li>用 31% 和 52% 重复一遍。</li>
+        <li>在第 10 分钟过后不久按“暂停”。这时雪兔正在增多。记下有多少雪兔和猞猁。</li>
+        <li>选择速度 1×，引发雷暴。时间随即继续运行。五秒后再数一次。</li>
+        <li>以速度 5× 运行到第 16 分钟。从曲线上读出，什么时候雪兔和猞猁又和雷暴之前一样多。</li>
+      </ol>
+      <ol class="questions">
+        <li>哪个物种先恢复到原来的数量？</li>
+        <li>为什么？请在第 1 章中查一查两个物种怎样繁殖。</li>
+        <li>雷暴的作用总是一样吗？换一个时间再试一次，例如雪兔正在减少的时候。</li>
+      </ol>
+      <details>
+        <summary>结果</summary>
+        <p>数值与雷暴开始的确切时间有一点关系。这里是在 10:06 分钟后开始的：</p>
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">雪兔</th><th scope="col">猞猁</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">雷暴之前</th><td>725</td><td>56</td></tr>
+            <tr><th scope="row">五秒之后</th><td>441</td><td>32</td></tr>
+            <tr><th scope="row">又和之前一样多</th><td>30 秒后</td><td>88 秒后</td></tr>
+          </tbody>
+        </table>
+        <figure>
+          <svg viewBox="0 0 620 330" role="img" aria-label="
+            上下两幅图， 第 8 到 16 分钟， 有雷暴和没有雷暴。 第 10 分钟的雷暴之后， 雪兔的数量马上回升， 猞猁的数量要晚得多才回升。">
+            <path class="grid" d="M 62 90 H 604 M 62 34 H 604" />
+            <path class="axis" d="M 62 34 V 146 H 604" />
+            <text x="54" y="151" text-anchor="end">0</text>
+            <text x="54" y="95" text-anchor="end">1,000</text>
+            <text x="54" y="39" text-anchor="end">2,000</text>
+            <circle cx="76" cy="21" r="5" fill="#257de0" />
+            <text x="87" y="26">雪兔</text>
+            <path class="curve hares compared" d="
+                M 62 123.7 66.5 124.2 71 124.8 75.6 125.2 80.1 125.8 84.6 126.1 89.1 126.5 93.6 126.8
+                98.1 126.3 102.7 126.3 107.2 126.3 111.7 125.3 116.2 125.4 120.7 123.3 125.2 123 129.8
+                123.9 134.3 123 138.8 123.5 143.3 124.4 147.8 124.8 152.3 124 156.9 123.7 161.4 122.8
+                165.9 121.4 170.4 119.9 174.9 120.4 179.4 117 184 116.1 188.5 113 193 109 197.5 108.4
+                202 105.8 206.5 103 211.1 100.3 215.6 97.8 220.1 96.3 224.6 92.1 229.1 87.4 233.6 84.2
+                238.2 81.3 242.7 77 247.2 73.8 251.7 70.7 256.2 68.4 260.7 66 265.3 63.6 269.8 61.6
+                274.3 60.2 278.8 58.5 283.3 59.8 287.8 60.8 292.4 60.5 296.9 61.2 301.4 61.7 305.9 65
+                310.4 67.7 314.9 70.5 319.5 73.4 324 75.1 328.5 77.8 333 82 337.5 86 342 90.7 346.6 95.2
+                351.1 99.5 355.6 103.1 360.1 106.7 364.6 109.4 369.1 111.2 373.7 113.8 378.2 115.9 382.7
+                118.1 387.2 119.3 391.7 120.4 396.2 121.3 400.8 122.5 405.3 123.4 409.8 124.1 414.3
+                125.1 418.8 125.7 423.3 125.8 427.9 126.1 432.4 126.4 436.9 126.3 441.4 126 445.9 126.4
+                450.4 126.2 455 126.6 459.5 125.8 464 125.3 468.5 126 473 126.6 477.5 126.3 482.1 125.5
+                486.6 125.7 491.1 124.4 495.6 125.3 500.1 124.5 504.6 124.7 509.2 124.5 513.7 123.3
+                518.2 118.9 522.7 118.6 527.2 114.8 531.7 113 536.3 110.2 540.8 107.9 545.3 105.5 549.8
+                99.7 554.3 95.9 558.8 92.6 563.4 87.9 567.9 82.2 572.4 76.7 576.9 73.5 581.4 67.2 585.9
+                64 590.4 58.5 595 51.9 599.5 47.5 604 43.2" />
+            <path class="curve hares" d="
+                M 62 123.7 66.5 124.2 71 124.8 75.6 125.2 80.1 125.8 84.6 126.1 89.1 126.5 93.6 126.8
+                98.1 126.3 102.7 126.3 107.2 126.3 111.7 125.3 116.2 125.4 120.7 123.3 125.2 123 129.8
+                123.9 134.3 123 138.8 123.5 143.3 124.4 147.8 124.8 152.3 124 156.9 123.7 161.4 122.8
+                165.9 121.4 170.4 119.9 174.9 120.4 179.4 117 184 116.1 188.5 113 193 109 197.5 108.4
+                202 105.8 206.5 107.8 211.1 121.4 215.6 119.9 220.1 119.1 224.6 117.8 229.1 115.8 233.6
+                109.7 238.2 104 242.7 101.9 247.2 96.8 251.7 93.4 256.2 87.8 260.7 83.8 265.3 76.8 269.8
+                72.5 274.3 69.4 278.8 65.9 283.3 61.7 287.8 58.8 292.4 53.2 296.9 51 301.4 46.3 305.9
+                44.1 310.4 42 314.9 40.3 319.5 38.8 324 38.5 328.5 37.7 333 36.6 337.5 35.1 342 35.9
+                346.6 38.1 351.1 38.4 355.6 39.5 360.1 41.3 364.6 43.6 369.1 48.6 373.7 50.1 378.2 54.9
+                382.7 59.1 387.2 61.4 391.7 66.3 396.2 70.1 400.8 73.5 405.3 78.6 409.8 84.7 414.3 89.3
+                418.8 94 423.3 97.7 427.9 101.5 432.4 105.3 436.9 108.7 441.4 111.2 445.9 113.6 450.4
+                116.1 455 117.8 459.5 119.6 464 121.2 468.5 122.5 473 123.7 477.5 124.2 482.1 124.8
+                486.6 124.6 491.1 125 495.6 125.2 500.1 125.8 504.6 126.5 509.2 126.5 513.7 126.9 518.2
+                127.4 522.7 127.9 527.2 127.6 531.7 128 536.3 128.1 540.8 128.1 545.3 126.7 549.8 126.3
+                554.3 125.8 558.8 125.7 563.4 123.8 567.9 124.7 572.4 123.5 576.9 123 581.4 122.5 585.9
+                119.7 590.4 117.2 595 118.1 599.5 116.1 604 113.8" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
+            <path class="axis" d="M 62 190 V 302 H 604" />
+            <text x="54" y="307" text-anchor="end">0</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
+            <circle cx="76" cy="177" r="5" fill="#e0590f" />
+            <text x="87" y="182">猞猁</text>
+            <path class="curve lynxes compared" d="
+                M 62 205 66.5 206.4 71 211.1 75.6 215.8 80.1 221.1 84.6 229 89.1 236.1 93.6 242.9 98.1
+                248 102.7 253.4 107.2 259 111.7 264.1 116.2 267.5 120.7 272.9 125.2 275.6 129.8 278
+                134.3 280 138.8 281.4 143.3 282.3 147.8 282.7 152.3 283.6 156.9 284.5 161.4 283.6 165.9
+                284.8 170.4 283.9 174.9 285.2 179.4 285.9 184 287.4 188.5 287.2 193 289.5 197.5 289 202
+                289.5 206.5 288.6 211.1 288.1 215.6 287.9 220.1 287.2 224.6 287.4 229.1 287.2 233.6
+                286.8 238.2 287.4 242.7 286.5 247.2 285.2 251.7 284.8 256.2 283 260.7 282.3 265.3 281.6
+                269.8 280.5 274.3 277.6 278.8 276.9 283.3 274 287.8 271.1 292.4 268.2 296.9 264.6 301.4
+                261.9 305.9 259.7 310.4 255 314.9 251.8 319.5 247.6 324 242.9 328.5 240.2 333 235 337.5
+                229.9 342 226.3 346.6 222.9 351.1 220.9 355.6 216.9 360.1 213.5 364.6 213.7 369.1 212
+                373.7 212.2 378.2 211.7 382.7 210.6 387.2 210.6 391.7 212 396.2 211.5 400.8 212 405.3
+                212.6 409.8 214.9 414.3 216.9 418.8 220.7 423.3 225.4 427.9 227.9 432.4 234.1 436.9
+                239.1 441.4 243.3 445.9 251.4 450.4 258.5 455 263.7 459.5 265.7 464 268.8 468.5 272.9
+                473 277.4 477.5 280 482.1 280.7 486.6 281.8 491.1 283.6 495.6 284.3 500.1 286.1 504.6
+                286.5 509.2 286.3 513.7 286.8 518.2 287.2 522.7 287.7 527.2 288.3 531.7 288.1 536.3
+                288.6 540.8 289.2 545.3 290.1 549.8 289.7 554.3 290.4 558.8 290.6 563.4 290.6 567.9
+                290.8 572.4 291 576.9 291.9 581.4 291.5 585.9 291.7 590.4 290.8 595 289.2 599.5 289.2
+                604 288.8" />
+            <path class="curve lynxes" d="
+                M 62 205 66.5 206.4 71 211.1 75.6 215.8 80.1 221.1 84.6 229 89.1 236.1 93.6 242.9 98.1
+                248 102.7 253.4 107.2 259 111.7 264.1 116.2 267.5 120.7 272.9 125.2 275.6 129.8 278
+                134.3 280 138.8 281.4 143.3 282.3 147.8 282.7 152.3 283.6 156.9 284.5 161.4 283.6 165.9
+                284.8 170.4 283.9 174.9 285.2 179.4 285.9 184 287.4 188.5 287.2 193 289.5 197.5 289 202
+                289.5 206.5 291 211.1 294.6 215.6 294.8 220.1 294.6 224.6 294.6 229.1 295.1 233.6 295.1
+                238.2 295.5 242.7 295.5 247.2 295.5 251.7 295.1 256.2 294.8 260.7 294.6 265.3 293.9
+                269.8 293.5 274.3 292.8 278.8 292.4 283.3 292.1 287.8 291.2 292.4 291.2 296.9 290.6
+                301.4 289.7 305.9 289.2 310.4 287.4 314.9 285.6 319.5 284.5 324 284.5 328.5 282.1 333
+                280.5 337.5 279.6 342 276.9 346.6 275.6 351.1 273.6 355.6 271.3 360.1 267.3 364.6 265.5
+                369.1 262.6 373.7 259.4 378.2 257.2 382.7 252.3 387.2 249.1 391.7 247.8 396.2 244 400.8
+                240.2 405.3 237.9 409.8 233.9 414.3 232.6 418.8 229 423.3 226.5 427.9 223.2 432.4 220
+                436.9 217.3 441.4 215.8 445.9 214.9 450.4 213.7 455 213.7 459.5 213.5 464 213.3 468.5
+                214.4 473 215.5 477.5 217.1 482.1 218.7 486.6 219.6 491.1 221.4 495.6 223.6 500.1 226.7
+                504.6 229.2 509.2 232.8 513.7 236.8 518.2 243.1 522.7 248.5 527.2 254.1 531.7 258.5
+                536.3 264.6 540.8 270 545.3 273.6 549.8 275.8 554.3 278.9 558.8 280.7 563.4 283.9 567.9
+                284.3 572.4 285.4 576.9 286.3 581.4 286.5 585.9 287 590.4 286.8 595 287.9 599.5 287.7
+                604 288.1" />
+            <path class="axis" d="M 290 21 H 322" />
+            <text x="330" y="26">有雷暴</text>
+            <path class="axis" stroke-dasharray="7 5" d="M 440 21 H 472" />
+            <text x="480" y="26">没有雷暴</text>
+            <path class="axis" stroke-dasharray="3 4" d="M 204.3 34 V 302" />
+            <text x="62" y="322" text-anchor="middle">第 8 分钟</text>
+            <text x="197.5" y="322" text-anchor="middle">10</text>
+            <text x="333" y="322" text-anchor="middle">12</text>
+            <text x="468.5" y="322" text-anchor="middle">14</text>
+            <text x="604" y="322" text-anchor="end">16</text>
+          </svg>
+          <figcaption>图 8：第一次运行，有雷暴和没有雷暴。</figcaption>
+        </figure>
+        <p>五秒之后的数量比一半稍多，因为在这段时间里也有幼崽出生。</p>
+        <p>
+          雪兔先恢复。雌兔每 15 秒最多可以生 8 只幼崽，母猞猁每 10 秒最多只有 2 只（图
+          2）。此外，山谷中的天敌只剩一半，每只雪兔能吃到的草也更多。而猞猁能找到的猎物只有原来的一半。它们必须先重新吃饱，才会生下幼崽。
+        </p>
+        <p>在下一个高峰，雪兔甚至比没有雷暴时还多，而猞猁的高峰晚了一分多钟。</p>
+        <p>情况并不总是这么清楚。如果雪兔正在减少，两个物种恢复所需的时间都要长得多。在不同时间计算的 128 场雷暴中，有 77% 是雪兔先恢复到原来的数量。</p>
+        <p class="key">如果捕食者和猎物受到同样程度的减少，通常是猎物先恢复。</p>
+      </details>
+    </section>
+
+    <h3 id="trapping">10 人为干预</h3>
+    <p>滑块“人为干预：陷阱捕猎”设置陷阱，雪兔和猞猁落入陷阱的机会相同。“每分钟 26%”的意思是：在原本能活过这一分钟的 100 只动物中，有 26 只落入陷阱。这种干预不会停止。</p>
+
+    <section class="experiment" id="experiment-6">
+      <h4>实验 6：陷阱捕猎</h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
+      <ol>
+        <li>把“人为干预：陷阱捕猎”设为 26%。用方向键可以调得更准。按“重新开始”，运行到第 25 分钟。</li>
+        <li>像实验 4 那样计算第 5 到 25 分钟的平均值。</li>
+        <li>用 70% 重复一遍。</li>
       </ol>
       <ol class="questions">
         <li>平均值怎样变化？这符合第三条规律吗？</li>
-        <li>52% 时会发生什么？</li>
+        <li>70% 时猞猁会怎样？</li>
         <li>为什么同样的干预对猞猁的打击比对雪兔更大？</li>
       </ol>
       <details>
@@ -685,205 +1071,144 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">每年的陷阱捕猎</th>
-              <th scope="col">雪兔平均值</th>
-              <th scope="col">猞猁平均值</th>
+              <th scope="col">每分钟的陷阱捕猎</th>
+              <th scope="col">雪兔，第一次运行</th>
+              <th scope="col">猞猁，第一次运行</th>
+              <th scope="col">雪兔，20 次运行</th>
+              <th scope="col">猞猁，20 次运行</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>0%（实验 4）</td><td>1,934</td><td>267</td></tr>
-            <tr><td>17%</td><td>2,213</td><td>188</td></tr>
-            <tr><td>31%</td><td>2,636</td><td>86</td></tr>
-            <tr><td>52%</td><td>2,737</td><td>0，6 年后灭绝</td></tr>
+            <tr><td>0%（实验 4）</td><td>842</td><td>199</td><td>869</td><td>177</td></tr>
+            <tr><td>26%</td><td>899</td><td>86</td><td>927</td><td>51</td></tr>
+            <tr><td>70%</td><td>1,095</td><td>1</td><td>1,097</td><td>1</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 330" role="img" aria-label="
-            上下两幅图， 有陷阱和没有陷阱的 40 年。 有陷阱时， 雪兔大多保持在 2500 以上， 几乎不波动； 猞猁从第 16 年起低于 100。">
-            <path class="grid" d="M 62 34 H 604 M 62 90 H 604" />
+            上下两幅图， 25 分钟， 有陷阱捕猎和没有陷阱捕猎。 有陷阱时猞猁少得多， 高峰也更少出现。">
+            <path class="grid" d="M 62 95.1 H 604 M 62 44.2 H 604" />
             <path class="axis" d="M 62 34 V 146 H 604" />
             <text x="54" y="151" text-anchor="end">0</text>
-            <text x="54" y="95" text-anchor="end">2,500</text>
-            <text x="54" y="39" text-anchor="end">5,000</text>
+            <text x="54" y="100.1" text-anchor="end">1,000</text>
+            <text x="54" y="49.2" text-anchor="end">2,000</text>
             <circle cx="76" cy="21" r="5" fill="#257de0" />
             <text x="87" y="26">雪兔</text>
             <path class="curve hares compared" d="
-              M 62 101.2 64.2 70 66.5 88.8 68.7 79.8 70.9 85.7 73.1 85.9 75.4 95.4 77.6 88.7
-              79.8 84.6 82 92.6 84.3 90 86.5 83.9 88.7 79.7 91 88.5 93.2 85.1 95.4 84.9
-              97.6 83.1 99.9 87.3 102.1 81.1 104.3 81.2 106.5 85.7 108.8 85.7 111 84.1
-              113.2 82.6 115.5 86.6 117.7 86.6 119.9 83.9 122.1 84.2 124.4 85.2 126.6 83.2
-              128.8 82.4 131 84.7 133.3 84.9 135.5 83.2 137.7 83.9 140 82.9 142.2 83.7
-              144.4 83.1 146.6 84.6 148.9 85.4 151.1 82.4 153.3 81.6 155.6 86 157.8 88.6
-              160 88.7 162.2 88.6 164.5 86.8 166.7 85.7 168.9 88.3 171.1 89.8 173.4 90.7
-              175.6 88.9 177.8 88.8 180.1 89.2 182.3 91.3 184.5 93.1 186.7 94.7 189 92.5
-              191.2 92.9 193.4 93.9 195.6 95.9 197.9 97.5 200.1 98.2 202.3 99.6 204.6 100.8
-              206.8 103 209 103.6 211.2 106.8 213.5 107.3 215.7 106.4 217.9 107.4 220.1 107.8
-              222.4 108.9 224.6 108.7 226.8 108.6 229.1 108.2 231.3 109.2 233.5 108.6
-              235.7 109 238 108.6 240.2 108.8 242.4 108.8 244.6 108.3 246.9 107.3 249.1 107.8
-              251.3 107.8 253.6 106.2 255.8 105.3 258 104.9 260.2 103.4 262.5 102.5
-              264.7 102.1 266.9 99.3 269.1 96.5 271.4 94 273.6 93.6 275.8 91.2 278.1 88.9
-              280.3 87.8 282.5 86.5 284.7 84.5 287 85.7 289.2 84.2 291.4 82.4 293.6 82.2
-              295.9 83.1 298.1 82.9 300.3 81 302.6 84.6 304.8 82.5 307 83 309.2 84.2
-              311.5 85.6 313.7 86.8 315.9 84.9 318.2 83.5 320.4 82 322.6 83.2 324.8 82.5
-              327.1 81.7 329.3 80.1 331.5 81.6 333.7 84.3 336 85 338.2 84.2 340.4 83.7
-              342.7 84.2 344.9 83.2 347.1 82 349.3 81.8 351.6 81.7 353.8 82.5 356 84.9
-              358.2 84 360.5 85.1 362.7 84.7 364.9 85 367.2 82.2 369.4 81 371.6 81.7
-              373.8 82.7 376.1 82 378.3 83.1 380.5 84.7 382.7 83.6 385 81.3 387.2 82.9
-              389.4 85.1 391.7 82.2 393.9 81.2 396.1 82.4 398.3 82.3 400.6 82.3 402.8 81.7
-              405 82.9 407.2 83.2 409.5 81.2 411.7 81.4 413.9 83.8 416.2 84.4 418.4 84.9
-              420.6 84.5 422.8 84.4 425.1 82.7 427.3 83.5 429.5 85.2 431.7 84.5 434 81.9
-              436.2 80.9 438.4 82.2 440.7 83.9 442.9 82.6 445.1 82.5 447.3 81.3 449.6 80.9
-              451.8 83.8 454 84.4 456.2 82.9 458.5 79.7 460.7 81.9 462.9 84.1 465.2 81.5
-              467.4 80.1 469.6 83.3 471.8 83.1 474.1 80.4 476.3 81.1 478.5 84 480.8 82.1
-              483 82 485.2 82.1 487.4 82.9 489.7 84.1 491.9 81.1 494.1 79.8 496.3 79.5
-              498.6 82.2 500.8 82 503 80.1 505.3 79.4 507.5 80.1 509.7 83.7 511.9 84.6
-              514.2 82.7 516.4 81.6 518.6 85.3 520.8 83.5 523.1 82.1 525.3 82.7 527.5 84.4
-              529.8 81.8 532 81.1 534.2 80.7 536.4 82.9 538.7 83.1 540.9 81.3 543.1 81.3
-              545.3 82.5 547.6 83.3 549.8 84.1 552 81.9 554.3 81.4 556.5 81.5 558.7 80.7
-              560.9 80.4 563.2 82.3 565.4 84 567.6 84.1 569.8 82.8 572.1 82.7 574.3 82.6
-              576.5 81.4 578.8 82.9 581 81.4 583.2 80.8 585.4 80.2 587.7 82.2 589.9 84.4
-              592.1 83.4 594.3 82.6 596.6 79.2 598.8 81.4 601 82.9 603.3 84.8" />
+                M 62 129.7 65.6 130.1 69.2 115.8 72.8 112.5 76.5 100.1 80.1 89 83.7 85.3 87.3 76.3 90.9
+                72.4 94.5 69.4 98.1 66.3 101.7 71 105.4 71.3 109 74.9 112.6 77.6 116.2 81.5 119.8 91.3
+                123.4 100 127 108.5 130.7 115.8 134.3 121.3 137.9 124 141.5 127.4 145.1 129.8 148.7
+                131.9 152.3 132.7 155.9 134 159.6 134.8 163.2 134.3 166.8 134.3 170.4 137 174 137 177.6
+                136 181.2 135.2 184.9 133.6 188.5 131.4 192.1 129.2 195.7 125.1 199.3 116.3 202.9 108
+                206.5 100.3 210.1 91.1 213.8 86.1 217.4 75.2 221 66.7 224.6 60.4 228.2 56.4 231.8 57.8
+                235.4 59 239.1 61.6 242.7 63.5 246.3 65.6 249.9 67.7 253.5 70.8 257.1 72.9 260.7 74.4
+                264.3 77 268 77.4 271.6 77.5 275.2 78 278.8 77.3 282.4 78.5 286 74.6 289.6 78 293.3 81.7
+                296.9 85.2 300.5 92.7 304.1 102.4 307.7 110.9 311.3 117 314.9 121.1 318.5 125.1 322.2
+                126.7 325.8 129 329.4 131.2 333 133.2 336.6 131.7 340.2 133.6 343.8 135.1 347.5 135.5
+                351.1 135.7 354.7 137.8 358.3 137.8 361.9 138.6 365.5 138.6 369.1 137.8 372.7 136.6
+                376.4 133.2 380 131.3 383.6 125.1 387.2 119.9 390.8 113.7 394.4 103.3 398 94.4 401.7
+                86.3 405.3 79.3 408.9 72.8 412.5 69.8 416.1 66.3 419.7 62.6 423.3 58.8 426.9 58.2 430.6
+                60.6 434.2 63.4 437.8 65.3 441.4 67.8 445 72.4 448.6 76.1 452.2 77.8 455.9 78.7 459.5
+                79.6 463.1 83.3 466.7 87.6 470.3 93 473.9 99.5 477.5 106.2 481.1 112.8 484.8 119.7 488.4
+                124.1 492 127.6 495.6 129.6 499.2 130.9 502.8 132.7 506.4 134.5 510.1 134.3 513.7 133.6
+                517.3 133.8 520.9 134.3 524.5 133.6 528.1 133.9 531.7 133.2 535.3 131.7 539 129.3 542.6
+                124.9 546.2 121.9 549.8 114.8 553.4 106.3 557 96.3 560.6 88.1 564.3 77.6 567.9 71.8
+                571.5 65.1 575.1 60.7 578.7 63.4 582.3 65.3 585.9 70.1 589.5 73.5 593.2 78 596.8 84.9
+                600.4 92 604 98" />
             <path class="curve hares" d="
-              M 62 101.2 64.2 65.4 66.5 82.3 68.7 77.2 70.9 97.1 73.1 90.4 75.4 97.2 77.6 86.7
-              79.8 81.7 82 90.9 84.3 88.8 86.5 82.7 88.7 81 91 90.3 93.2 88.6 95.4 88.6
-              97.6 90 99.9 93.6 102.1 90.5 104.3 93.6 106.5 98.7 108.8 101.9 111 103.4
-              113.2 107.4 115.5 112.2 117.7 114.2 119.9 116.6 122.1 120.8 124.4 123.4
-              126.6 123.8 128.8 126.2 131 128 133.3 129.5 135.5 129.9 137.7 131.1 140 130.9
-              142.2 130.3 144.4 128.5 146.6 127 148.9 125.3 151.1 123.9 153.3 121.6
-              155.6 118.2 157.8 115.1 160 112.2 162.2 107.9 164.5 103 166.7 97.6 168.9 93.4
-              171.1 87.2 173.4 80.2 175.6 76.8 177.8 77.6 180.1 81.4 182.3 83.5 184.5 85.3
-              186.7 81.7 189 76.4 191.2 77.7 193.4 84.4 195.6 86.6 197.9 84.4 200.1 81.1
-              202.3 80.5 204.6 82.1 206.8 85.8 209 85.1 211.2 86.7 213.5 86.3 215.7 87.5
-              217.9 89.4 220.1 88.3 222.4 90.3 224.6 91.7 226.8 93.4 229.1 95.8 231.3 99.1
-              233.5 103 235.7 105.7 238 110.7 240.2 114.5 242.4 117.9 244.6 120.9 246.9 123.6
-              249.1 126.4 251.3 127.5 253.6 128.6 255.8 130.2 258 131 260.2 131.8 262.5 131.9
-              264.7 131.6 266.9 130.8 269.1 130 271.4 128.7 273.6 126.8 275.8 125.3
-              278.1 123.2 280.3 119.8 282.5 115.4 284.7 112.7 287 108.2 289.2 102.2 291.4 96.3
-              293.6 90 295.9 84.4 298.1 83.3 300.3 81.9 302.6 81.7 304.8 79.5 307 78.8
-              309.2 78.9 311.5 81.8 313.7 83.7 315.9 82.2 318.2 80 320.4 80.2 322.6 82.3
-              324.8 82.7 327.1 85.1 329.3 83.2 331.5 86.4 333.7 86.9 336 88 338.2 85.7
-              340.4 87.6 342.7 90.4 344.9 93.7 347.1 94.9 349.3 96.4 351.6 99.9 353.8 104.2
-              356 107 358.2 109.7 360.5 114.9 362.7 118.4 364.9 120.3 367.2 123.5 369.4 126.2
-              371.6 127.7 373.8 127.7 376.1 128.5 378.3 129.7 380.5 130 382.7 130 385 129.7
-              387.2 128.3 389.4 126.4 391.7 125.1 393.9 123.4 396.1 120.4 398.3 117.3
-              400.6 114 402.8 110.9 405 105.9 407.2 101.1 409.5 96.4 411.7 91.9 413.9 87.5
-              416.2 85 418.4 83.1 420.6 81.3 422.8 80.1 425.1 81.4 427.3 81.7 429.5 81.8
-              431.7 80.1 434 81 436.2 82 438.4 83.5 440.7 84.6 442.9 84.6 445.1 83.1
-              447.3 82.5 449.6 83.4 451.8 85.2 454 85 456.2 84.7 458.5 85 460.7 86.2
-              462.9 87.9 465.2 91.9 467.4 93.8 469.6 95.3 471.8 96.9 474.1 99.7 476.3 103.9
-              478.5 109.8 480.8 111.8 483 114.3 485.2 118.5 487.4 121.4 489.7 124.6
-              491.9 127.1 494.1 128.4 496.3 130.2 498.6 130.1 500.8 130.5 503 131.6
-              505.3 130.2 507.5 128.5 509.7 128.1 511.9 127 514.2 124.7 516.4 123.5
-              518.6 120.7 520.8 118.3 523.1 113.3 525.3 112.4 527.5 107.2 529.8 102.2 532 98.5
-              534.2 95.4 536.4 89.5 538.7 86.1 540.9 85.8 543.1 82.1 545.3 78.3 547.6 79.4
-              549.8 81 552 84.3 554.3 85.3 556.5 85.5 558.7 86.6 560.9 84.8 563.2 84.1
-              565.4 87.4 567.6 88.7 569.8 87.5 572.1 90.6 574.3 92 576.5 93.9 578.8 95.9
-              581 99.4 583.2 104 585.4 108.4 587.7 112.3 589.9 115.5 592.1 119.3 594.3 122.1
-              596.6 125 598.8 126.8 601 127.7 603.3 128.9" />
-            <path class="grid" d="M 62 190 H 604 M 62 246 H 604" />
+                M 62 129.7 65.6 128.6 69.2 112.6 72.8 109.1 76.5 99.9 80.1 86.4 83.7 82.9 87.3 76.4 90.9
+                72.5 94.5 77 98.1 82 101.7 90.6 105.4 100.5 109 110.4 112.6 116 116.2 120 119.8 123.8
+                123.4 126.2 127 127.9 130.7 129.2 134.3 129.4 137.9 129.5 141.5 130.2 145.1 127.6 148.7
+                126.1 152.3 125.3 155.9 126.1 159.6 124 163.2 120.6 166.8 119.3 170.4 114.8 174 106.5
+                177.6 98.7 181.2 87.5 184.9 80.7 188.5 75.8 192.1 65 195.7 63.4 199.3 59.9 202.9 64.4
+                206.5 72 210.1 82.4 213.8 92.9 217.4 101.2 221 111.1 224.6 117.2 228.2 121.4 231.8 124.2
+                235.4 125.7 239.1 127 242.7 127.9 246.3 128.8 249.9 128.1 253.5 126.7 257.1 125.9 260.7
+                125.8 264.3 126 268 123.5 271.6 122.7 275.2 117.4 278.8 111.8 282.4 105.9 286 100.8
+                289.6 90.8 293.3 83.3 296.9 76.1 300.5 71.1 304.1 67.1 307.7 68.6 311.3 69.1 314.9 74.8
+                318.5 81.1 322.2 87.8 325.8 97.1 329.4 107 333 113.5 336.6 118.7 340.2 122.1 343.8 124.6
+                347.5 126.6 351.1 127.7 354.7 128.4 358.3 128.2 361.9 127.7 365.5 127.8 369.1 128.1
+                372.7 126.4 376.4 127 380 125.4 383.6 119.4 387.2 113.5 390.8 105.6 394.4 97.5 398 86.1
+                401.7 74.3 405.3 63 408.9 52.6 412.5 46.3 416.1 44 419.7 44.1 423.3 43 426.9 47.3 430.6
+                55.1 434.2 64.5 437.8 78.3 441.4 93.5 445 104.7 448.6 114 452.2 119.6 455.9 123.5 459.5
+                125.6 463.1 127.1 466.7 127.8 470.3 127.7 473.9 128.5 477.5 128.7 481.1 128.9 484.8
+                126.8 488.4 124 492 122.8 495.6 119.4 499.2 117.2 502.8 112.2 506.4 105.9 510.1 99.6
+                513.7 90.4 517.3 82.9 520.9 76.7 524.5 71.2 528.1 67.8 531.7 70 535.3 71 539 75 542.6 83
+                546.2 91.8 549.8 101.7 553.4 111.7 557 119 560.6 123 564.3 125.7 567.9 128 571.5 129.5
+                575.1 130.4 578.7 131.2 582.3 131.6 585.9 131.7 589.5 130.9 593.2 131 596.8 130.5 600.4
+                131.4 604 133.4" />
+            <path class="grid" d="M 62 246 H 604 M 62 190 H 604" />
             <path class="axis" d="M 62 190 V 302 H 604" />
             <text x="54" y="307" text-anchor="end">0</text>
-            <text x="54" y="251" text-anchor="end">300</text>
-            <text x="54" y="195" text-anchor="end">600</text>
+            <text x="54" y="251" text-anchor="end">250</text>
+            <text x="54" y="195" text-anchor="end">500</text>
             <circle cx="76" cy="177" r="5" fill="#e0590f" />
             <text x="87" y="182">猞猁</text>
             <path class="curve lynxes compared" d="
-              M 62 283.3 64.2 284.6 66.5 275.3 68.7 278.9 70.9 281.1 73.1 282.4 75.4 283.3
-              77.6 277 79.8 275.5 82 277.7 84.3 279.8 86.5 280.7 88.7 282.4 91 274.9
-              93.2 276.2 95.4 279 97.6 280 99.9 280.5 102.1 280.9 104.3 278.3 106.5 279.2
-              108.8 280.2 111 282.6 113.2 283.1 115.5 280.2 117.7 280.9 119.9 281.3
-              122.1 282.6 124.4 283 126.6 283.7 128.8 278.1 131 279 133.3 280 135.5 281.1
-              137.7 281.8 140 279.8 142.2 275.5 144.4 275.9 146.6 276.1 148.9 276.4
-              151.1 278.3 153.3 273.4 155.6 269.7 157.8 272.1 160 273.6 162.2 275.9
-              164.5 275.9 166.7 271.8 168.9 267.7 171.1 270.5 173.4 271.8 175.6 273.8
-              177.8 270.8 180.1 266.3 182.3 265.2 184.5 267.8 186.7 269.3 189 269.3
-              191.2 264.7 193.4 261.5 195.6 260.2 197.9 262.6 200.1 263.5 202.3 265.4
-              204.6 261.3 206.8 258.5 209 260.7 211.2 264.1 213.5 265.8 215.7 266 217.9 263.5
-              220.1 263.4 222.4 264.9 224.6 267.7 226.8 270.5 229.1 271 231.3 269.1
-              233.5 270.5 235.7 272.3 238 273.3 240.2 275.1 242.4 274.2 244.6 272.5 246.9 274
-              249.1 275.3 251.3 278.7 253.6 280.9 255.8 279.4 258 277.7 260.2 278.7
-              262.5 281.7 264.7 284.6 266.9 286.1 269.1 285.4 271.4 283.5 273.6 283.9
-              275.8 285.8 278.1 286.7 280.3 285.2 282.5 282.6 284.7 283.9 287 283.5
-              289.2 285.2 291.4 286.7 293.6 286.3 295.9 284.5 298.1 285.4 300.3 285.4
-              302.6 286.5 304.8 287.3 307 284.3 309.2 283.3 311.5 284.8 313.7 286.5
-              315.9 287.4 318.2 289.1 320.4 285.9 322.6 285.9 324.8 287.3 327.1 288.2
-              329.3 288.9 331.5 288.2 333.7 285.2 336 284.3 338.2 285.6 340.4 287.4
-              342.7 288.7 344.9 288.7 347.1 284.3 349.3 283.9 351.6 285.2 353.8 286.5
-              356 286.9 358.2 286.3 360.5 283.5 362.7 284.6 364.9 286.7 367.2 288.4
-              369.4 289.3 371.6 288.2 373.8 287.3 376.1 287.4 378.3 287.3 380.5 289.1
-              382.7 289.1 385 288.2 387.2 287.8 389.4 288.9 391.7 288.6 393.9 289.7
-              396.1 289.5 398.3 287.8 400.6 288.6 402.8 288.9 405 289.9 407.2 289.3
-              409.5 288.9 411.7 287.1 413.9 287.3 416.2 287.1 418.4 287.8 420.6 287.6
-              422.8 285.6 425.1 285.8 427.3 287.1 429.5 287.3 431.7 288.9 434 288.9
-              436.2 285.8 438.4 286.7 440.7 287.1 442.9 288.2 445.1 288.6 447.3 287.1
-              449.6 286.3 451.8 287.3 454 289.1 456.2 289.1 458.5 289.7 460.7 287.4
-              462.9 288.7 465.2 288.7 467.4 289.7 469.6 289.5 471.8 290.1 474.1 288.9
-              476.3 289.9 478.5 290.8 480.8 291.7 483 291.5 485.2 290.6 487.4 289.7
-              489.7 290.6 491.9 291.7 494.1 292.5 496.3 293.6 498.6 292.3 500.8 292.1
-              503 292.9 505.3 294.3 507.5 294.3 509.7 293.6 511.9 292.5 514.2 294.2 516.4 294
-              518.6 294.2 520.8 294 523.1 292.3 525.3 292.1 527.5 292.9 529.8 292.9 532 293.6
-              534.2 293.8 536.4 291.5 538.7 291.9 540.9 292.9 543.1 293.8 545.3 294.9
-              547.6 294 549.8 291.2 552 292.3 554.3 292.7 556.5 293.2 558.7 293 560.9 291.2
-              563.2 289.1 565.4 290.2 567.6 291 569.8 292.1 572.1 292.1 574.3 289.5
-              576.5 290.1 578.8 291.5 581 293 583.2 294.2 585.4 293 587.7 292.5 589.9 292.3
-              592.1 292.9 594.3 293 596.6 293.6 598.8 291.2 601 289.5 603.3 291.2" />
+                M 62 293 65.6 292.8 69.2 291.7 72.8 291.2 76.5 291 80.1 289.7 83.7 289.5 87.3 287.9 90.9
+                286.8 94.5 283.2 98.1 280.3 101.7 276 105.4 272.4 109 269.1 112.6 263 116.2 257.4 119.8
+                252.9 123.4 247.3 127 239.5 130.7 239.5 134.3 241.5 137.9 244.2 141.5 246.7 145.1 250.3
+                148.7 254.3 152.3 261 155.9 269.5 159.6 276.7 163.2 282.7 166.8 285.6 170.4 287.2 174
+                289.9 177.6 292.6 181.2 293.3 184.9 294.8 188.5 295.7 192.1 297.7 195.7 299.3 199.3
+                299.3 202.9 300 206.5 299.8 210.1 300 213.8 299.5 217.4 299.5 221 299.5 224.6 299.3
+                228.2 298.4 231.8 298.2 235.4 297.7 239.1 296.2 242.7 296 246.3 295.3 249.9 293.9 253.5
+                293.3 257.1 292.1 260.7 290.6 264.3 287.9 268 286.1 271.6 285.2 275.2 282.7 278.8 279.6
+                282.4 277.1 286 271.8 289.6 268 293.3 261.2 296.9 255 300.5 248.5 304.1 241.1 307.7
+                237.7 311.3 238.6 314.9 241.3 318.5 244.4 322.2 247.6 325.8 252 329.4 257 333 263.9
+                336.6 273.1 340.2 281.4 343.8 284.3 347.5 286.3 351.1 287.4 354.7 289 358.3 290.1 361.9
+                292.8 365.5 295.7 369.1 297.5 372.7 299.5 376.4 299.8 380 299.5 383.6 299.5 387.2 299.5
+                390.8 299.1 394.4 298.4 398 298.2 401.7 298 405.3 297.5 408.9 297.3 412.5 296.4 416.1
+                296.2 419.7 295.3 423.3 294.8 426.9 294.2 430.6 293.9 434.2 293 437.8 291.5 441.4 289
+                445 285.9 448.6 283.2 452.2 279.4 455.9 276.5 459.5 272.7 463.1 267.3 466.7 263 470.3
+                257.2 473.9 253.4 477.5 249.6 481.1 245.6 484.8 244.2 488.4 243.1 492 245.3 495.6 248.9
+                499.2 251.4 502.8 258.3 506.4 263.5 510.1 270.4 513.7 278.3 517.3 285.4 520.9 288.3
+                524.5 289.7 528.1 290.6 531.7 292.1 535.3 293.7 539 293.9 542.6 294.8 546.2 296 549.8
+                297.5 553.4 297.3 557 296.8 560.6 297.1 564.3 296.4 567.9 295.5 571.5 293 575.1 291.7
+                578.7 290.6 582.3 287 585.9 284.1 589.5 280.3 593.2 278.3 596.8 275.6 600.4 271.3 604
+                270" />
             <path class="curve lynxes" d="
-              M 62 283.3 64.2 284.3 66.5 272.7 68.7 272.7 70.9 273.8 73.1 273.3 75.4 273.8
-              77.6 264.5 79.8 257.4 82 258.7 84.3 259.4 86.5 260 88.7 262.1 91 244.3
-              93.2 239.5 95.4 241.5 97.6 242.6 99.9 245.1 102.1 242.3 104.3 223.2 106.5 221.4
-              108.8 224.7 111 226.6 113.2 229.8 115.5 220.1 117.7 203.1 119.9 202.9
-              122.1 207.5 124.4 213.1 126.6 217.1 128.8 215.4 131 217.8 133.3 223.8
-              135.5 236.7 137.7 246 140 256.6 142.2 264.7 144.4 271.2 146.6 275.5 148.9 279.8
-              151.1 283.7 153.3 285.4 155.6 285.4 157.8 284.8 160 284.8 162.2 285.8
-              164.5 285.2 166.7 283.9 168.9 282.8 171.1 281.7 173.4 280.7 175.6 281.5
-              177.8 281.1 180.1 279.4 182.3 277.9 184.5 277 186.7 276.8 189 277 191.2 275.7
-              193.4 273.6 195.6 271 197.9 269 200.1 269.1 202.3 268.8 204.6 263.7 206.8 262.2
-              209 259.4 211.2 255.9 213.5 257.2 215.7 252.9 217.9 245.1 220.1 241.5
-              222.4 236.9 224.6 236.1 226.8 234.6 229.1 228.3 231.3 222.7 233.5 217.6
-              235.7 215 238 215.8 240.2 213.9 242.4 207.9 244.6 206.1 246.9 204.7 249.1 204.2
-              251.3 213.7 253.6 221.7 255.8 229.9 258 238.5 260.2 247.5 262.5 255 264.7 263.4
-              266.9 271.8 269.1 276.4 271.4 279 273.6 282.4 275.8 282.8 278.1 285 280.3 286.7
-              282.5 287.6 284.7 287.8 287 288.6 289.2 287.8 291.4 287.8 293.6 287.3
-              295.9 285.4 298.1 283.5 300.3 284.3 302.6 282 304.8 281.5 307 280.5 309.2 279.8
-              311.5 277.9 313.7 277 315.9 274.2 318.2 272.3 320.4 270.8 322.6 267.5
-              324.8 266.2 327.1 263.5 329.3 259.1 331.5 258.1 333.7 255 336 251.8 338.2 248.6
-              340.4 242.5 342.7 238 344.9 237.8 347.1 232.4 349.3 231.1 351.6 226.8
-              353.8 218.2 356 215.4 358.2 214.8 360.5 211.8 362.7 211.5 364.9 208.5
-              367.2 204.7 369.4 209.2 371.6 212.8 373.8 220.2 376.1 230.5 378.3 240.8
-              380.5 246.4 382.7 253.8 385 261.7 387.2 267.7 389.4 275.5 391.7 277.7
-              393.9 279.8 396.1 280.2 398.3 281.1 400.6 281.5 402.8 282.2 405 283.3
-              407.2 281.8 409.5 281.5 411.7 281.3 413.9 280.3 416.2 281.1 418.4 280.3
-              420.6 278.1 422.8 277.2 425.1 276.1 427.3 274.9 429.5 275.9 431.7 271.9
-              434 270.5 436.2 270.1 438.4 267.8 440.7 265.6 442.9 266 445.1 263.9 447.3 261.1
-              449.6 260.6 451.8 255.7 454 254.4 456.2 253.8 458.5 249.2 460.7 247.3
-              462.9 242.1 465.2 238 467.4 237.4 469.6 233.9 471.8 228.8 474.1 224.7 476.3 218
-              478.5 214.6 480.8 213.9 483 213.7 485.2 211.8 487.4 211.3 489.7 205.1
-              491.9 207.4 494.1 215.6 496.3 221 498.6 229.8 500.8 239.3 503 244.7 505.3 255.3
-              507.5 263.9 509.7 269.1 511.9 274.6 514.2 277.5 516.4 281.5 518.6 283.5
-              520.8 284.1 523.1 284.8 525.3 284.8 527.5 284.3 529.8 284.5 532 283 534.2 282.2
-              536.4 281.8 538.7 280.9 540.9 279.2 543.1 278.3 545.3 274.6 547.6 273.1
-              549.8 272.9 552 269.3 554.3 266.2 556.5 263.4 558.7 261.1 560.9 259.4
-              563.2 257.4 565.4 252.2 567.6 246.7 569.8 243 572.1 240.2 574.3 238.2
-              576.5 232.7 578.8 226.4 581 222.1 583.2 218 585.4 213.1 587.7 211.5 589.9 209.2
-              592.1 206.6 594.3 206.1 596.6 205.9 598.8 209.6 601 214.1 603.3 225.5" />
-            <path class="axis" d="M 330 21 H 362" />
-            <text x="370" y="26">没有陷阱</text>
-            <path class="axis" stroke-dasharray="7 5" d="M 466 21 H 498" />
-            <text x="506" y="26">有陷阱</text>
-            <text x="62" y="322" text-anchor="middle">第 0 年</text>
-            <text x="197.5" y="322" text-anchor="middle">10</text>
-            <text x="333" y="322" text-anchor="middle">20</text>
-            <text x="468.5" y="322" text-anchor="middle">30</text>
-            <text x="604" y="322" text-anchor="end">40</text>
+                M 62 293 65.6 291.9 69.2 290.4 72.8 289 76.5 286.8 80.1 284.8 83.7 280.7 87.3 276.2 90.9
+                270.4 94.5 263.7 98.1 255.6 101.7 244.9 105.4 235 109 227.6 112.6 222.7 116.2 221.8
+                119.8 222.9 123.4 224.5 127 226.1 130.7 229.9 134.3 241.1 137.9 254.7 141.5 267.7 145.1
+                273.1 148.7 280 152.3 282.7 155.9 285.6 159.6 286.3 163.2 286.3 166.8 287.7 170.4 288.6
+                174 288.1 177.6 287 181.2 287.2 184.9 284.5 188.5 283.4 192.1 278.5 195.7 272.4 199.3
+                265.7 202.9 255.6 206.5 244.2 210.1 231.9 213.8 218.2 217.4 210.2 221 204.8 224.6 202.1
+                228.2 201.6 231.8 203.2 235.4 205 239.1 213.3 242.7 229 246.3 244.7 249.9 259 253.5 270
+                257.1 278 260.7 281.8 264.3 283.6 268 284.3 271.6 285.2 275.2 287 278.8 289 282.4 288.1
+                286 287.2 289.6 287 293.3 286.5 296.9 284.1 300.5 281.6 304.1 276.7 307.7 271.1 311.3
+                263 314.9 255 318.5 245.6 322.2 235 325.8 224.9 329.4 216.9 333 212.6 336.6 211.7 340.2
+                211.5 343.8 212 347.5 215.8 351.1 225.4 354.7 235.9 358.3 251.4 361.9 265 365.5 272.9
+                369.1 280.7 372.7 283.6 376.4 286.8 380 286.8 383.6 287.9 387.2 288.6 390.8 290.6 394.4
+                290.6 398 290.8 401.7 291.5 405.3 289.7 408.9 288.8 412.5 286.1 416.1 282.5 419.7 277.8
+                423.3 272.7 426.9 264.8 430.6 256.5 434.2 244.7 437.8 228.1 441.4 212.6 445 203.2 448.6
+                200.1 452.2 198.5 455.9 199.4 459.5 201 463.1 203.2 466.7 209 470.3 223.2 473.9 244
+                477.5 260.8 481.1 274.7 484.8 282.1 488.4 283.6 492 285.9 495.6 285.4 499.2 285.2 502.8
+                286.1 506.4 289.2 510.1 290.8 513.7 290.8 517.3 289 520.9 287 524.5 284.5 528.1 278.9
+                531.7 273.6 535.3 265.9 539 258.8 542.6 251.8 546.2 243.8 549.8 238.6 553.4 232.1 557
+                225.6 560.6 225.4 564.3 226.7 567.9 229 571.5 230.3 575.1 234.6 578.7 242 582.3 253.8
+                585.9 268.4 589.5 277.1 593.2 283.2 596.8 286.3 600.4 288.1 604 289.2" />
+            <path class="axis" d="M 290 21 H 322" />
+            <text x="330" y="26">没有陷阱</text>
+            <path class="axis" stroke-dasharray="7 5" d="M 440 21 H 472" />
+            <text x="480" y="26">有陷阱</text>
+            <text x="62" y="322" text-anchor="middle">第 0 分钟</text>
+            <text x="170.4" y="322" text-anchor="middle">5</text>
+            <text x="278.8" y="322" text-anchor="middle">10</text>
+            <text x="387.2" y="322" text-anchor="middle">15</text>
+            <text x="495.6" y="322" text-anchor="middle">20</text>
+            <text x="604" y="322" text-anchor="end">25</text>
           </svg>
-          <figcaption>图 6：没有陷阱捕猎和有陷阱捕猎（每年 31%）的 40 年。</figcaption>
+          <figcaption>图 9：没有陷阱捕猎和有陷阱捕猎（每分钟 26%）的 25 分钟。</figcaption>
         </figure>
-        <p>符合：虽然雪兔也被捕捉，但平均数量反而更多，因为少了会吃掉它们的猞猁。上下波动也几乎消失了。</p>
-        <p>52% 时，猞猁在 6 年后灭绝。</p>
-        <p>雌兔一年最多可以生四胎，母猞猁只有一胎。所以雪兔弥补损失要快得多。此外，猞猁变少对雪兔有利，而猞猁得不到任何好处。</p>
-        <p class="key">如果捕食者和猎物受到同样程度的减少，得利的是猎物。</p>
+        <p>符合：虽然雪兔也被捕捉，但平均数量反而更多，因为少了会吃掉它们的猞猁。此外，高峰也更少出现。</p>
+        <p>70% 时，五分多钟后就没有猞猁了。之后只是偶尔有一只经山口进来，很快又落入陷阱。</p>
+        <p>雪兔靠每胎很多幼崽迅速弥补损失。此外，猞猁变少对雪兔有利，而猞猁得不到任何好处。</p>
+        <p class="key">如果捕食者和猎物持续受到同样程度的减少，得利的是猎物。</p>
       </details>
     </section>
+
+    <p>
+      猎人只猎杀选定的物种。为此必须先在设置中开启“狩猎模式”。这时点按一只动物就会把它猎杀。此外，用两个滑块可以让猎人平均每分钟猎杀设定数量的雪兔或猞猁。哪些动物被击中由随机性决定。他们找不到灌木里的雪兔。被猎杀的动物看起来和饿死的一样。这样就可以自己研究，只猎杀捕食者或只猎杀猎物时会发生什么。
+    </p>
 
     <section class="task" id="task-5">
       <h4>练习 5：蚜虫和鱼</h4>
@@ -905,191 +1230,223 @@
 
     <h2>第 4 部分：两个物种需要什么</h2>
 
-    <h3 id="hiding">9 藏身处</h3>
+    <h3 id="hiding">11 藏身处</h3>
     <p>
       20 世纪 30
       年代，俄国生物学家高斯把草履虫和一种捕食者放在同一个玻璃容器里培养，这种捕食者是单细胞的栉毛虫（<i lang="la">Didinium</i>）。捕食者吃光了所有的草履虫，然后自己也饿死了。这与自然界有什么不同？
     </p>
 
-    <section class="experiment" id="experiment-6">
-      <h4>实验 6：灌木</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 240。</p>
+    <section class="experiment" id="experiment-7">
+      <h4>实验 7：灌木</h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。把“经山口迁入的动物”设为 0，使山谷封闭。</p>
       <ol>
-        <li>把“有灌木（藏身处）的格子”设为 0%，按“重新开始”，运行 20 年。</li>
-        <li>用 20% 和 60% 重复一遍。40% 的数值见实验 2。</li>
-        <li>再次设为 20%，并把“经山口迁入的动物”设为每年 10。按“重新开始”，运行到第 41 年。</li>
+        <li>把“可藏身的灌木”设为 0，按“重新开始”。运行到两个物种都消失为止。记下发生的时间。</li>
+        <li>用 108、234 和 540 丛灌木重复一遍，但每次运行到第 25 分钟。记下从第 5 分钟起数量在哪些数值之间波动。</li>
       </ol>
       <ol class="questions">
-        <li>灌木有多少时，两个物种都能生存？</li>
-        <li>没有灌木时，灭绝的是猞猁而不是雪兔。这是为什么？</li>
-        <li>灌木很多时，上下波动有什么变化？</li>
-        <li>迁入的动物起什么作用？</li>
+        <li>没有灌木时会发生什么？最后一只雪兔和最后一只猞猁之间相隔多久？为什么正好是这么久？</li>
+        <li>灌木很多时，雪兔和猞猁的数量有什么变化？</li>
+        <li>高斯的容器里缺少什么？</li>
       </ol>
       <details>
         <summary>结果</summary>
         <table>
           <thead>
-            <tr><th scope="col">有灌木的格子</th><th scope="col">猞猁</th><th scope="col">雪兔</th></tr>
+            <tr>
+              <th scope="col">灌木</th>
+              <th scope="col">雪兔</th>
+              <th scope="col">猞猁</th>
+              <th scope="col">两个物种都存活 25 分钟的次数</th>
+            </tr>
           </thead>
           <tbody>
-            <tr><td>0%</td><td>6 年后灭绝</td><td>只剩 7 只，之后又增多</td></tr>
-            <tr><td>20%</td><td>6 年后灭绝</td><td>剩下 92 只，之后又增多</td></tr>
-            <tr><td>40%</td><td>存活，72 到 527</td><td>存活，598 到 3,045</td></tr>
-            <tr><td>60%</td><td>存活，322 到 577</td><td>存活，1,496 到 2,572</td></tr>
-            <tr><td>20% 和迁入 10 只</td><td>存活，10 到 529</td><td>存活，140 到 3,152</td></tr>
+            <tr><td>0</td><td>2:31 分钟后灭绝</td><td>3:51 分钟后灭绝</td><td>20 次中的 0 次</td></tr>
+            <tr><td>108</td><td>86 到 1,939</td><td>6 到 358</td><td>20 次中的 5 次</td></tr>
+            <tr><td>234</td><td>256 到 2,196</td><td>23 到 448</td><td>20 次中的 20 次</td></tr>
+            <tr><td>540</td><td>743 到 3,071</td><td>86 到 606</td><td>20 次中的 20 次</td></tr>
           </tbody>
         </table>
-        <p>这些数字是第 10 到 40 年的，前两行中剩下的数量是最低点时的。</p>
-        <p>40% 和 60% 时两个物种都能生存。藏身处不够时，猞猁几乎能找到每一只雪兔。它们大量繁殖，把食物吃光，然后饿死。剩下的少数雪兔没有了天敌，又恢复起来。</p>
-        <p>灌木越多，上下波动就越小：总有一部分雪兔是安全的，猞猁永远无法使它们减少那么多。</p>
-        <p>迁入的动物弥补了损失。一个物种快要灭绝时，会有新的动物从外面进来。但数量的波动非常大。</p>
+        <p>没有灌木时，猞猁能找到每一只雪兔。2:31 分钟后，最后一只雪兔被吃掉。80 秒后，最后一只猞猁也饿死了。这正好是猞猁没有食物时能活的时间。</p>
+        <p>灌木很少时，低谷非常低，常常有一个物种灭绝。灌木很多时，总有一部分雪兔是安全的。这时雪兔更多，因此猞猁也更多。</p>
         <p>高斯的容器里没有藏身处。他从进一步的实验中得出结论：如果猎物能找到避难所，捕食者和猎物就能长期共存。</p>
       </details>
     </section>
 
-    <h3 id="other-prey">10 其他猎物</h3>
-    <p>饥饿的猞猁也捕食其他动物，例如松鼠。滑块“饥饿时的替代食物”决定它们的需求中有多大比例以这种方式得到满足。</p>
+    <h3 id="litters">12 更多幼崽</h3>
+    <p>雌兔每胎最多 8 只幼崽，母猞猁最多 2 只。如果更多，对谁有利？</p>
 
-    <section class="experiment" id="experiment-7">
-      <h4>实验 7：菜单上只有雪兔</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 60。</p>
+    <section class="experiment" id="experiment-8">
+      <h4>实验 8：幼崽多与幼崽少</h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。先猜一猜：如果雌兔生下更多幼崽，两个物种会怎样？如果母猞猁生下更多呢？</p>
       <ol>
-        <li>把“饥饿时的替代食物”设为 0%，按“重新开始”。运行到出现提示为止。</li>
-        <li>用 50% 和速度 240 重复一遍，直到第 41 年。</li>
+        <li>把雪兔的“每胎幼崽数上限”设为 4，按“重新开始”。像实验 4 那样求出第 5 到 25 分钟的平均值。</li>
+        <li>用 12 重复一遍。</li>
+        <li>重置。现在把猞猁的“每胎幼崽数上限”先设为 1，再设为 4。每次都重新开始并求出平均值。</li>
       </ol>
       <ol class="questions">
-        <li>没有替代食物时会发生什么？</li>
-        <li>50% 时的曲线与实验 2（75%）的曲线有什么不同？</li>
-        <li>怎样解释这种差别？</li>
+        <li>如果雌兔生下更多幼崽，谁得到的好处更大：雪兔还是猞猁？</li>
+        <li>如果母猞猁生下更多幼崽，会发生什么？为什么？</li>
       </ol>
       <details>
         <summary>结果</summary>
-        <p>没有替代食物时，猞猁在 3 年后灭绝。抓到一只雪兔后，往往要过太久才能抓到下一只。</p>
         <table>
           <thead>
             <tr>
-              <th scope="col">替代食物</th>
-              <th scope="col">雪兔，第 10 到 40 年</th>
-              <th scope="col">猞猁，第 10 到 40 年</th>
+              <th scope="col">每胎幼崽数上限</th>
+              <th scope="col">雪兔，第一次运行</th>
+              <th scope="col">猞猁，第一次运行</th>
+              <th scope="col">雪兔，20 次运行</th>
+              <th scope="col">猞猁，20 次运行</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>50%</td><td>1,947 到 2,960</td><td>210 到 330</td></tr>
-            <tr><td>75%</td><td>598 到 3,045</td><td>72 到 527</td></tr>
+            <tr><td>雪兔 4，猞猁 2</td><td>891</td><td>73</td><td>669</td><td>60</td></tr>
+            <tr><td>雪兔 8，猞猁 2（实验 4）</td><td>842</td><td>199</td><td>869</td><td>177</td></tr>
+            <tr><td>雪兔 12，猞猁 2</td><td>1,074</td><td>253</td><td>1,038</td><td>240</td></tr>
+            <tr><td>雪兔 8，猞猁 1</td><td>1,022</td><td>80</td><td>1,118</td><td>71</td></tr>
+            <tr><td>雪兔 8，猞猁 4</td><td>383</td><td>134</td><td>346</td><td>104</td></tr>
           </tbody>
         </table>
-        <p>50% 时两个物种都能生存，而且数量的波动小得多。</p>
-        <p>雪兔减少时，50% 的情况下很早就有一些猞猁饿死。猞猁从来不会多到使雪兔大量减少。而在 75% 时，许多猞猁能撑下去，把雪兔的数量压得很低。</p>
+        <p>如果雌兔生下更多幼崽，增多的主要是猞猁。多出来的雪兔大部分被吃掉，养活了更多的猞猁。</p>
+        <p>如果母猞猁生下更多幼崽，雪兔就变少，最后猞猁也变少。大量的猞猁几乎把猎物吃光，然后饿死。所以对猞猁来说，每胎幼崽最多并不是最好的。</p>
+        <p>
+          这个结果与洛特卡和沃尔泰拉的方程相符<span class="level">提高水平</span>：由 dN/dt = r&nbsp;·&nbsp;N −
+          a&nbsp;·&nbsp;N&nbsp;·&nbsp;P 和 dP/dt = b&nbsp;·&nbsp;N&nbsp;·&nbsp;P − m&nbsp;·&nbsp;P
+          可以得出平均值 N = m/b 和 P = r/a。如果猎物繁殖得更快，r 就变大，因而只有捕食者的数量增加。
+        </p>
       </details>
     </section>
 
-    <h3 id="growth">11 没有猞猁的雪兔 <span class="level">提高水平</span></h3>
+    <h3 id="growth">13 没有猞猁的雪兔 <span class="level">提高水平</span></h3>
     <p>
-      如果没有谁捕食，雪兔会怎样增多？有两种模型描述增长。在<strong>指数增长</strong>中，种群每年按相同的倍数增长。在<strong>逻辑斯谛增长</strong>中，种群越接近<strong>环境容纳量</strong>
+      如果没有谁捕食，雪兔会怎样增多？有两种模型描述增长。在<strong>指数增长</strong>中，种群在相等的时间内总是按相同的倍数增长。在<strong>逻辑斯谛增长</strong>中，种群越接近<strong>环境容纳量</strong>
       K，增长就越慢。环境容纳量就是环境能够长期养活的动物数量。
     </p>
 
-    <section class="experiment" id="experiment-8">
-      <h4>实验 8：100 只雪兔 <span class="level">提高水平</span></h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 240。</p>
+    <section class="experiment" id="experiment-9">
+      <h4>实验 9：50 只雪兔 <span class="level">提高水平</span></h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 5×。</p>
       <ol>
-        <li>把“开始时的雪兔”设为 100，“开始时的猞猁”设为 2。按“重新开始”，运行到第 13 年。两只猞猁在第一年就会死去；出现的提示没有影响。</li>
-        <li>从曲线上读出 1、2、3 直到 8 年后的雪兔数量。</li>
-        <li>计算每一年的增长倍数：年末的数量除以年初的数量。</li>
-        <li>把雪兔的“寻找配偶的半径”先设为 8 格，再设为 1 格，每次都重新开始。</li>
+        <li>把“开始时的雪兔”设为 50，“开始时的猞猁”设为 0，“经山口迁入的动物”设为 0。按“重新开始”，运行到第 10 分钟。</li>
+        <li>从曲线上读出 20、40、60 直到 180 秒后的雪兔数量。</li>
+        <li>计算每一步的增长倍数：结束时的数量除以开始时的数量。</li>
+        <li>注意地面：草地什么时候是绿色，什么时候是棕色？</li>
+        <li>把雪兔的“能看到配偶的距离”设为 5 秒并重新开始，然后设为 1 秒。</li>
       </ol>
       <ol class="questions">
-        <li>雪兔在哪几年按指数增长？</li>
+        <li>雪兔在哪段时间内按指数增长？</li>
         <li>环境容纳量有多大？是什么限制了它？</li>
-        <li>为什么前两年的倍数比后来小？第 4 步说明了什么？</li>
+        <li>为什么中间有一段时间雪兔多得多？</li>
+        <li>第 5 步说明了什么？</li>
       </ol>
       <details>
         <summary>结果</summary>
         <table>
           <thead>
-            <tr><th scope="col">……年后</th><th scope="col">雪兔</th><th scope="col">倍数</th></tr>
+            <tr><th scope="col">……秒后</th><th scope="col">雪兔</th><th scope="col">倍数</th></tr>
           </thead>
           <tbody>
-            <tr><td>0</td><td>100</td><td></td></tr>
-            <tr><td>1</td><td>137</td><td>1.4</td></tr>
-            <tr><td>2</td><td>184</td><td>1.3</td></tr>
-            <tr><td>3</td><td>408</td><td>2.2</td></tr>
-            <tr><td>4</td><td>891</td><td>2.2</td></tr>
-            <tr><td>5</td><td>1,791</td><td>2.0</td></tr>
-            <tr><td>6</td><td>2,749</td><td>1.5</td></tr>
-            <tr><td>7</td><td>3,076</td><td>1.1</td></tr>
-            <tr><td>8</td><td>2,927</td><td>1.0</td></tr>
+            <tr><td>0</td><td>50</td><td></td></tr>
+            <tr><td>20</td><td>107</td><td>2.1</td></tr>
+            <tr><td>40</td><td>204</td><td>1.9</td></tr>
+            <tr><td>60</td><td>420</td><td>2.1</td></tr>
+            <tr><td>80</td><td>959</td><td>2.3</td></tr>
+            <tr><td>100</td><td>1,639</td><td>1.7</td></tr>
+            <tr><td>120</td><td>1,935</td><td>1.2</td></tr>
+            <tr><td>140</td><td>2,101</td><td>1.1</td></tr>
+            <tr><td>160</td><td>2,135</td><td>1.0</td></tr>
+            <tr><td>180</td><td>2,145</td><td>1.0</td></tr>
           </tbody>
         </table>
         <figure>
           <svg viewBox="0 0 620 312" role="img" aria-label="
-            图： 横轴为 12 年， 纵轴为雪兔数量。 曲线从 100 开始， 从第 2 年起越升越快， 从第 7 年起围绕大约 2950 波动。
-            虚线表示如果继续按指数增长会怎样。">
-            <path class="grid" d="M 72 196.9 H 596 M 72 131.7 H 596 M 72 66.6 H 596" />
+            图： 横轴为 10 分钟， 纵轴为雪兔数量。 曲线从 50 开始， 越来越陡， 将近三分钟后达到 2148， 然后缓慢下降到大约 1500。
+            虚线表示按指数增长会怎样继续。">
+            <path class="grid" d="M 72 216.4 H 596 M 72 170.8 H 596 M 72 125.2 H 596 M 72 79.6 H 596 M 72 34 H 596" />
             <path class="axis" d="M 72 34 V 262 H 596" />
             <text x="64" y="267" text-anchor="end">0</text>
-            <text x="64" y="201.9" text-anchor="end">1,000</text>
-            <text x="64" y="136.7" text-anchor="end">2,000</text>
-            <text x="64" y="71.6" text-anchor="end">3,000</text>
+            <text x="64" y="221.4" text-anchor="end">500</text>
+            <text x="64" y="175.8" text-anchor="end">1,000</text>
+            <text x="64" y="130.2" text-anchor="end">1,500</text>
+            <text x="64" y="84.6" text-anchor="end">2,000</text>
+            <text x="64" y="39" text-anchor="end">2,500</text>
+            <circle cx="86" cy="21" r="5" fill="#257de0" />
+            <text x="97" y="26">雪兔</text>
             <text x="72" y="282" text-anchor="middle">0</text>
-            <text x="159.3" y="282" text-anchor="middle">2</text>
-            <text x="246.7" y="282" text-anchor="middle">4</text>
-            <text x="334" y="282" text-anchor="middle">6</text>
-            <text x="421.3" y="282" text-anchor="middle">8</text>
-            <text x="508.7" y="282" text-anchor="middle">10</text>
-            <text x="596" y="282" text-anchor="middle">12</text>
-            <text x="334" y="304" text-anchor="middle">年</text>
-            <text x="10" y="24">雪兔</text>
-            <path class="axis" stroke-dasharray="3 5" d="M 72 69.8 H 596" />
+            <text x="124.4" y="282" text-anchor="middle">1</text>
+            <text x="176.8" y="282" text-anchor="middle">2</text>
+            <text x="229.2" y="282" text-anchor="middle">3</text>
+            <text x="281.6" y="282" text-anchor="middle">4</text>
+            <text x="334" y="282" text-anchor="middle">5</text>
+            <text x="386.4" y="282" text-anchor="middle">6</text>
+            <text x="438.8" y="282" text-anchor="middle">7</text>
+            <text x="491.2" y="282" text-anchor="middle">8</text>
+            <text x="543.6" y="282" text-anchor="middle">9</text>
+            <text x="596" y="282" text-anchor="middle">10</text>
+            <text x="334" y="304" text-anchor="middle">分钟</text>
+            <path class="axis" stroke-dasharray="3 5" d="M 72 129.8 H 596" />
             <path class="curve hares compared" d="
-              M 159.3 250 168.1 248 176.8 245.6 185.5 242.8 194.3 239.5 203 235.6 211.7 231.1
-              220.5 225.9 229.2 219.7 237.9 212.4 246.7 204 255.4 194.1 264.1 182.5
-              272.9 168.9 281.6 153 290.3 134.4 299.1 112.6 307.8 87 316.5 57.2" />
+                M 72 257.4 75.5 256.8 79 256 82.5 255.1 86 254.1 89.5 252.9 93 251.5 96.5 250 99.9 248.2
+                103.4 246.1 106.9 243.8 110.4 241 113.9 237.9 117.4 234.4 120.9 230.2 124.4 225.5 127.9
+                220.1 131.4 213.9 134.9 206.7 138.4 198.5 141.9 189 145.4 178.2 148.9 165.7 152.3 151.4
+                155.8 135 159.3 116.1 162.8 94.4 166.3 69.5 169.8 40.8" />
             <path class="curve hares" d="
-              M 72 255.5 75.6 256 79.2 254.2 82.8 253.8 86.4 254 89.9 254.1 93.5 253.7
-              97.1 253.9 100.7 254.3 104.3 254.5 107.9 253.9 111.5 253.5 115.1 253.1
-              118.7 253.4 122.2 253.5 125.8 253.3 129.4 253 133 252.6 136.6 252.6 140.2 252
-              143.8 251.3 147.4 251.3 151 251.4 154.5 249.7 158.1 250.5 161.7 248.8
-              165.3 247.9 168.9 246.9 172.5 246.8 176.1 244.3 179.7 243.4 183.3 241.7
-              186.8 240.8 190.4 239.1 194 238.5 197.6 238 201.2 236.7 204.8 235.4 208.4 234.3
-              212 231.5 215.6 230.3 219.2 228.8 222.7 225.2 226.3 223 229.9 221.6 233.5 217.5
-              237.1 213.9 240.7 210.6 244.3 206.2 247.9 201.5 251.5 195.1 255 192.2
-              258.6 185.9 262.2 179.5 265.8 176.5 269.4 173 273 170 276.6 168.8 280.2 161.4
-              283.8 158 287.3 153.1 290.9 139.2 294.5 132.3 298.1 125.8 301.7 120 305.3 121.2
-              308.9 123.2 312.5 121.5 316.1 120.1 319.6 109.5 323.2 102.2 326.8 97.6 330.4 86
-              334 82.9 337.6 80.9 341.2 77.2 344.8 77.8 348.4 74.2 351.9 78.1 355.5 78.4
-              359.1 74.7 362.7 72 366.3 66.5 369.9 58.5 373.5 61.8 377.1 61.6 380.7 63.2
-              384.2 69.8 387.8 67.1 391.4 69.2 395 71.4 398.6 66.2 402.2 65.3 405.8 56.9
-              409.4 59.9 413 64 416.5 62.5 420.1 66.4 423.7 75.2 427.3 74.3 430.9 72.8
-              434.5 71.5 438.1 65.1 441.7 59 445.3 52.6 448.8 58.6 452.4 73 456 78.9
-              459.6 84.7 463.2 84.4 466.8 76.9 470.4 72.2 474 64.3 477.6 55.2 481.2 57.1
-              484.7 57.6 488.3 66.4 491.9 77.6 495.5 84.5 499.1 87.5 502.7 80.7 506.3 68.4
-              509.9 59.6 513.5 57.9 517 60.7 520.6 69.2 524.2 70.7 527.8 68.7 531.4 66.4
-              535 64.2 538.6 65 542.2 67.1 545.8 66.7 549.3 75.4 552.9 75.7 556.5 70.9
-              560.1 67.2 563.7 57.7 567.3 50.8 570.9 51.8 574.5 64 578.1 74.6 581.6 85.3
-              585.2 87.8 588.8 82 592.4 75.1 596 66.8" />
-            <text x="299.1" y="50.3" text-anchor="end">指数增长</text>
-            <text x="594" y="112.2" text-anchor="end">环境容纳量 K</text>
+                M 72 257.4 74.6 257.4 77.2 257.4 79.9 256.8 82.5 255 85.1 254.3 87.7 253.6 90.3 252.2 93
+                251.7 95.6 251 98.2 251 100.8 250.2 103.4 247.2 106.1 243.4 108.7 239.5 111.3 236.7
+                113.9 234.1 116.5 231.6 119.2 229.7 121.8 228.1 124.4 223.7 127 217.3 129.6 209.5 132.3
+                201.2 134.9 192.7 137.5 183 140.1 177.6 142.7 173.1 145.4 165.4 148 155.9 150.6 144.1
+                153.2 133.9 155.8 123.9 158.5 115.3 161.1 109.1 163.7 104 166.3 99.1 168.9 91.9 171.6
+                89.1 174.2 86.9 176.8 85.5 179.4 81.9 182 79.3 184.7 77.5 187.3 75 189.9 73.6 192.5 71.5
+                195.1 70.3 197.8 69.4 200.4 68.2 203 67.4 205.6 67.3 208.2 67.3 210.9 67.3 213.5 67.3
+                216.1 66.6 218.7 66.6 221.3 66.6 224 66.1 226.6 66.2 229.2 66.4 231.8 66.4 234.4 66.6
+                237.1 67 239.7 67.4 242.3 67.6 244.9 68.1 247.5 68.6 250.2 69.3 252.8 71.2 255.4 72.6
+                258 73.7 260.6 76 263.3 78.2 265.9 81.2 268.5 84.8 271.1 87.6 273.7 90.1 276.4 91.2 279
+                92.5 281.6 93.8 284.2 95.3 286.8 96.6 289.5 97.3 292.1 98.3 294.7 98.8 297.3 99.4 299.9
+                99.9 302.6 101 305.2 101.9 307.8 102.7 310.4 103.1 313 103.8 315.7 104 318.3 105.1 320.9
+                105.5 323.5 105.9 326.1 106.1 328.8 106.6 331.4 107.1 334 107.7 336.6 108.1 339.2 108.4
+                341.9 108.7 344.5 108.8 347.1 108.9 349.7 109.4 352.3 109.7 355 110.2 357.6 110.3 360.2
+                110.4 362.8 110.8 365.4 111 368.1 111.2 370.7 111.3 373.3 111.4 375.9 111.8 378.5 112
+                381.2 112.1 383.8 112.3 386.4 112.4 389 112.4 391.6 112.7 394.3 112.8 396.9 113.2 399.5
+                113.4 402.1 113.5 404.7 113.8 407.4 114.3 410 114.3 412.6 114.5 415.2 114.7 417.8 114.8
+                420.5 115.2 423.1 115.4 425.7 115.6 428.3 115.9 430.9 116.1 433.6 116.4 436.2 116.8
+                438.8 116.8 441.4 117.1 444 117.1 446.7 117.1 449.3 117.1 451.9 117.2 454.5 117.3 457.1
+                117.4 459.8 117.4 462.4 117.6 465 117.7 467.6 117.7 470.2 117.8 472.9 117.9 475.5 118.2
+                478.1 118.5 480.7 118.7 483.3 118.9 486 119 488.6 119.1 491.2 119.1 493.8 119.3 496.4
+                119.3 499.1 119.4 501.7 119.4 504.3 119.5 506.9 119.6 509.5 119.7 512.2 119.7 514.8
+                119.9 517.4 120 520 120.1 522.6 120.4 525.3 120.4 527.9 120.4 530.5 120.5 533.1 120.5
+                535.7 120.8 538.4 120.8 541 120.9 543.6 120.9 546.2 121 548.8 121 551.5 121.1 554.1
+                121.3 556.7 121.6 559.3 121.8 561.9 122 564.6 122.1 567.2 122.3 569.8 122.3 572.4 122.4
+                575 122.4 577.7 122.4 580.3 122.4 582.9 122.6 585.5 122.7 588.1 122.7 590.8 122.9 593.4
+                123.1 596 123.3" />
+            <text x="177.8" y="47.1">指数增长</text>
+            <text x="594" y="149.8" text-anchor="end">环境容纳量 K</text>
           </svg>
-          <figcaption>图 7：没有猞猁的雪兔。</figcaption>
+          <figcaption>图 10：没有猞猁的雪兔。虚线：每 20 秒翻一倍。</figcaption>
         </figure>
-        <p>从第三年到第五年，数量每年翻一倍，倍数保持在 2 左右。这就是指数增长。</p>
-        <p>之后倍数变小，数量围绕 2,950 波动。这就是环境容纳量。它受植物限制：第二年地面几乎到处都是绿色，从第 7 年起，一半以上的植物已被吃掉。</p>
+        <p>在最初的 80 秒里，数量大约每 20 秒翻一倍，倍数保持在 2 左右。这就是指数增长。</p>
         <p>
-          整个山谷只有 100 只雪兔时，许多雌兔找不到雄兔。寻找半径为 8 格时，数量在第一年就翻倍。为 1
-          格时，雪兔越来越少，最后灭绝，尽管一只猞猁也没有。小种群的这种不利情况叫做<strong>阿利效应</strong>，以动物学家沃德·克莱德·阿利（Warder Clyde
+          之后倍数变小。将近三分钟后有 2,148
+          只雪兔，超过了草地能长期养活的数量。它们靠原有的草生活，而这些草快吃完了：四分钟后，地面几乎到处都是棕色。这时不再有幼崽出生，许多雪兔饿死。剩下的数量正好能靠重新长出的草生活，长期来看大约是
+          1,450 只。这就是环境容纳量。
+        </p>
+        <p>
+          如果雪兔只能看到 5 秒路程以内的配偶，它们就很难相遇，五分钟后才有 104 只。只有 1 秒时，数量一直是
+          50，尽管草足够多，而且一个天敌也没有。小种群繁殖得较差，这叫做<strong>阿利效应</strong>，以动物学家沃德·克莱德·阿利（Warder Clyde
           Allee）命名。
         </p>
       </details>
     </section>
 
     <section class="task" id="task-6">
-      <h4>练习 6：用方程计算 <span class="level">提高水平</span></h4>
-      <p>每年的增加量大致为：指数增长 r · N，逻辑斯谛增长 r · N · (K − N) / K。其中 N 是动物数量。</p>
+      <h4>练习 6：用规则和方程计算 <span class="level">提高水平</span></h4>
+      <p>
+        20 秒内的增加量大致为：指数增长 r&nbsp;·&nbsp;N，逻辑斯谛增长 r&nbsp;·&nbsp;N&nbsp;·&nbsp;(K − N) / K。其中 N 是动物数量。
+      </p>
       <ol class="questions">
-        <li>有 100、1,475、2,800 和 2,950 只雪兔时，按两个方程算出的增加量各是多少？取每年 r = 1.2，K = 2,950。</li>
+        <li>有 50、725、1,450 和 2,100 只雪兔时，按两个方程算出的增加量各是多少？取每 20 秒 r = 1，K = 1,450。</li>
         <li>按照逻辑斯谛方程，数量为多少时雪兔增长最快？</li>
-        <li>实验 8 的测量结果与逻辑斯谛方程有什么不同？</li>
+        <li>环境容纳量可以根据第 1 章的规则估算。整个草地每秒重新长出多少顿草？有多少只雪兔能靠它吃得足够勤，刚好还能生下幼崽？</li>
+        <li>实验 9 的测量结果与逻辑斯谛方程有什么不同？</li>
       </ol>
       <details>
         <summary>答案</summary>
@@ -1098,16 +1455,20 @@
             <tr><th scope="col">雪兔 N</th><th scope="col">指数增长</th><th scope="col">逻辑斯谛增长</th></tr>
           </thead>
           <tbody>
-            <tr><td>100</td><td>120</td><td>116</td></tr>
-            <tr><td>1,475</td><td>1,770</td><td>885</td></tr>
-            <tr><td>2,800</td><td>3,360</td><td>171</td></tr>
-            <tr><td>2,950</td><td>3,540</td><td>0</td></tr>
+            <tr><td>50</td><td>50</td><td>48</td></tr>
+            <tr><td>725</td><td>725</td><td>363</td></tr>
+            <tr><td>1,450</td><td>1,450</td><td>0</td></tr>
+            <tr><td>2,100</td><td>2,100</td><td>−941</td></tr>
           </tbody>
         </table>
         <ol class="questions">
-          <li>见表。雪兔很少时，两个方程几乎没有差别；达到环境容纳量时，差别很大。</li>
-          <li>在环境容纳量的一半时，即 1,475 只。</li>
-          <li>开始时雪兔增长得比计算的慢，因为它们很难找到配偶。最后数量也不会停在 K，而是围绕它波动。</li>
+          <li>见表。雪兔很少时，两个方程几乎没有差别；达到环境容纳量时，差别很大。超过它时，增加量为负，即数量下降。</li>
+          <li>在环境容纳量的一半时，即 725 只。</li>
+          <li>
+            2,500 块草地中，每块每 12 秒重新长出一顿，合计每秒 2,500 : 12 ≈ 208 顿。要生下幼崽，雌兔平均每 6 秒要吃一顿。这够
+            208&nbsp;·&nbsp;6 ≈ 1,250 只雪兔吃。测得的数量大约是 1,450。这很相符：吃得较少的雪兔没有幼崽，但仍然活着。
+          </li>
+          <li>数量先远远超过 K，然后又下降。逻辑斯谛方程不考虑原有的草，而雪兔首先吃的正是这些草。</li>
         </ol>
       </details>
     </section>
@@ -1115,19 +1476,19 @@
 
     <h2>第 5 部分：随机性与模型</h2>
 
-    <h3 id="chance">12 随机性</h3>
-    <p>雪兔走到哪里，猞猁能不能抓住它，生下多少幼崽：在模拟中，这些都由随机性决定。“换一组随机数”以相同的设置开始，但使用不同的随机数。</p>
+    <h3 id="chance">14 随机性</h3>
+    <p>动物从哪里开始，幼崽是雌性还是雄性，光秃的地面什么时候重新变绿：在模拟中，这些都由随机性决定。“换一组随机数”以相同的设置和规则开始，但使用不同的随机数。</p>
 
-    <section class="experiment" id="experiment-9">
-      <h4>实验 9：规则相同，随机数不同</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 240。</p>
+    <section class="experiment" id="experiment-10">
+      <h4>实验 10：规则相同，随机数不同</h4>
+      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
       <ol>
-        <li>运行到第 41 年。找出第 15 到 23 年之间雪兔的最高峰，记下年份，再记下第 40 年雪兔和猞猁的数量。</li>
-        <li>按“换一组随机数”（在滑块下方），再重复三次。</li>
+        <li>运行到第 20 分钟。找出第 14 到 19 分钟之间雪兔的最高峰，记下时间，再记下第 20 分钟雪兔和猞猁的数量。</li>
+        <li>按“换一组随机数”（在滑块下方），再重复三次。全班可以分工：按五次按钮的人看到的是第 6 次运行。</li>
       </ol>
       <ol class="questions">
         <li>各次运行有哪些相似之处，有哪些不同之处？</li>
-        <li>能用模拟预测 40 年后有多少雪兔吗？</li>
+        <li>能用模拟预测 20 分钟后有多少雪兔吗？</li>
       </ol>
       <details>
         <summary>结果</summary>
@@ -1135,68 +1496,72 @@
           <thead>
             <tr>
               <th scope="col">运行</th>
-              <th scope="col">雪兔高峰的年份</th>
-              <th scope="col">第 40 年的雪兔</th>
-              <th scope="col">第 40 年的猞猁</th>
+              <th scope="col">雪兔的高峰：分钟</th>
+              <th scope="col">雪兔的高峰：数量</th>
+              <th scope="col">第 20 分钟的雪兔</th>
+              <th scope="col">第 20 分钟的猞猁</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>18.1</td><td>763</td><td>394</td></tr>
-            <tr><td>2</td><td>18.5</td><td>793</td><td>524</td></tr>
-            <tr><td>3</td><td>18.8</td><td>1,703</td><td>474</td></tr>
-            <tr><td>4</td><td>16.3</td><td>1,401</td><td>493</td></tr>
+            <tr><td>1</td><td>16:23</td><td>2,034</td><td>523</td><td>74</td></tr>
+            <tr><td>2</td><td>17:10</td><td>2,198</td><td>356</td><td>124</td></tr>
+            <tr><td>3</td><td>16:49</td><td>1,039</td><td>236</td><td>79</td></tr>
+            <tr><td>4</td><td>17:24</td><td>1,927</td><td>334</td><td>194</td></tr>
           </tbody>
         </table>
-        <p>相似的是周期、高峰的高度和平均值。不同的是高峰出现的确切时间，所以 40 年后的数量差别很大。</p>
+        <p>相似的是周期，以及许多高峰平均下来的动物数量。不同的是高峰出现的确切时间和高度，所以第 20 分钟的数量差别很大。</p>
         <p>能预测的只是规律，而不是确切的数量。在自然界中也是如此。</p>
       </details>
     </section>
 
     <section class="task" id="task-7">
       <h4>练习 7：自然保护区要有多大？</h4>
-      <p>为了这个练习，还计算了更小的山谷，每种各运行 20 次，每次 100 年，随机数各不相同。开始时，各个山谷每格的雪兔和猞猁数量大致相同。</p>
+      <p>为了这个练习，还计算了更小的山谷，每种各运行 20 次，每次 40 分钟，随机数各不相同。开始时，各个山谷单位面积内的雪兔和猞猁数量相同。没有动物经山口进来。</p>
       <table>
         <thead>
           <tr>
-            <th scope="col">山谷的大小</th>
-            <th scope="col">猞猁平均值</th>
+            <th scope="col">草地的大小</th>
+            <th scope="col">开始时的动物</th>
             <th scope="col">两个物种都存活的次数</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>25 × 25 格</td><td>30</td><td>20 次中的 4 次</td></tr>
-          <tr><td>35 × 35 格</td><td>60</td><td>20 次中的 15 次</td></tr>
-          <tr><td>50 × 50 格</td><td>120</td><td>20 次中的 20 次</td></tr>
-          <tr><td>70 × 70 格</td><td>250</td><td>20 次中的 20 次</td></tr>
+          <tr><td>100 × 100 个身长</td><td>36 只雪兔，4 只猞猁</td><td>20 次中的 0 次</td></tr>
+          <tr><td>150 × 150 个身长</td><td>80 只雪兔，10 只猞猁</td><td>20 次中的 5 次</td></tr>
+          <tr><td>200 × 200 个身长</td><td>142 只雪兔，18 只猞猁</td><td>20 次中的 11 次</td></tr>
+          <tr><td>250 × 250 个身长</td><td>222 只雪兔，28 只猞猁</td><td>20 次中的 18 次</td></tr>
+          <tr><td>300 × 300 个身长</td><td>320 只雪兔，40 只猞猁</td><td>20 次中的 19 次</td></tr>
         </tbody>
       </table>
       <ol class="questions">
         <li>存活情况与山谷的大小有什么关系？</li>
         <li>为什么猞猁在小山谷中更容易灭绝？</li>
-        <li>这对自然保护区意味着什么？实验 6 提示了怎样帮助小种群。</li>
+        <li>这对自然保护区意味着什么？第 1 章提示了怎样帮助小种群。</li>
       </ol>
       <details>
         <summary>答案</summary>
         <ol class="questions">
-          <li>山谷越大，两个物种就越有把握存活。从 50 × 50 格起，20 次运行中没有一个物种灭绝。</li>
-          <li>小山谷里动物很少。在 25 × 25 格的山谷中，每次低谷时只剩下寥寥几只猞猁。这时只要运气稍差就够了，例如生下的全是雄性。</li>
-          <li>保护区必须足够大。做不到时，把保护区彼此连接起来会有帮助。这样动物就能像实验 6 第 3 步那样迁入。</li>
+          <li>山谷越大，两个物种就越有把握存活。在最小的山谷里，猞猁在全部 20 次运行中都灭绝了，在最大的山谷里只有一次。</li>
+          <li>小山谷里动物很少，每次低谷时只剩下几只猞猁。这时只要运气稍差就够了，例如生下的全是雄性。</li>
+          <li>保护区必须足够大。做不到时，把保护区彼此连接起来会有帮助。这样动物就能迁入，就像模拟中的动物经山口进来一样。</li>
         </ol>
       </details>
     </section>
 
-    <h3 id="limits">13 模型的局限</h3>
+    <h3 id="limits">15 模型的局限</h3>
     <p>模型都要简化，否则就会像自然界一样难以看清。但必须知道它省略了什么。</p>
     <table>
       <thead>
         <tr><th scope="col">在模拟中</th><th scope="col">在自然界中</th></tr>
       </thead>
       <tbody>
-        <tr><td>大约每 8 只雪兔有一只猞猁</td><td>一只猞猁对应几百到几千只雪兔</td></tr>
-        <tr><td>一只雪兔够猞猁吃一个月。</td><td>猞猁大约每两天需要一只雪兔。</td></tr>
+        <tr><td>平均大约每五只雪兔有一只猞猁。</td><td>一只猞猁对应几百到几千只雪兔。</td></tr>
+        <tr><td>一次上下波动大约持续五分钟。</td><td>持续 9 到 11 年。</td></tr>
+        <tr><td>只要雪兔没有跑到灌木，猞猁就能抓住它。</td><td>只有 19 到 57% 的追捕成功。</td></tr>
+        <tr><td>猞猁只吃雪兔。</td><td>雪兔变少时，它们更常吃其他动物，例如红松鼠。</td></tr>
         <tr><td>只有猞猁捕食雪兔。</td><td>狐狸、郊狼、猫头鹰和猛禽也捕食雪兔。</td></tr>
         <tr><td>没有季节。</td><td>雪兔只在一年中较暖和的半年里生育。</td></tr>
-        <tr><td>幼崽从第一天起就独自生活。</td><td>小猞猁会跟着母亲九到十个月。</td></tr>
+        <tr><td>幼崽马上就独自生活。</td><td>小猞猁会跟着母亲九到十个月。</td></tr>
       </tbody>
     </table>
 
@@ -1204,14 +1569,14 @@
       <h4>练习 8：检验模型</h4>
       <ol class="questions">
         <li>如果把模拟中的猞猁理解为“所有的捕食者”，会有什么变化？</li>
-        <li>滑块经过调整，使周期大约为十年。那么这个模拟能证明是猞猁造成了雪兔的周期吗？</li>
+        <li>第 1 章中的数值经过反复调整，直到两个物种都能生存，而且猞猁能限制雪兔的数量。那么这个模拟能证明是猞猁造成了雪兔的周期吗？</li>
         <li>怎样在自然界中研究，限制雪兔数量的是捕食者还是食物？</li>
       </ol>
       <details>
         <summary>答案</summary>
         <ol class="questions">
-          <li>那么表中的前三行就更合适：所有的捕食者加在一起，比猞猁多得多。</li>
-          <li>不能。模型显示出与自然界相同的规律，并不能证明原因也相同。在这里，这种规律甚至是有意调出来的。</li>
+          <li>那么表中的有些行就更合适：所有的捕食者加在一起，比猞猁多得多，而且几乎都捕食雪兔。</li>
+          <li>不能。模拟表明，只要每只动物遵守简单的规则，就足以产生上下波动。但这并不能证明自然界也是这样运作的，何况这些数值还是特意挑选出来的。</li>
           <li>
             可以用一些只改变一个条件的地块，再用未作改变的地块作对照。研究者在育空这样做了八年：没有捕食性哺乳动物时，雪兔是两倍；额外提供食物时是三倍；两者兼有时是十一倍。可见捕食者和食物共同起作用。
           </li>
@@ -1221,7 +1586,7 @@
 
 
     <h2>来源</h2>
-    <p>测量值来自模拟。基础水平和提高水平的划分依据德国黑森州的课程标准。课程标准中没有沃尔泰拉规律，但配套材料中有。</p>
+    <p>规则和测量值来自模拟。基础水平和提高水平的划分依据德国黑森州的课程标准。课程标准中没有沃尔泰拉规律，但配套材料中有。</p>
     <ul>
       <li>
         Hessisches Ministerium für Kultus, Bildung und Chancen：Kerncurriculum gymnasiale Oberstufe,
@@ -1246,14 +1611,19 @@
         1112–1115（英文）。育空的实验。<a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
       </li>
       <li>
+        G. Mowat, K. G. Poole, M. O’Donoghue（2000）：Ecology of Lynx in Northern Canada and Alaska，第
+        269 和 271
+        页（英文）。捕猎的成功率，其他猎物。<a href="https://www.leg.mn.gov/docs/2015/other/150681/PFEISref_2/Mowat%20et%20al.%202000.pdf">PDF</a>
+      </li>
+      <li>
         US Forest Service, Fire Effects Information
         System（英文）：<a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
         canadensis</a>、<a href="https://www.fs.usda.gov/database/feis/animals/mammal/leam/all.html">Lepus
         americanus</a>，繁殖、育幼和密度
       </li>
       <li>
-        维基百科：<a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a>（德文）；英文：<a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
-        equations</a>，历史，<a href="https://en.wikipedia.org/wiki/Huffaker%27s_mite_experiment">Huffaker’s
+        维基百科：<a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a>（德文），也介绍猎物恢复得更快；英文：<a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
+        equations</a>，历史和平均值，<a href="https://en.wikipedia.org/wiki/Huffaker%27s_mite_experiment">Huffaker’s
         mite experiment</a>，也介绍高斯的实验，<a href="https://en.wikipedia.org/wiki/Allee_effect">Allee
         effect</a>、<a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a> 和
         <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>，食物和天敌
