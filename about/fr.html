@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contexte - Lièvre et lynx</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Langue">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr" aria-current="page">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Prédateur et proie</h1>
+
+    <h2>Le lièvre d’Amérique et le lynx du Canada</h2>
+    <p>
+      Le <strong>lièvre d’Amérique</strong> (<i lang="la">Lepus americanus</i>) vit dans les forêts
+      de conifères du Canada et de l’Alaska. En été, il mange des herbes et d’autres plantes, en
+      hiver des rameaux et de l’écorce. Son principal ennemi est le <strong>lynx du Canada</strong>
+      (<i lang="la">Lynx canadensis</i>), qui vit surtout de lui. Quand les lièvres se font rares,
+      beaucoup de lynx meurent de faim, et presque aucun de leurs petits ne survit.
+    </p>
+    <p>
+      Le nombre de lièvres monte et descend à un rythme de 9 à 11 ans. Le nombre de lynx suit un à
+      deux ans plus tard. On le sait grâce aux livres de la Compagnie de la Baie d’Hudson, qui a
+      longtemps fait le commerce des fourrures au Canada. Les écarts sont grands&nbsp;: sur un
+      kilomètre carré, il peut y avoir 12 lièvres ou 2&nbsp;300. Pour les lynx, c’est de 2 à 45 sur
+      100 kilomètres carrés.
+    </p>
+
+    <h2>Comment les populations grandissent</h2>
+    <p>
+      Tous les animaux d’une espèce qui vivent dans une même région forment une
+      <strong>population</strong>. Si elle a assez de nourriture et de place, elle grandit de plus
+      en plus vite&nbsp;: deux fois plus d’animaux ont deux fois plus de petits. C’est la
+      <strong>croissance exponentielle</strong>.
+    </p>
+    <p>
+      À la longue, la nourriture n’y suffit pas. Plus il y a d’animaux, plus ils se font
+      concurrence, et la croissance ralentit. Elle s’arrête au nombre que le milieu peut nourrir
+      durablement, la <strong>capacité de charge</strong> K. C’est la <strong>croissance
+      logistique</strong>. Les populations réelles oscillent souvent autour de ce nombre.
+    </p>
+
+    <h2>Le modèle de Lotka et Volterra</h2>
+    <p>
+      Pendant la Première Guerre mondiale, on a beaucoup moins pêché dans l’Adriatique. Le
+      biologiste Umberto D’Ancona a constaté que la part des poissons prédateurs dans les prises
+      augmentait pendant ces années. Le mathématicien Vito Volterra a cherché une explication et a
+      décrit le prédateur et la proie par deux équations en 1926. Alfred J. Lotka avait déjà utilisé
+      les mêmes équations en 1925.
+    </p>
+    <p class="equation">dN/dt = r · N − a · N · P</p>
+    <p class="equation">dP/dt = b · N · P − m · P</p>
+    <ul>
+      <li>
+        N est le nombre de proies, P celui des prédateurs. dN/dt et dP/dt indiquent à quelle vitesse
+        les nombres changent.
+      </li>
+      <li>r · N&nbsp;: sans prédateurs, la proie croît de façon exponentielle.</li>
+      <li>
+        a · N · P&nbsp;: plus il y a de proies et de prédateurs, plus ils se rencontrent souvent, et
+        plus de proies sont mangées.
+      </li>
+      <li>b · N · P&nbsp;: les proies mangées donnent de nouveaux prédateurs.</li>
+      <li>m · P&nbsp;: sans proies, les prédateurs disparaissent peu à peu.</li>
+    </ul>
+    <p>
+      Le modèle suppose que la proie trouve toujours assez de nourriture, que les prédateurs ne
+      vivent que de cette proie et ne sont jamais rassasiés, et que l’environnement ne change pas.
+      Dans la nature, rien de cela n’est tout à fait vrai. Le modèle explique pourtant pourquoi les
+      nombres de prédateurs et de proies montent et descendent.
+    </p>
+
+    <h2>Les lois de Volterra</h2>
+    <p>Trois lois découlent des équations&nbsp;:</p>
+    <ol>
+      <li>
+        <strong>Oscillation périodique&nbsp;:</strong> Les nombres de prédateurs et de proies
+        montent et descendent régulièrement, ceux du prédateur avec du retard.
+      </li>
+      <li>
+        <strong>Moyennes constantes&nbsp;:</strong> En moyenne sur une longue durée, les deux
+        nombres restent les mêmes. Peu importe le nombre d’animaux au départ.
+      </li>
+      <li>
+        <strong>Perturbation des moyennes&nbsp;:</strong> Si les deux espèces sont réduites dans la
+        même proportion, la proie augmente en moyenne et le prédateur diminue.
+      </li>
+    </ol>
+    <p>
+      La troisième loi explique aussi l’observation de D’Ancona&nbsp;: la pêche réduit les
+      prédateurs et les proies. Si l’on pêche moins, l’effet s’inverse, et les poissons prédateurs
+      augmentent. De même, des poisons contre les ravageurs peuvent avoir l’effet contraire s’ils
+      tuent aussi leurs ennemis.
+    </p>
+
+    <h2>Dans la nature, c’est plus compliqué</h2>
+    <p>
+      Le lièvre et le lynx sont l’exemple type du modèle. Mais une analyse précise des séries de
+      données montre ceci&nbsp;: le lynx dépend surtout du lièvre, alors que le lièvre dépend à la
+      fois de sa nourriture et de nombreux prédateurs, dont des renards, des coyotes, des hiboux et
+      des rapaces.
+    </p>
+    <p>
+      Une expérience qui a duré huit ans au Yukon le confirme. Sur des surfaces d’un kilomètre
+      carré, on a empêché d’entrer les mammifères prédateurs comme le lynx, ou on a donné de la
+      nourriture supplémentaire. Sans ces prédateurs, il y avait deux fois plus de lièvres que sur
+      des surfaces inchangées, avec plus de nourriture trois fois plus, et avec les deux onze fois
+      plus.
+    </p>
+    <p>
+      La reproduction varie elle aussi&nbsp;: selon la phase, une femelle a en moyenne de 6,9 à 18,9
+      petits par an.
+    </p>
+
+    <h2>La vallée</h2>
+    <p>
+      La vallée de la simulation est inventée. Le sol est vert là où il y a beaucoup de plantes, et
+      brun jaunâtre là où les lièvres les ont mangées. Un lièvre peut se cacher dans chaque buisson.
+      Les jeunes animaux sont petits et ont une grande tête et de grands yeux, les femelles
+      gestantes sont plus rondes. Les animaux morts de faim sont couchés sur le côté et gris.
+    </p>
+    <p>
+      La simulation tourne dès le début. «&nbsp;Pause&nbsp;» l’arrête&nbsp;; un deuxième clic sur ce
+      bouton ou «&nbsp;Démarrer&nbsp;» la fait continuer. Le bouton à la flèche circulaire demande
+      d’abord confirmation, puis ramène tout au départ, les curseurs aussi.
+      «&nbsp;Redémarrer&nbsp;», dans les réglages, recommence également, mais garde les réglages.
+    </p>
+    <p>
+      Les courbes sont d’abord masquées. «&nbsp;Évolution&nbsp;» montre les nombres en fonction du
+      temps, «&nbsp;Portrait de phase&nbsp;» les lynx en fonction des lièvres. «&nbsp;Copier les
+      mesures&nbsp;» place toutes les valeurs dans le presse-papiers, par exemple pour un tableur.
+    </p>
+
+    <h2>Comment la simulation calcule</h2>
+    <ul>
+      <li>
+        Elle n’utilise pas les équations de Lotka et Volterra. Chaque animal a sa place, son âge et
+        son énergie, et les courbes sont obtenues en comptant. Les hauts et les bas ne sont pas
+        fixés d’avance.
+      </li>
+      <li>
+        Un pas est un jour. La vallée mesure 70 × 70 cases. Dans chaque case, les plantes repoussent
+        de façon logistique.
+      </li>
+      <li>
+        Un lièvre se promène au hasard et mange ce qui pousse sur sa case. Plus il y en a, plus il
+        gagne d’énergie. Dans un buisson, aucun lynx ne le trouve. S’il est rassasié, il n’y bouge
+        presque pas.
+      </li>
+      <li>
+        Un lynx se promène lui aussi au hasard. Si un lièvre sans cachette est proche, il l’attrape
+        avec une probabilité de 4,5&nbsp;% par jour. Les lynx rassasiés ne chassent pas. Ceux qui
+        ont faim couvrent 75&nbsp;% de leurs besoins avec d’autres proies, par exemple des
+        écureuils.
+      </li>
+      <li>
+        Une femelle devient gestante si elle a assez d’énergie et si un mâle adulte est proche. La
+        gestation dure 37 jours chez le lièvre et 63 chez le lynx. Une portée compte 3 levrauts, ou
+        au plus 2,4 petits lynx en moyenne&nbsp;; plus la mère a faim, moins il y en a.
+      </li>
+      <li>
+        Les animaux meurent quand leur énergie est épuisée, quand ils sont mangés, au hasard pour
+        d’autres raisons ou parce qu’ils sont trop vieux.
+      </li>
+      <li>
+        Le hasard provient d’une règle de calcul. C’est pourquoi la simulation se déroule de la même
+        façon après chaque réinitialisation. «&nbsp;Autre tirage au hasard&nbsp;» change cela.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        Il y a beaucoup trop de lynx&nbsp;: en moyenne un pour huit lièvres environ. Dans la nature,
+        il y a des centaines à des milliers de lièvres pour un lynx. Les lynx de la simulation
+        représentent tous les prédateurs à la fois et mangent peu en contrepartie&nbsp;: un lièvre
+        leur suffit pour un mois. Un vrai lynx en a besoin d’un tous les deux jours environ.
+      </li>
+      <li>
+        Les lynx suivent les lièvres environ quatre ans plus tard&nbsp;; dans la nature, c’est un à
+        deux ans.
+      </li>
+      <li>
+        Les réglages ont été choisis pour que le rythme dure environ dix ans. Il ne prouve donc
+        rien. Seules la durée de la gestation et, à peu près, le nombre de petits et de portées
+        viennent de la nature.
+      </li>
+      <li>
+        Il n’y a pas de saisons. Dans la nature, les lièvres n’ont des petits que pendant la moitié
+        chaude de l’année, et en hiver leur pelage devient blanc.
+      </li>
+      <li>
+        Les jeunes animaux vivent seuls dès le premier jour, et les jeunes lynx chassent aussitôt.
+        Dans la nature, les lièvres sont allaités environ quatre semaines, et les jeunes lynx
+        restent neuf à dix mois avec leur mère.
+      </li>
+      <li>
+        La vallée est fermée. Des animaux n’arrivent de l’extérieur que si l’on monte le curseur
+        «&nbsp;Immigrants par le col&nbsp;».
+      </li>
+      <li>
+        Tous les animaux commencent en même temps. C’est pourquoi les nombres font des bonds pendant
+        les deux ou trois premières années.
+      </li>
+      <li>
+        Par rapport à la vallée, les animaux sont dessinés beaucoup trop grands, pour qu’on les
+        voie.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax&nbsp;: Biology 2e (en anglais).
+        <a href="https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth">45.3</a>
+        croissance exponentielle et logistique,
+        <a href="https://openstax.org/books/biology-2e/pages/45-6-community-ecology">45.6</a>
+        prédateur et proie, lynx et lièvre d’Amérique
+      </li>
+      <li>
+        N. C. Stenseth et al. (1997)&nbsp;: Population regulation in snowshoe hare and Canadian
+        lynx. PNAS 94, 5147–5152 (en anglais). Rythme de 9 à 11 ans, influence de la nourriture et
+        des prédateurs. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC24646">PMC24646</a>
+      </li>
+      <li>
+        C. J. Krebs et al. (1995)&nbsp;: Impact of Food and Predation on the Snowshoe Hare Cycle.
+        Science 269, 1112–1115 (en anglais). Expérience au Yukon.
+        <a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
+      </li>
+      <li>
+        C. I. Stefan, C. J. Krebs (2001)&nbsp;: Reproductive changes in a cyclic population of
+        snowshoe hares. Canadian Journal of Zoology 79, 2101–2108 (en anglais). Portées et petits
+        par an. <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
+      </li>
+      <li>
+        US Forest Service, Fire Effects Information System (en anglais)&nbsp;:
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
+        canadensis</a>, gestation, portées, densité, élevage des petits&nbsp;;
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/leam/all.html">Lepus
+        americanus</a>, gestation, portées, allaitement
+      </li>
+      <li>
+        Wikipédia (en anglais)&nbsp;: <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada
+        lynx</a>, besoin en lièvres et densité des lièvres&nbsp;;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, nourriture, pelage
+        et ennemis
+      </li>
+      <li>
+        V. Volterra (1926)&nbsp;: Fluctuations in the Abundance of a Species considered
+        Mathematically. Nature 118, 558–560 (en anglais).
+        <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a>
+      </li>
+      <li>
+        Wikipédia&nbsp;:
+        <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
+        equations</a> (en anglais), équations, hypothèses et histoire&nbsp;;
+        <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (en
+        allemand), les trois lois et la lutte contre les ravageurs
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../tutorial/fr.html">Tutoriel</a>
+      &middot; <a href="../legal/impressum.html">Mentions légales</a>
+      &middot; <a href="../legal/privacy.html">Confidentialité</a>
+    </footer>
+
+  </main>
+</body>
+</html>

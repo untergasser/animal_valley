@@ -1,0 +1,496 @@
+/*
+ * Languages: English is in index.html and valley.js, the others are here.
+ *
+ * A new language needs an entry in LANGUAGES, in TRANSLATIONS and in the list in index.html.
+ * The page loads this file first, so that nobody sees it in the wrong language.
+ */
+'use strict';
+
+const LANGUAGES = {                 // lang: for screen readers and fonts, numbers: format
+  de: { lang: 'de', numbers: 'de-DE' },
+  en: { lang: 'en', numbers: 'en-GB' },
+  es: { lang: 'es', numbers: 'es-ES' },
+  fr: { lang: 'fr', numbers: 'fr-FR' },
+  zh: { lang: 'zh-Hans', numbers: 'zh-CN' },
+};
+const FALLBACK_LANGUAGE = 'en';     // if the browser names none of these languages
+let language = FALLBACK_LANGUAGE;
+
+// The key is the English text. Words in braces like {number} are replaced by the script.
+const TRANSLATIONS = {
+  de: {
+    // Page
+    'Hare and Lynx': 'Hase und Luchs',
+    'The valley is being built …': 'Das Tal wird aufgebaut …',
+    'This device does not support WebGL. The 3D view needs it.':
+      'Dieses Gerät zeigt kein WebGL. Die 3D-Ansicht braucht es.',
+    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
+      '3D-Ansicht des Tals. Ziehen dreht, zwei Finger zoomen.',
+    // Numbers of animals
+    'Year {year}, day {day}': 'Jahr {year}, Tag {day}',
+    'Hares': 'Hasen',
+    'Lynxes': 'Luchse',
+    '{young} young, {pregnant} pregnant': '{young} jung, {pregnant} trächtig',
+    'The hares died out after {number} year.': 'Die Hasen sind nach {number} Jahr ausgestorben.',
+    'The hares died out after {number} years.':
+      'Die Hasen sind nach {number} Jahren ausgestorben.',
+    'The lynxes died out after {number} year.':
+      'Die Luchse sind nach {number} Jahr ausgestorben.',
+    'The lynxes died out after {number} years.':
+      'Die Luchse sind nach {number} Jahren ausgestorben.',
+    // Toolbar
+    'Controls': 'Steuerung',
+    'Playback': 'Wiedergabe',
+    'Start': 'Start',
+    'Pause': 'Pause',
+    'Reset everything': 'Alles zurücksetzen',
+    'Reset everything?': 'Alles zurücksetzen?',
+    'Animals, curves and settings return to the start.':
+      'Tiere, Kurven und Regler kehren an den Anfang zurück.',
+    'Cancel': 'Abbrechen',
+    'Reset': 'Zurücksetzen',
+    'Speed': 'Tempo',
+    '{number} day/s': '{number} Tag/s',
+    '{number} day per second': '{number} Tag pro Sekunde',
+    '{number} days per second': '{number} Tage pro Sekunde',
+    'Show curves': 'Kurven zeigen',
+    'Hide curves': 'Kurven ausblenden',
+    'Settings': 'Regler',
+    'Language': 'Sprache',
+    'Background': 'Hintergrund',
+    'Tutorial': 'Tutorial',
+    'Legal notice': 'Impressum',
+    'Privacy': 'Datenschutz',
+    // Curves
+    'Measured curves': 'Gemessene Kurven',
+    'Measured numbers of hares and lynxes': 'Gemessene Zahl der Hasen und Luchse',
+    'Time course': 'Verlauf',
+    'Phase diagram': 'Phasendiagramm',
+    'Copy the readings': 'Messwerte kopieren',
+    'Copied': 'Kopiert',
+    'Copying is not allowed': 'Kopieren nicht erlaubt',
+    'Tap the curve to read it.': 'Zum Ablesen auf die Kurve tippen.',
+    'Year {year}: {hares} hares, {lynxes} lynxes': 'Jahr {year}: {hares} Hasen, {lynxes} Luchse',
+    'The dot is today, the strong line shows the last 9 years.':
+      'Der Punkt ist heute, die kräftige Linie zeigt die letzten 9 Jahre.',
+    'Year 0': 'Jahr 0',
+    'Year': 'Jahr',
+    // Settings
+    'Hare': 'Hase',
+    'Lynx': 'Luchs',
+    'Valley': 'Tal',
+    'After a restart': 'Beim Neustart',
+    'Young per litter': 'Junge pro Wurf',
+    'Young per litter when well fed': 'Junge pro Wurf, wenn satt',
+    'Search radius for a mate': 'Suchradius für Partner',
+    'Hunting success per day': 'Jagderfolg pro Tag',
+    'Emergency food when hungry': 'Notnahrung bei Hunger',
+    'Share of its need, for example squirrels': 'Anteil am Bedarf, zum Beispiel Eichhörnchen',
+    'Intervention: trapping': 'Eingriff: Fallenjagd',
+    'Affects hares and lynxes equally': 'Trifft Hasen und Luchse gleich stark',
+    'Immigrants over the pass': 'Einwanderer über den Pass',
+    'For each species': 'Je Tierart',
+    'Starved animals stay for': 'Verhungerte bleiben liegen',
+    'Hares at the start': 'Hasen am Anfang',
+    'Lynxes at the start': 'Luchse am Anfang',
+    'Squares with a bush (hiding place)': 'Felder mit Busch (Versteck)',
+    '{number} square': '{number} Feld',
+    '{number} squares': '{number} Felder',
+    '{number} day': '{number} Tag',
+    '{number} days': '{number} Tage',
+    '{number} per year': '{number} pro Jahr',
+    'Restart': 'Neu starten',
+    'Another random run': 'Anderer Zufall',
+    'Default values': 'Standardwerte',
+    // Device test
+    'Device test': 'Gerätetest',
+    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
+      'Misst, wie viele Tiere dieses Gerät flüssig zeigt. Dauert etwa 15 Sekunden.',
+    'On an iPad, switch off Low Power Mode first.':
+      'Auf dem iPad vorher den Stromsparmodus ausschalten.',
+    'Start the test': 'Test starten',
+    'Testing {number} animals …': 'Teste {number} Tiere …',
+    'Smooth up to {smooth} animals, usable up to {usable}.':
+      'Flüssig bis {smooth} Tiere, brauchbar bis {usable}.',
+    'Smooth up to {smooth} animals.': 'Flüssig bis {smooth} Tiere.',
+    'Usable up to {usable} animals.': 'Brauchbar bis {usable} Tiere.',
+    'Even {number} animals are not smooth on this device.':
+      'Schon {number} Tiere ruckeln auf diesem Gerät.',
+    'Animals': 'Tiere',
+    'Frames/s': 'Bilder/s',
+    'Computing time per frame': 'Rechenzeit je Bild',
+  },
+
+  es: {
+    'Hare and Lynx': 'Liebre y lince',
+    'The valley is being built …': 'Se está creando el valle…',
+    'This device does not support WebGL. The 3D view needs it.':
+      'Este dispositivo no admite WebGL. La vista 3D lo necesita.',
+    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
+      'Vista 3D del valle. Arrastrar para girarla, usar dos dedos para ampliarla.',
+    'Year {year}, day {day}': 'Año {year}, día {day}',
+    'Hares': 'Liebres',
+    'Lynxes': 'Linces',
+    '{young} young, {pregnant} pregnant': 'crías:\u00a0{young}, preñadas:\u00a0{pregnant}',
+    'The hares died out after {number} year.':
+      'Las liebres se extinguieron después de {number} año.',
+    'The hares died out after {number} years.':
+      'Las liebres se extinguieron después de {number} años.',
+    'The lynxes died out after {number} year.':
+      'Los linces se extinguieron después de {number} año.',
+    'The lynxes died out after {number} years.':
+      'Los linces se extinguieron después de {number} años.',
+    'Controls': 'Controles',
+    'Playback': 'Reproducción',
+    'Start': 'Iniciar',
+    'Pause': 'Pausa',
+    'Reset everything': 'Restablecer todo',
+    'Reset everything?': '¿Restablecer todo?',
+    'Animals, curves and settings return to the start.':
+      'Los animales, las curvas y los ajustes vuelven al inicio.',
+    'Cancel': 'Cancelar',
+    'Reset': 'Restablecer',
+    'Speed': 'Velocidad',
+    '{number} day/s': '{number} día/s',
+    '{number} day per second': '{number} día por segundo',
+    '{number} days per second': '{number} días por segundo',
+    'Show curves': 'Mostrar curvas',
+    'Hide curves': 'Ocultar curvas',
+    'Settings': 'Ajustes',
+    'Language': 'Idioma',
+    'Background': 'Fundamentos',
+    'Tutorial': 'Tutorial',
+    'Legal notice': 'Aviso legal',
+    'Privacy': 'Privacidad',
+    'Measured curves': 'Curvas medidas',
+    'Measured numbers of hares and lynxes': 'Número medido de liebres y linces',
+    'Time course': 'Evolución',
+    'Phase diagram': 'Diagrama de fases',
+    'Copy the readings': 'Copiar mediciones',
+    'Copied': 'Copiado',
+    'Copying is not allowed': 'Copia no permitida',
+    'Tap the curve to read it.': 'Tocar la curva para leer los valores.',
+    'Year {year}: {hares} hares, {lynxes} lynxes': 'Año {year}: {hares} liebres, {lynxes} linces',
+    'The dot is today, the strong line shows the last 9 years.':
+      'El punto es hoy; la línea intensa muestra los últimos 9 años.',
+    'Year 0': 'Año 0',
+    'Year': 'Año',
+    'Hare': 'Liebre',
+    'Lynx': 'Lince',
+    'Valley': 'Valle',
+    'After a restart': 'Al reiniciar',
+    'Young per litter': 'Crías por camada',
+    'Young per litter when well fed': 'Crías por camada (madre bien alimentada)',
+    'Search radius for a mate': 'Radio de búsqueda de pareja',
+    'Hunting success per day': 'Éxito de caza por día',
+    'Emergency food when hungry': 'Alimento de emergencia en caso de hambre',
+    'Share of its need, for example squirrels': 'Parte de su necesidad, por ejemplo, ardillas',
+    'Intervention: trapping': 'Intervención: caza con trampas',
+    'Affects hares and lynxes equally': 'Afecta por igual a liebres y linces',
+    'Immigrants over the pass': 'Inmigrantes por el paso de montaña',
+    'For each species': 'Por especie',
+    'Starved animals stay for': 'Los muertos por inanición permanecen',
+    'Hares at the start': 'Liebres al inicio',
+    'Lynxes at the start': 'Linces al inicio',
+    'Squares with a bush (hiding place)': 'Casillas con arbusto (escondite)',
+    '{number} square': '{number} casilla',
+    '{number} squares': '{number} casillas',
+    '{number} day': '{number} día',
+    '{number} days': '{number} días',
+    '{number} per year': '{number} al año',
+    'Restart': 'Reiniciar',
+    'Another random run': 'Otra serie al azar',
+    'Default values': 'Valores predeterminados',
+    'Device test': 'Prueba del dispositivo',
+    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
+      'Mide cuántos animales muestra este dispositivo con fluidez. Dura unos 15 segundos.',
+    'On an iPad, switch off Low Power Mode first.':
+      'En un iPad, desactivar antes el modo de bajo consumo.',
+    'Start the test': 'Iniciar la prueba',
+    'Testing {number} animals …': 'Probando {number} animales…',
+    'Smooth up to {smooth} animals, usable up to {usable}.':
+      'Fluido hasta {smooth} animales, aceptable hasta {usable}.',
+    'Smooth up to {smooth} animals.': 'Fluido hasta {smooth} animales.',
+    'Usable up to {usable} animals.': 'Aceptable hasta {usable} animales.',
+    'Even {number} animals are not smooth on this device.':
+      'Este dispositivo ya va a tirones con {number} animales.',
+    'Animals': 'Animales',
+    'Frames/s': 'Fotogramas/s',
+    'Computing time per frame': 'Tiempo de cálculo por fotograma',
+  },
+
+  fr: {
+    'Hare and Lynx': 'Lièvre et lynx',
+    'The valley is being built …': 'La vallée se construit…',
+    'This device does not support WebGL. The 3D view needs it.':
+      'Cet appareil ne prend pas en charge WebGL. La vue 3D en a besoin.',
+    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
+      'Vue 3D de la vallée. Glisser pour la tourner, utiliser deux doigts pour zoomer.',
+    'Year {year}, day {day}': 'Année {year}, jour {day}',
+    'Hares': 'Lièvres',
+    'Lynxes': 'Lynx',
+    '{young} young, {pregnant} pregnant':
+      'jeunes\u00a0:\u00a0{young}, gestantes\u00a0:\u00a0{pregnant}',
+    'The hares died out after {number} year.': 'Les lièvres ont disparu au bout de {number} an.',
+    'The hares died out after {number} years.':
+      'Les lièvres ont disparu au bout de {number} ans.',
+    'The lynxes died out after {number} year.': 'Les lynx ont disparu au bout de {number} an.',
+    'The lynxes died out after {number} years.': 'Les lynx ont disparu au bout de {number} ans.',
+    'Controls': 'Commandes',
+    'Playback': 'Lecture',
+    'Start': 'Démarrer',
+    'Pause': 'Pause',
+    'Reset everything': 'Tout réinitialiser',
+    'Reset everything?': 'Tout réinitialiser\u00a0?',
+    'Animals, curves and settings return to the start.':
+      'Animaux, courbes et réglages reviennent au départ.',
+    'Cancel': 'Annuler',
+    'Reset': 'Réinitialiser',
+    'Speed': 'Vitesse',
+    '{number} day/s': '{number} jour/s',
+    '{number} day per second': '{number} jour par seconde',
+    '{number} days per second': '{number} jours par seconde',
+    'Show curves': 'Afficher les courbes',
+    'Hide curves': 'Masquer les courbes',
+    'Settings': 'Réglages',
+    'Language': 'Langue',
+    'Background': 'Contexte',
+    'Tutorial': 'Tutoriel',
+    'Legal notice': 'Mentions légales',
+    'Privacy': 'Confidentialité',
+    'Measured curves': 'Courbes mesurées',
+    'Measured numbers of hares and lynxes': 'Nombre mesuré de lièvres et de lynx',
+    'Time course': 'Évolution',
+    'Phase diagram': 'Portrait de phase',
+    'Copy the readings': 'Copier les mesures',
+    'Copied': 'Copié',
+    'Copying is not allowed': 'Copie non autorisée',
+    'Tap the curve to read it.': 'Toucher la courbe pour lire les valeurs.',
+    'Year {year}: {hares} hares, {lynxes} lynxes':
+      'Année {year}\u00a0: {hares} lièvres, {lynxes} lynx',
+    'The dot is today, the strong line shows the last 9 years.':
+      'Le point est aujourd’hui, le trait soutenu montre les 9 dernières années.',
+    'Year 0': 'Année 0',
+    'Year': 'Année',
+    'Hare': 'Lièvre',
+    'Lynx': 'Lynx',
+    'Valley': 'Vallée',
+    'After a restart': 'Au redémarrage',
+    'Young per litter': 'Petits par portée',
+    'Young per litter when well fed': 'Petits par portée (mère bien nourrie)',
+    'Search radius for a mate': 'Rayon de recherche d’un partenaire',
+    'Hunting success per day': 'Succès de chasse par jour',
+    'Emergency food when hungry': 'Nourriture de secours en cas de faim',
+    'Share of its need, for example squirrels': 'Part de ses besoins, par exemple des écureuils',
+    'Intervention: trapping': 'Intervention\u00a0: piégeage',
+    'Affects hares and lynxes equally': 'Touche autant les lièvres que les lynx',
+    'Immigrants over the pass': 'Immigrants par le col',
+    'For each species': 'Par espèce',
+    'Starved animals stay for': 'Les animaux morts de faim restent',
+    'Hares at the start': 'Lièvres au début',
+    'Lynxes at the start': 'Lynx au début',
+    'Squares with a bush (hiding place)': 'Cases avec un buisson (cachette)',
+    '{number} square': '{number} case',
+    '{number} squares': '{number} cases',
+    '{number} day': '{number} jour',
+    '{number} days': '{number} jours',
+    '{number} per year': '{number} par an',
+    'Restart': 'Redémarrer',
+    'Another random run': 'Autre tirage au hasard',
+    'Default values': 'Valeurs par défaut',
+    'Device test': 'Test de l’appareil',
+    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
+      'Mesure combien d’animaux cet appareil affiche de façon fluide. Dure environ 15 secondes.',
+    'On an iPad, switch off Low Power Mode first.':
+      'Sur un iPad, désactiver d’abord le mode économie d’énergie.',
+    'Start the test': 'Lancer le test',
+    'Testing {number} animals …': 'Test avec {number} animaux…',
+    'Smooth up to {smooth} animals, usable up to {usable}.':
+      'Fluide jusqu’à {smooth} animaux, utilisable jusqu’à {usable}.',
+    'Smooth up to {smooth} animals.': 'Fluide jusqu’à {smooth} animaux.',
+    'Usable up to {usable} animals.': 'Utilisable jusqu’à {usable} animaux.',
+    'Even {number} animals are not smooth on this device.':
+      'L’image saccade déjà avec {number} animaux sur cet appareil.',
+    'Animals': 'Animaux',
+    'Frames/s': 'Images/s',
+    'Computing time per frame': 'Temps de calcul par image',
+  },
+
+  zh: {
+    'Hare and Lynx': '雪兔与猞猁',
+    'The valley is being built …': '正在生成山谷……',
+    'This device does not support WebGL. The 3D view needs it.':
+      '此设备不支持 WebGL，而三维视图需要它。',
+    '3D view of the valley. Drag to turn it, use two fingers to zoom.':
+      '山谷的三维视图。拖动可旋转，用两根手指可缩放。',
+    'Year {year}, day {day}': '第 {year} 年，第 {day} 天',
+    'Hares': '雪兔',
+    'Lynxes': '猞猁',
+    '{young} young, {pregnant} pregnant': '幼崽 {young}，怀孕 {pregnant}',
+    'The hares died out after {number} year.': '雪兔在 {number} 年后灭绝了。',
+    'The hares died out after {number} years.': '雪兔在 {number} 年后灭绝了。',
+    'The lynxes died out after {number} year.': '猞猁在 {number} 年后灭绝了。',
+    'The lynxes died out after {number} years.': '猞猁在 {number} 年后灭绝了。',
+    'Controls': '控制',
+    'Playback': '播放',
+    'Start': '开始',
+    'Pause': '暂停',
+    'Reset everything': '全部重置',
+    'Reset everything?': '全部重置？',
+    'Animals, curves and settings return to the start.':
+      '动物、曲线和设置将恢复到初始状态。',
+    'Cancel': '取消',
+    'Reset': '重置',
+    'Speed': '速度',
+    '{number} day/s': '{number} 天/秒',
+    '{number} day per second': '每秒 {number} 天',
+    '{number} days per second': '每秒 {number} 天',
+    'Show curves': '显示曲线',
+    'Hide curves': '隐藏曲线',
+    'Settings': '设置',
+    'Language': '语言',
+    'Background': '背景知识',
+    'Tutorial': '教程',
+    'Legal notice': '法律信息',
+    'Privacy': '隐私政策',
+    'Measured curves': '测得的曲线',
+    'Measured numbers of hares and lynxes': '测得的雪兔和猞猁数量',
+    'Time course': '随时间变化',
+    'Phase diagram': '相图',
+    'Copy the readings': '复制测量值',
+    'Copied': '已复制',
+    'Copying is not allowed': '不允许复制',
+    'Tap the curve to read it.': '点按曲线可读取数值。',
+    'Year {year}: {hares} hares, {lynxes} lynxes':
+      '第 {year} 年：雪兔 {hares} 只，猞猁 {lynxes} 只',
+    'The dot is today, the strong line shows the last 9 years.':
+      '圆点表示今天，醒目的线表示最近 9 年。',
+    'Year 0': '第 0 年',
+    'Year': '年',
+    'Hare': '雪兔',
+    'Lynx': '猞猁',
+    'Valley': '山谷',
+    'After a restart': '重新开始后生效',
+    'Young per litter': '每胎幼崽数',
+    'Young per litter when well fed': '吃饱时每胎幼崽数',
+    'Search radius for a mate': '寻找配偶的半径',
+    'Hunting success per day': '每天捕猎成功率',
+    'Emergency food when hungry': '饥饿时的替代食物',
+    'Share of its need, for example squirrels': '占需求的比例，例如松鼠',
+    'Intervention: trapping': '人为干预：陷阱捕猎',
+    'Affects hares and lynxes equally': '对雪兔和猞猁的影响相同',
+    'Immigrants over the pass': '经山口迁入的动物',
+    'For each species': '每个物种',
+    'Starved animals stay for': '饿死的动物保留',
+    'Hares at the start': '开始时的雪兔',
+    'Lynxes at the start': '开始时的猞猁',
+    'Squares with a bush (hiding place)': '有灌木（藏身处）的格子',
+    '{number} square': '{number} 格',
+    '{number} squares': '{number} 格',
+    '{number} day': '{number} 天',
+    '{number} days': '{number} 天',
+    '{number} per year': '每年 {number}',
+    'Restart': '重新开始',
+    'Another random run': '换一组随机数',
+    'Default values': '默认值',
+    'Device test': '设备测试',
+    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
+      '测量此设备能流畅显示多少只动物，大约需要 15 秒。',
+    'On an iPad, switch off Low Power Mode first.': '在 iPad 上请先关闭低电量模式。',
+    'Start the test': '开始测试',
+    'Testing {number} animals …': '正在测试 {number} 只动物……',
+    'Smooth up to {smooth} animals, usable up to {usable}.':
+      '{smooth} 只动物以内流畅，{usable} 只以内可用。',
+    'Smooth up to {smooth} animals.': '{smooth} 只动物以内流畅。',
+    'Usable up to {usable} animals.': '{usable} 只动物以内可用。',
+    'Even {number} animals are not smooth on this device.':
+      '此设备显示 {number} 只动物时就已卡顿。',
+    'Animals': '动物',
+    'Frames/s': '帧/秒',
+    'Computing time per frame': '每帧计算时间',
+  },
+};
+
+
+// ----- Texts and numbers in the chosen language -----
+
+/** An English text in the chosen language. values are the words in braces: { number: 3 }. */
+function translate(english, values = {}) {
+  let text = english;
+  if (language !== 'en') {
+    text = TRANSLATIONS[language][english] ?? english;
+  }
+  for (const [name, value] of Object.entries(values)) {
+    text = text.replace('{' + name + '}', value);
+  }
+  return text;
+}
+
+/** A number as the language writes it, with at most this many decimal places. */
+function numberText(number, digits = 0) {
+  return number.toLocaleString(LANGUAGES[language].numbers, { maximumFractionDigits: digits });
+}
+
+/** A share between 0 and 1 in percent. */
+function percentText(share, digits = 0) {
+  return share.toLocaleString(LANGUAGES[language].numbers, {
+    style: 'percent',
+    maximumFractionDigits: digits,
+  });
+}
+
+/** A number with a word after it. Languages differ: 1.5 squares, but in French 1,5 case. */
+function countText(number, singular, plural, digits = 0) {
+  const form = new Intl.PluralRules(LANGUAGES[language].numbers).select(number);
+  const english = form === 'one' ? singular : plural;
+  return translate(english, { number: numberText(number, digits) });
+}
+
+
+// ----- Choosing the language -----
+
+/** Translates what is marked in the page: texts with data-text, labels for screen readers with
+    data-label. At the first time, the English text is stored there. */
+function translatePage() {
+  document.documentElement.lang = LANGUAGES[language].lang;
+  document.title = translate('Hare and Lynx');
+  for (const element of document.querySelectorAll('[data-text]')) {
+    if (element.dataset.text === '') {
+      element.dataset.text = element.textContent.trim().replace(/\s+/g, ' ');
+    }
+    element.textContent = translate(element.dataset.text);
+  }
+  for (const element of document.querySelectorAll('[data-label]')) {
+    if (element.dataset.label === '') {
+      element.dataset.label = element.getAttribute('aria-label').replace(/\s+/g, ' ');
+    }
+    element.setAttribute('aria-label', translate(element.dataset.label));
+  }
+  for (const link of document.querySelectorAll('[data-folder]')) {        // about/de.html, ...
+    link.href = link.dataset.folder + '/' + language + '.html';
+  }
+}
+
+/** The first language from the browser settings that exists here. */
+function preferredLanguage() {
+  for (const wish of navigator.languages) {
+    const code = wish.toLowerCase().split('-')[0];
+    if (code in LANGUAGES) {
+      return code;
+    }
+  }
+  return FALLBACK_LANGUAGE;
+}
+
+/** Shows the page in the language with this code (de, en, es, fr, zh). */
+function chooseLanguage(code) {
+  language = code;
+  document.getElementById('language').value = code;
+  translatePage();
+}
+
+// valley.js listens as well and renews all texts with numbers
+document.getElementById('language').addEventListener('change', (event) => {
+  chooseLanguage(event.target.value);
+});
+chooseLanguage(preferredLanguage());

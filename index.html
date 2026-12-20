@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hare and Lynx</title>
+  <meta name="description" content="Interactive valley with snowshoe hares and Canada lynxes.">
+  <link rel="stylesheet" href="base.css">
+</head>
+
+<!-- Texts with data-text and labels with data-label are translated, see translations.js.
+     All other texts are written by valley.js. -->
+<body class="simulation">
+
+  <canvas id="view" role="img" data-label
+    aria-label="3D view of the valley. Drag to turn it, use two fingers to zoom."></canvas>
+
+  <header>
+    <h1 data-text>Hare and Lynx</h1>
+    <p id="date" data-text>The valley is being built …</p>
+    <div class="counts">
+      <div class="count">
+        <span><i class="dot hare"></i><span data-text>Hares</span></span>
+        <b id="hare_count">–</b>
+        <span id="hare_details"></span>
+      </div>
+      <div class="count">
+        <span><i class="dot lynx"></i><span data-text>Lynxes</span></span>
+        <b id="lynx_count">–</b>
+        <span id="lynx_details"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Appears when a species has died out -->
+  <div id="message" role="status" hidden>
+    <p id="message_text"></p>
+    <button id="message_restart" type="button" data-text>Restart</button>
+  </div>
+
+  <section id="curves" aria-label="Measured curves" data-label hidden>
+    <div class="buttons">
+      <div class="group">
+        <button id="time_course" type="button" aria-pressed="true" data-text>
+          Time course
+        </button>
+        <button id="phase_diagram" type="button" aria-pressed="false" data-text>
+          Phase diagram
+        </button>
+      </div>
+      <button id="copy" type="button"></button>
+    </div>
+    <p id="reading"></p>
+    <canvas id="chart" role="img" data-label
+      aria-label="Measured numbers of hares and lynxes"></canvas>
+  </section>
+
+  <div id="bottom">
+    <nav id="toolbar" aria-label="Controls" data-label>
+      <div class="group" role="group" aria-label="Playback" data-label>
+        <button id="play" class="symbol" type="button" aria-label="Start" data-label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 7 4 V 20 L 20 12 Z" /></svg>
+        </button>
+        <button id="pause" class="symbol" type="button" aria-label="Pause" data-label>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M 6 4 H 10 V 20 H 6 Z M 14 4 H 18 V 20 H 14 Z" />
+          </svg>
+        </button>
+      </div>
+      <button id="reset" class="symbol" type="button" aria-label="Reset everything" data-label>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="arrow" d="M 19 13 A 7 7 0 1 1 12 6" />
+          <path d="M 11 1.5 V 10.5 L 17 6 Z" />
+        </svg>
+      </button>
+      <div id="speeds" class="group" role="group" aria-label="Speed" data-label></div>
+      <button id="toggle_curves" type="button" aria-pressed="false"></button>
+      <button id="toggle_settings" type="button" aria-pressed="false" data-text>Settings</button>
+      <select id="language" aria-label="Language" data-label autocomplete="off">
+        <option value="de" lang="de">Deutsch</option>
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="zh" lang="zh-Hans">中文</option>
+      </select>
+    </nav>
+
+    <!-- data-folder: one page per language, the tutorial is used next to the simulation.
+         Legal notice and privacy policy themselves stay German. -->
+    <footer>
+      <span class="owner">&copy; 2026 A. Untergasser &middot;</span>
+      <a href="about/en.html" data-folder="about" data-text>Background</a>
+      &middot;
+      <a href="tutorial/en.html" data-folder="tutorial" target="_blank" data-text>Tutorial</a>
+      &middot; <a href="legal/impressum.html" data-text>Legal notice</a>
+      &middot; <a href="legal/privacy.html" data-text>Privacy</a>
+    </footer>
+  </div>
+
+  <aside id="settings" aria-label="Settings" data-label hidden>
+    <div id="sliders"></div>
+    <div class="buttons">
+      <button id="restart" type="button" data-text>Restart</button>
+      <button id="other_run" type="button" data-text>Another random run</button>
+      <button id="defaults" type="button" data-text>Default values</button>
+    </div>
+
+    <h2 data-text>Device test</h2>
+    <p>
+      <span data-text>
+        Measures how many animals this device shows smoothly. Takes about 15 seconds.
+      </span>
+      <span data-text>On an iPad, switch off Low Power Mode first.</span>
+    </p>
+    <div class="buttons">
+      <button id="start_test" type="button" data-text>Start the test</button>
+    </div>
+    <p id="test_text" role="status"></p>
+    <table id="test_results" hidden></table>
+  </aside>
+
+  <!-- The first button gets the focus: the safe answer. Escape cancels as well. -->
+  <dialog id="confirm" aria-labelledby="confirm_question" aria-describedby="confirm_text">
+    <h2 id="confirm_question" data-text>Reset everything?</h2>
+    <p id="confirm_text" data-text>Animals, curves and settings return to the start.</p>
+    <form method="dialog" class="buttons">
+      <button value="cancel" data-text>Cancel</button>
+      <button value="reset" class="primary" data-text>Reset</button>
+    </form>
+  </dialog>
+
+  <!-- Ordinary scripts, no modules: under file:// (double-click) browsers load no modules -->
+  <script src="translations.js"></script>
+  <script src="three.js"></script>
+  <script src="model.js"></script>
+  <script src="animals.js"></script>
+  <script src="valley.js"></script>
+
+</body>
+</html>

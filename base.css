@@ -1,0 +1,732 @@
+/* ==================================================================
+   Shared look of all pages
+   ================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  color: #212529;
+  font: 16px/1.5 Arial, Helvetica, "Liberation Sans", sans-serif;
+}
+
+
+/* ==================================================================
+   Simulation (index.html): the valley fills the window, everything
+   else lies on top of it.
+   No light-dark(): older iPads do not know it.
+   ================================================================== */
+.simulation {
+  color-scheme: light;
+  --surface: #ffffff;             /* behind texts and buttons */
+  --text: #16211c;
+  --muted: #53625a;               /* less important texts */
+  --line: #d5ddd8;
+  --accent: #1f5a45;              /* pressed buttons, phase diagram */
+  --on-accent: #ffffff;
+  --hare: #257de0;
+  --lynx: #f47230;
+  --bottom-height: 100px;         /* toolbar and footer, set by valley.js */
+
+  height: 100vh;
+  padding: 0;
+  overflow: hidden;
+  background: #b9d3dc;            /* like the sky in valley.js */
+  color: var(--text);
+  font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI", Ubuntu, Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .simulation {
+    color-scheme: dark;
+    --surface: #17211d;
+    --text: #eef3ef;
+    --muted: #a9b8b0;
+    --line: #34433c;
+    --accent: #7cc4a5;
+    --on-accent: #0f1a15;
+    --hare: #338ced;
+    --lynx: #e76624;
+  }
+}
+
+.simulation * {
+  min-width: 0;
+}
+
+.simulation [hidden] {
+  display: none !important;
+}
+
+.simulation :focus-visible {
+  outline: 3px solid var(--lynx);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .simulation *,
+  .simulation *::before,
+  .simulation *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ----- Buttons and lists ----- */
+.simulation button,
+.simulation input,
+.simulation select {
+  color: inherit;
+  font: inherit;
+}
+
+.simulation button,
+.simulation select {
+  min-height: 44px;               /* large enough for fingers */
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.simulation button[aria-pressed="true"],
+.simulation button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Buttons with a symbol instead of a text */
+.simulation .symbol {
+  width: 46px;
+  padding: 0;
+}
+
+.symbol svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  fill: currentColor;
+}
+
+.symbol .arrow {                  /* circular arrow for resetting */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons that belong together, without a gap */
+.group {
+  display: flex;
+}
+
+.group button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.group button:first-child {
+  margin-left: 0;
+  border-radius: 8px 0 0 8px;
+}
+
+.group button:last-child {
+  border-radius: 0 8px 8px 0;
+}
+
+
+/* ----- The valley, and above it title, numbers, message and dialog ----- */
+#view {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.simulation header {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--surface);
+  pointer-events: none;
+}
+
+.simulation h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+#date {
+  margin: 2px 0 8px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.counts {
+  display: flex;
+  gap: 20px;
+}
+
+.count {
+  min-width: 140px;
+}
+
+.count b {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.count span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.dot.hare {
+  background: var(--hare);
+}
+
+.dot.lynx {
+  background: var(--lynx);
+}
+
+#message {
+  position: fixed;
+  top: 38%;
+  left: 50%;
+  max-width: min(420px, 90vw);
+  padding: 16px 20px;
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+#message p {
+  margin: 0 0 12px;
+}
+
+#confirm {
+  max-width: min(440px, 90vw);
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+}
+
+#confirm::backdrop {
+  background: rgba(22, 33, 28, 0.45);
+}
+
+#confirm h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+#confirm p {
+  margin: 0 0 16px;
+}
+
+#confirm .buttons {
+  justify-content: center;
+}
+
+
+/* ----- Toolbar, footer and curves at the bottom ----- */
+#bottom {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;           /* between the buttons, the valley can be dragged */
+}
+
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 16px 10px;
+}
+
+#toolbar > *,
+.simulation footer {
+  pointer-events: auto;
+}
+
+.simulation footer {
+  padding: 4px 16px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.simulation footer a {
+  color: inherit;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.simulation footer a:hover,
+.simulation footer a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+#curves {
+  position: fixed;
+  bottom: var(--bottom-height);
+  left: 16px;
+  width: min(620px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+#reading {
+  min-height: 21px;
+  margin: 6px 0 2px;
+  color: var(--muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#chart {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 32vh, 260px);
+  touch-action: none;
+}
+
+/* Phones: two rows of buttons and one line of links, so that the curves do not touch the title */
+@media (max-width: 480px) {
+  #toolbar button,
+  #toolbar select {
+    padding: 0 9px;
+    font-size: 15px;
+  }
+
+  #toolbar .symbol {
+    width: 42px;
+    padding: 0;
+  }
+
+  .simulation footer {
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .simulation footer .owner {
+    display: none;
+  }
+
+  #chart {
+    height: clamp(170px, 27vh, 260px);
+  }
+}
+
+
+/* ----- Settings on the right ----- */
+#settings {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  bottom: var(--bottom-height);
+  width: min(340px, calc(100vw - 32px));
+  padding: 14px 16px;
+  overflow-y: auto;
+  border-radius: 10px;
+  background: var(--surface);
+  -webkit-overflow-scrolling: touch;
+}
+
+#settings h2 {
+  margin: 18px 0 4px;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+#settings h2:first-child {
+  margin-top: 0;
+}
+
+#settings p,
+#settings small {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#settings .buttons {
+  margin: 10px 0 4px;
+}
+
+.slider {
+  padding: 6px 0;
+}
+
+.slider label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.slider output {
+  flex-shrink: 0;                 /* a long name gets two lines instead */
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.slider input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#test_results {
+  width: 100%;
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+#test_results th,
+#test_results td {
+  padding: 4px 0;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+  text-align: right;
+}
+
+#test_results th {
+  color: var(--muted);
+}
+
+#test_results :first-child {
+  text-align: left;
+}
+
+
+/* ==================================================================
+   Background page, tutorial, legal notice and privacy policy
+   ================================================================== */
+.text {
+  background: #ffffff;
+}
+
+.text main {
+  max-width: 820px;
+  margin: 16px auto;
+  padding: 16px 20px;
+  border: 1px solid #484848;
+}
+
+.text h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.text h2 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.text p,
+.text ul,
+.text ol {
+  margin: 0 0 12px;
+}
+
+.text li {
+  margin-bottom: 6px;
+}
+
+.text address {
+  font-style: normal;
+}
+
+.text a {
+  color: #1f5a45;
+}
+
+.text footer {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid #484848;
+}
+
+/* Language links at the top of the page */
+.text .languages {
+  margin: 0 0 12px;
+  text-align: right;
+  font-size: 14px;
+}
+
+.text .languages a {
+  margin-left: 10px;
+}
+
+.text .languages a[aria-current="page"] {
+  color: #212529;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.text table {
+  width: 100%;
+  margin: 0 0 14px;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.text th,
+.text td {
+  padding: 5px 8px;
+  border: 1px solid #c5d1ca;
+  text-align: left;
+  vertical-align: top;
+}
+
+.text th {
+  background: #edf2ef;
+}
+
+/* Phones: a wide table scrolls within itself, so that the page stays in place */
+@media (max-width: 619px) {
+  .text table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* An equation of the model */
+.text .equation {
+  padding: 8px 12px;
+  background: #edf2ef;
+  font-size: 18px;
+  text-align: center;
+}
+
+
+/* ==================================================================
+   Tutorial (tutorial/*.html): experiments, tasks, tables and figures
+   ================================================================== */
+.tutorial h2 {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 2px solid #d5ddd8;
+}
+
+.tutorial h3 {
+  margin: 28px 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.tutorial h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+/* Mark for the advanced course */
+.tutorial .level {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #1f5a45;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.tutorial .contents {
+  margin: 20px 0;
+  padding: 12px 16px;
+  background: #edf2ef;
+}
+
+.tutorial .contents ul {
+  margin: 0 0 8px;
+  padding-left: 0;
+  list-style: none;
+}
+
+.tutorial .contents li {
+  margin-bottom: 2px;
+}
+
+.tutorial .contents p {
+  margin: 0;
+  font-weight: bold;
+}
+
+.tutorial .experiment,
+.tutorial .task {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 5px solid #1f5a45;
+  background: #f1f7f4;
+}
+
+.tutorial .task {
+  border-left-color: #c4500f;
+  background: #fdf6ef;
+}
+
+.tutorial .questions {
+  list-style-type: lower-alpha;
+}
+
+.tutorial details {
+  padding-top: 8px;
+  border-top: 1px solid #c5d1ca;
+}
+
+.tutorial summary {
+  color: #1f5a45;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tutorial details[open] > summary {
+  margin-bottom: 8px;
+}
+
+.tutorial details > :last-child {
+  margin-bottom: 4px;
+}
+
+/* The sentence to remember */
+.tutorial .key {
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: #fdeab8;
+}
+
+.tutorial figure {
+  margin: 16px 0;
+}
+
+.tutorial figure svg {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.tutorial figcaption {
+  margin-top: 6px;
+  color: #53625a;
+  font-size: 14px;
+}
+
+
+/* ----- Diagrams ----- */
+.tutorial svg text {
+  fill: #212529;
+  font-size: 15px;
+}
+
+.tutorial svg .letter {
+  font-weight: bold;
+}
+
+.tutorial svg .axis {
+  fill: none;
+  stroke: #3a4750;
+  stroke-width: 1.5;
+}
+
+.tutorial svg .grid {
+  fill: none;
+  stroke: #d5ddd8;
+  stroke-width: 1;
+}
+
+.tutorial svg .curve {
+  fill: none;
+  stroke: #1f5a45;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.tutorial svg .hares {
+  stroke: #257de0;
+}
+
+.tutorial svg .lynxes {
+  stroke: #e0590f;
+}
+
+.tutorial svg .compared {         /* the second run in a diagram */
+  stroke-dasharray: 7 5;
+}
+
+.tutorial svg .box {
+  fill: #ffffff;
+  stroke: #3a4750;
+  stroke-width: 1.5;
+}
+
+
+/* ==================================================================
+   Print
+   ================================================================== */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  .tutorial .experiment,
+  .tutorial .task,
+  .tutorial figure,
+  .tutorial tr {
+    break-inside: avoid;
+  }
+
+  .tutorial h3,
+  .tutorial h4 {
+    break-after: avoid;
+  }
+}

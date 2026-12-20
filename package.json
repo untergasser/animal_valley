@@ -1,0 +1,18 @@
+{
+  "name": "animal-valley",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Predator and prey with snowshoe hares and Canada lynxes, for biology lessons",
+  "scripts": {
+    "start": "node tools/server.js",
+    "start:wlan": "node tools/server.js --wlan",
+    "test": "node tools/test_model.js",
+    "stability": "node tools/stability.js",
+    "period": "node tools/period.js",
+    "speed": "node tools/speed.js",
+    "build:three": "node tools/build_three.js"
+  },
+  "devDependencies": {
+    "three": "0.187.0"
+  }
+}

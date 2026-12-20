@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fundamentos - Liebre y lince</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Idioma">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es" aria-current="page">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Depredador y presa</h1>
+
+    <h2>La liebre americana y el lince canadiense</h2>
+    <p>
+      En los bosques de coníferas de Canadá y Alaska vive la <strong>liebre americana</strong>
+      (<i lang="la">Lepus americanus</i>). En verano come pastos y hierbas; en invierno, ramas finas
+      y corteza. Su enemigo más importante es el <strong>lince canadiense</strong>
+      (<i lang="la">Lynx canadensis</i>), que vive sobre todo de ella. Cuando las liebres escasean,
+      muchos linces mueren de hambre y casi ninguna de sus crías sobrevive.
+    </p>
+    <p>
+      El número de liebres sube y baja con un ritmo de 9 a 11 años. El número de linces lo sigue uno
+      o dos años más tarde. Se conoció gracias a los libros de la Compañía de la Bahía de Hudson,
+      que durante mucho tiempo comerció con pieles en Canadá. Las diferencias son grandes: en un
+      kilómetro cuadrado puede haber 12 liebres o 2300. En el caso de los linces son de 2 a 45 en
+      100 kilómetros cuadrados.
+    </p>
+
+    <h2>Cómo crecen las poblaciones</h2>
+    <p>
+      Todos los animales de una especie que viven en una zona forman una <strong>población</strong>.
+      Si tiene suficiente alimento y espacio, crece cada vez más deprisa: el doble de animales tiene
+      el doble de crías. Eso se llama <strong>crecimiento exponencial</strong>.
+    </p>
+    <p>
+      A la larga no hay alimento suficiente para ello. Cuantos más animales hay, más compiten entre
+      sí, y el crecimiento se frena. Termina en el número que el hábitat puede alimentar de forma
+      duradera, la <strong>capacidad de carga</strong> K. Eso se llama <strong>crecimiento
+      logístico</strong>. Las poblaciones reales a menudo oscilan alrededor de ese número.
+    </p>
+
+    <h2>El modelo de Lotka y Volterra</h2>
+    <p>
+      Durante la Primera Guerra Mundial se pescó mucho menos en el mar Adriático. El biólogo Umberto
+      D’Ancona observó que en esos años aumentó la proporción de peces depredadores en las capturas.
+      El matemático Vito Volterra buscó una explicación y en 1926 describió al depredador y a la
+      presa con dos ecuaciones. Alfred J. Lotka ya había usado las mismas ecuaciones en 1925.
+    </p>
+    <p class="equation">dN/dt = r · N − a · N · P</p>
+    <p class="equation">dP/dt = b · N · P − m · P</p>
+    <ul>
+      <li>
+        N es el número de presas y P el de depredadores. dN/dt y dP/dt indican con qué rapidez
+        cambian los números.
+      </li>
+      <li>r · N: sin depredadores, la presa crece de forma exponencial.</li>
+      <li>
+        a · N · P: cuantas más presas y más depredadores hay, más a menudo se encuentran y más
+        presas son devoradas.
+      </li>
+      <li>b · N · P: las presas devoradas se convierten en nuevos depredadores.</li>
+      <li>m · P: sin presas, los depredadores se van extinguiendo.</li>
+    </ul>
+    <p>
+      El modelo supone que la presa siempre encuentra suficiente alimento, que los depredadores
+      viven solo de esa presa y nunca se sacian, y que el entorno no cambia. En la naturaleza nada
+      de eso se cumple exactamente. Aun así, el modelo explica por qué suben y bajan los números de
+      depredadores y presas.
+    </p>
+
+    <h2>Las leyes de Volterra</h2>
+    <p>De las ecuaciones se deducen tres leyes:</p>
+    <ol>
+      <li>
+        <strong>Oscilación periódica:</strong> Los números de depredadores y presas suben y bajan
+        con regularidad, los del depredador con retraso.
+      </li>
+      <li>
+        <strong>Medias constantes:</strong> Promediados durante mucho tiempo, ambos números se
+        mantienen iguales. No importa con cuántos animales se empiece.
+      </li>
+      <li>
+        <strong>Alteración de las medias:</strong> Si ambas especies se reducen en la misma
+        proporción, la presa aumenta en promedio y el depredador disminuye.
+      </li>
+    </ol>
+    <p>
+      La tercera ley explica también la observación de D’Ancona: la pesca reduce a depredadores y
+      presas. Si se pesca menos, el efecto se invierte y los peces depredadores aumentan. Del mismo
+      modo, los venenos contra las plagas pueden causar lo contrario si matan también a los enemigos
+      de estas.
+    </p>
+
+    <h2>En la naturaleza es más complicado</h2>
+    <p>
+      La liebre y el lince son el ejemplo clásico del modelo. Pero un análisis preciso de las series
+      de datos muestra que el lince depende sobre todo de la liebre, mientras que la liebre depende
+      de su alimento y de muchos depredadores a la vez, entre ellos zorros, coyotes, búhos y aves
+      rapaces.
+    </p>
+    <p>
+      Lo confirma un experimento que duró ocho años en el Yukón. En áreas de un kilómetro cuadrado
+      se impidió la entrada a los mamíferos depredadores, como el lince, o se dio alimento
+      adicional. Sin esos depredadores vivían allí el doble de liebres que en las áreas sin cambios;
+      con más alimento, el triple; y con ambas cosas, once veces más.
+    </p>
+    <p>
+      También cambia la reproducción: según la fase, una hembra de liebre tiene en promedio de 6,9 a
+      18,9 crías al año.
+    </p>
+
+    <h2>El valle</h2>
+    <p>
+      El valle de la simulación es inventado. El suelo es verde donde hay muchas plantas y pardo
+      amarillento donde las liebres se las han comido. En cada arbusto puede esconderse una liebre.
+      Las crías son pequeñas y tienen la cabeza y los ojos grandes; las hembras preñadas son más
+      redondas. Los animales muertos por inanición yacen de lado y son grises.
+    </p>
+    <p>
+      La simulación funciona desde el principio. «Pausa» la detiene; un segundo clic en ese botón o
+      «Iniciar» hace que continúe. El botón con la flecha circular pregunta primero y luego devuelve
+      todo al inicio, también los controles deslizantes. «Reiniciar», en los ajustes, también
+      empieza de nuevo, pero conserva los ajustes.
+    </p>
+    <p>
+      Al principio las curvas están ocultas. «Evolución» muestra los números en función del tiempo;
+      «Diagrama de fases», los linces en función de las liebres. «Copiar mediciones» pone todos los
+      valores en el portapapeles, por ejemplo para una hoja de cálculo.
+    </p>
+
+    <h2>Cómo calcula la simulación</h2>
+    <ul>
+      <li>
+        No utiliza las ecuaciones de Lotka y Volterra. Cada animal tiene su propio lugar, su edad y
+        su energía, y las curvas se obtienen contando. Las subidas y bajadas no están programadas.
+      </li>
+      <li>
+        Un paso es un día. El valle mide 70 × 70 casillas. En cada casilla las plantas vuelven a
+        crecer de forma logística.
+      </li>
+      <li>
+        Una liebre camina al azar y come lo que crece en su casilla. Cuanto más hay, más energía
+        obtiene. En un arbusto ningún lince la encuentra. Si está saciada, allí apenas se mueve.
+      </li>
+      <li>
+        Un lince también camina al azar. Si hay cerca una liebre sin escondite, la atrapa con una
+        probabilidad del 4,5&nbsp;% al día. Los linces saciados no cazan. Los hambrientos cubren el
+        75&nbsp;% de su necesidad con otras presas, por ejemplo, ardillas.
+      </li>
+      <li>
+        Una hembra queda preñada si tiene suficiente energía y hay cerca un macho adulto. La
+        gestación dura 37 días en las liebres y 63 en los linces. Una camada tiene 3 lebratos o,
+        como máximo, 2,4 cachorros de lince en promedio; cuanto más hambre tiene la madre, menos
+        son.
+      </li>
+      <li>
+        Los animales mueren cuando se les acaba la energía, cuando son devorados, por azar por otras
+        causas o porque son demasiado viejos.
+      </li>
+      <li>
+        El azar procede de una regla de cálculo. Por eso la simulación transcurre igual después de
+        cada restablecimiento. «Otra serie al azar» cambia eso.
+      </li>
+    </ul>
+
+    <h2>Simplificaciones</h2>
+    <ul>
+      <li>
+        Hay demasiados linces: en promedio, uno por cada ocho liebres aproximadamente. En la
+        naturaleza hay de cientos a miles de liebres por cada lince. Los linces de la simulación
+        representan a todos los depredadores juntos y, a cambio, comen poco: una liebre les basta
+        para un mes. Un lince real necesita una cada dos días, más o menos.
+      </li>
+      <li>
+        Los linces siguen a las liebres unos cuatro años más tarde; en la naturaleza son uno o dos.
+      </li>
+      <li>
+        Los ajustes se eligieron de modo que el ritmo dure unos diez años. Por tanto, no demuestra
+        nada. De la naturaleza solo proceden la duración de la gestación y, aproximadamente, el
+        número de crías y de camadas.
+      </li>
+      <li>
+        No hay estaciones del año. En la naturaleza, las liebres solo tienen crías en la mitad
+        cálida del año, y en invierno su pelaje se vuelve blanco.
+      </li>
+      <li>
+        Las crías viven solas desde el primer día, y los linces jóvenes cazan enseguida. En la
+        naturaleza, las liebres maman unas cuatro semanas, y los linces jóvenes se quedan de nueve a
+        diez meses con su madre.
+      </li>
+      <li>
+        El valle está cerrado. Solo llegan animales de fuera si se sube el control «Inmigrantes por
+        el paso de montaña».
+      </li>
+      <li>
+        Todos los animales empiezan al mismo tiempo. Por eso los números saltan en los primeros dos
+        o tres años.
+      </li>
+      <li>
+        En comparación con el valle, los animales están dibujados demasiado grandes para que se
+        vean.
+      </li>
+    </ul>
+
+    <h2>Fuentes</h2>
+    <ul>
+      <li>
+        OpenStax: Biology 2e (en inglés).
+        <a href="https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth">45.3</a>
+        crecimiento exponencial y logístico,
+        <a href="https://openstax.org/books/biology-2e/pages/45-6-community-ecology">45.6</a>
+        depredador y presa, lince y liebre americana
+      </li>
+      <li>
+        N. C. Stenseth et al. (1997): Population regulation in snowshoe hare and Canadian lynx. PNAS
+        94, 5147–5152 (en inglés). Ritmo de 9 a 11 años, influencia del alimento y de los
+        depredadores. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC24646">PMC24646</a>
+      </li>
+      <li>
+        C. J. Krebs et al. (1995): Impact of Food and Predation on the Snowshoe Hare Cycle. Science
+        269, 1112–1115 (en inglés). Experimento en el Yukón.
+        <a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
+      </li>
+      <li>
+        C. I. Stefan, C. J. Krebs (2001): Reproductive changes in a cyclic population of snowshoe
+        hares. Canadian Journal of Zoology 79, 2101–2108 (en inglés). Camadas y crías al año.
+        <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
+      </li>
+      <li>
+        US Forest Service, Fire Effects Information System (en inglés):
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
+        canadensis</a>, gestación, camadas, densidad, cría;
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/leam/all.html">Lepus
+        americanus</a>, gestación, camadas, lactancia
+      </li>
+      <li>
+        Wikipedia (en inglés): <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>,
+        cuántas liebres necesita y densidad de las liebres;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, alimento, pelaje y
+        enemigos
+      </li>
+      <li>
+        V. Volterra (1926): Fluctuations in the Abundance of a Species considered Mathematically.
+        Nature 118, 558–560 (en inglés).
+        <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a>
+      </li>
+      <li>
+        Wikipedia:
+        <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
+        equations</a> (en inglés), ecuaciones, supuestos e historia;
+        <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (en
+        alemán), las tres leyes y el control de plagas
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulación</a>
+      &middot; <a href="../tutorial/es.html">Tutorial</a>
+      &middot; <a href="../legal/impressum.html">Aviso legal</a>
+      &middot; <a href="../legal/privacy.html">Privacidad</a>
+    </footer>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background - Hare and Lynx</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Language">
+      <a href="de.html" lang="de">DE</a>
+      <a href="en.html" lang="en" aria-current="page">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Predator and prey</h1>
+
+    <h2>Snowshoe hare and Canada lynx</h2>
+    <p>
+      The <strong>snowshoe hare</strong> (<i lang="la">Lepus americanus</i>) lives in the conifer
+      forests of Canada and Alaska. In summer it eats grasses and herbs, in winter twigs and bark.
+      Its most important enemy is the <strong>Canada lynx</strong> (<i lang="la">Lynx
+      canadensis</i>), which lives mainly on hares. When hares become scarce, many lynxes starve,
+      and hardly any of their young survive.
+    </p>
+    <p>
+      The number of hares goes up and down in a rhythm of 9 to 11 years. The number of lynxes
+      follows one to two years later. This became known through the books of the Hudson’s Bay
+      Company, which traded in furs in Canada for a long time. The differences are large: there can
+      be 12 hares on one square kilometre, or 2,300. For lynxes it is 2 to 45 on 100 square
+      kilometres.
+    </p>
+
+    <h2>How populations grow</h2>
+    <p>
+      All animals of one species that live in an area form a <strong>population</strong>. If it has
+      enough food and space, it grows faster and faster: twice as many animals have twice as many
+      young. This is called <strong>exponential growth</strong>.
+    </p>
+    <p>
+      In the long run there is not enough food for that. The more animals there are, the more they
+      compete with each other, and the growth slows down. It ends at the number that the habitat can
+      feed in the long run, the <strong>carrying capacity</strong> K. This is called
+      <strong>logistic growth</strong>. Real populations often go up and down around this number.
+    </p>
+
+    <h2>The model of Lotka and Volterra</h2>
+    <p>
+      During the First World War there was much less fishing in the Adriatic Sea. The biologist
+      Umberto D’Ancona found that in these years the share of predatory fish in the catches rose.
+      The mathematician Vito Volterra looked for an explanation and described predator and prey with
+      two equations in 1926. Alfred J. Lotka had already used the same equations in 1925.
+    </p>
+    <p class="equation">dN/dt = r · N − a · N · P</p>
+    <p class="equation">dP/dt = b · N · P − m · P</p>
+    <ul>
+      <li>
+        N is the number of prey animals, P that of predators. dN/dt and dP/dt say how fast the
+        numbers change.
+      </li>
+      <li>r · N: without predators, the prey grows exponentially.</li>
+      <li>
+        a · N · P: the more prey and the more predators there are, the more often they meet, and the
+        more prey is eaten.
+      </li>
+      <li>b · N · P: prey that was eaten turns into new predators.</li>
+      <li>m · P: without prey, the predators gradually die out.</li>
+    </ul>
+    <p>
+      The model assumes that the prey always finds enough food, that the predators live only on this
+      prey and are never full, and that the environment does not change. In nature none of this is
+      exactly true. Still, the model explains why the numbers of predators and prey go up and down.
+    </p>
+
+    <h2>Volterra’s laws</h2>
+    <p>Three laws follow from the equations:</p>
+    <ol>
+      <li>
+        <strong>Periodic cycles:</strong> The numbers of predators and prey go up and down
+        regularly, those of the predator with a delay.
+      </li>
+      <li>
+        <strong>Constant means:</strong> Averaged over a long time, both numbers stay the same. It
+        does not matter how many animals there are at the start.
+      </li>
+      <li>
+        <strong>Disturbed means:</strong> If both species are reduced in the same proportion, the
+        prey increases on average and the predator decreases.
+      </li>
+    </ol>
+    <p>
+      The third law also explains what D’Ancona observed: fishing reduces predators and prey. With
+      less fishing the effect is reversed, and the predatory fish increase. In the same way, poisons
+      against pests can do the opposite of what they should if they also kill the enemies of the
+      pests.
+    </p>
+
+    <h2>Nature is more complicated</h2>
+    <p>
+      Hare and lynx are the standard example for the model. But a closer look at the numbers shows:
+      the lynx depends mainly on the hare, while the hare depends on its food and on many predators
+      at the same time, among them foxes, coyotes, owls and birds of prey.
+    </p>
+    <p>
+      An experiment that ran for eight years in the Yukon confirms this. On areas of one square
+      kilometre, predatory mammals such as the lynx were kept out, or extra food was given. Without
+      these predators there were twice as many hares as on unchanged areas, with more food three
+      times as many, and with both eleven times as many.
+    </p>
+    <p>
+      Reproduction changes as well: depending on the phase, a female hare has 6.9 to 18.9 young per
+      year on average.
+    </p>
+
+    <h2>The valley</h2>
+    <p>
+      The valley of the simulation is invented. The ground is green where many plants stand, and
+      yellowish brown where the hares have eaten them. One hare can hide in every bush. Young
+      animals are small and have a large head and large eyes, pregnant females are rounder. Starved
+      animals lie on their side and are grey.
+    </p>
+    <p>
+      The simulation runs from the beginning. “Pause” halts it; a second click on it or “Start” lets
+      it go on. The button with the circular arrow asks first and then returns everything to the
+      start, also the sliders. “Restart” in the settings begins again as well, but keeps the
+      settings.
+    </p>
+    <p>
+      The curves are hidden at first. “Time course” shows the numbers against time, “Phase diagram”
+      the lynxes against the hares. “Copy the readings” puts all values on the clipboard, for
+      example for a spreadsheet.
+    </p>
+
+    <h2>How the simulation calculates</h2>
+    <ul>
+      <li>
+        It does not use the equations of Lotka and Volterra. Every animal has its own place, age and
+        energy, and the curves are counted. The ups and downs are not built in.
+      </li>
+      <li>
+        One step is one day. The valley is 70 × 70 squares large. In every square the plants grow
+        again logistically.
+      </li>
+      <li>
+        A hare walks around at random and eats what grows on its square. The more there is, the more
+        energy it gains. In a bush no lynx finds it. If it is full, it hardly moves there.
+      </li>
+      <li>
+        A lynx walks around at random, too. If a hare without a hiding place is close, the lynx
+        catches it with a probability of 4.5% per day. Lynxes that are full do not hunt. Hungry ones
+        get 75% of what they need from other prey, for example squirrels.
+      </li>
+      <li>
+        A female becomes pregnant if it has enough energy and a grown-up male is close. The
+        pregnancy lasts 37 days for hares and 63 days for lynxes. A litter has 3 young hares, or at
+        most 2.4 young lynxes on average; the hungrier the mother is, the fewer there are.
+      </li>
+      <li>
+        Animals die when their energy is used up, when they are eaten, by chance for other reasons,
+        or because they are too old.
+      </li>
+      <li>
+        Chance comes from a calculation rule. That is why the simulation runs the same way after
+        every reset. “Another random run” changes this.
+      </li>
+    </ul>
+
+    <h2>Simplifications</h2>
+    <ul>
+      <li>
+        There are far too many lynxes: on average one for about eight hares. In nature there are
+        hundreds to thousands of hares for one lynx. The lynxes of the simulation stand for all
+        predators together, and in return they eat little: one hare is enough for a month. A real
+        lynx needs one about every two days.
+      </li>
+      <li>The lynxes follow the hares about four years later, in nature it is one to two.</li>
+      <li>
+        The settings were chosen so that the rhythm lasts about ten years. So it proves nothing.
+        Only the length of the pregnancies and roughly the numbers of young and of litters are taken
+        from nature.
+      </li>
+      <li>
+        There are no seasons. In nature, hares have young only in the warm half of the year, and in
+        winter their fur turns white.
+      </li>
+      <li>
+        Young animals live on their own from the first day, and young lynxes hunt at once. In
+        nature, hares are suckled for about four weeks, and young lynxes stay with their mother for
+        nine to ten months.
+      </li>
+      <li>
+        The valley is closed. Animals from outside only come in if the slider “Immigrants over the
+        pass” is turned up.
+      </li>
+      <li>
+        All animals start at the same time. That is why the numbers jump in the first two to three
+        years.
+      </li>
+      <li>
+        Compared with the valley, the animals are drawn much too large, so that you can see them.
+      </li>
+    </ul>
+
+    <h2>Sources</h2>
+    <ul>
+      <li>
+        OpenStax: Biology 2e.
+        <a href="https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth">45.3</a>
+        exponential and logistic growth,
+        <a href="https://openstax.org/books/biology-2e/pages/45-6-community-ecology">45.6</a>
+        predator and prey, lynx and snowshoe hare
+      </li>
+      <li>
+        N. C. Stenseth et al. (1997): Population regulation in snowshoe hare and Canadian lynx. PNAS
+        94, 5147–5152. Rhythm of 9 to 11 years, influence of food and predators.
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC24646">PMC24646</a>
+      </li>
+      <li>
+        C. J. Krebs et al. (1995): Impact of Food and Predation on the Snowshoe Hare Cycle. Science
+        269, 1112–1115. Experiment in the Yukon.
+        <a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
+      </li>
+      <li>
+        C. I. Stefan, C. J. Krebs (2001): Reproductive changes in a cyclic population of snowshoe
+        hares. Canadian Journal of Zoology 79, 2101–2108. Litters and young per year.
+        <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
+      </li>
+      <li>
+        US Forest Service, Fire Effects Information System:
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
+        canadensis</a>, pregnancy, litters, density, rearing;
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/leam/all.html">Lepus
+        americanus</a>, pregnancy, litters, suckling
+      </li>
+      <li>
+        Wikipedia: <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>, how many
+        hares it needs and density of the hares;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, food, fur and
+        enemies
+      </li>
+      <li>
+        V. Volterra (1926): Fluctuations in the Abundance of a Species considered Mathematically.
+        Nature 118, 558–560. <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a>
+      </li>
+      <li>
+        Wikipedia:
+        <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
+        equations</a>, equations, assumptions and history;
+        <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a> (in
+        German), the three laws and pest control
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../tutorial/en.html">Tutorial</a>
+      &middot; <a href="../legal/impressum.html">Legal notice</a>
+      &middot; <a href="../legal/privacy.html">Privacy</a>
+    </footer>
+
+  </main>
+</body>
+</html>

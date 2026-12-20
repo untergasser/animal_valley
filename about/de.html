@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hintergrund - Hase und Luchs</title>
+  <link rel="stylesheet" href="../base.css">
+</head>
+
+<body class="text">
+  <main>
+
+    <nav class="languages" aria-label="Sprache">
+      <a href="de.html" lang="de" aria-current="page">DE</a>
+      <a href="en.html" lang="en">EN</a>
+      <a href="es.html" lang="es">ES</a>
+      <a href="fr.html" lang="fr">FR</a>
+      <a href="zh.html" lang="zh-Hans">中文</a>
+    </nav>
+
+    <h1>Räuber und Beute</h1>
+
+    <h2>Schneeschuhhase und Kanadaluchs</h2>
+    <p>
+      In den Nadelwäldern Kanadas und Alaskas lebt der <strong>Schneeschuhhase</strong>
+      (<i lang="la">Lepus americanus</i>). Im Sommer frisst er Gräser und Kräuter, im Winter Zweige
+      und Rinde. Sein wichtigster Feind ist der <strong>Kanadaluchs</strong> (<i lang="la">Lynx
+      canadensis</i>), und der lebt vor allem von ihm. Werden die Hasen knapp, verhungern viele
+      Luchse, und ihre Jungen überleben kaum.
+    </p>
+    <p>
+      Die Zahl der Hasen schwankt in einem Rhythmus von 9 bis 11 Jahren. Die Zahl der Luchse folgt
+      ein bis zwei Jahre später. Bekannt wurde das durch die Bücher der Hudson’s Bay Company, einer
+      Handelsgesellschaft, die in Kanada lange mit Fellen handelte. Die Unterschiede sind groß: Auf
+      einem Quadratkilometer können 12 Hasen leben oder 2.300. Bei den Luchsen sind es 2 bis 45 auf
+      100 Quadratkilometern.
+    </p>
+
+    <h2>Wie Populationen wachsen</h2>
+    <p>
+      Alle Tiere einer Art, die in einem Gebiet leben, bilden eine <strong>Population</strong>. Hat
+      sie genug Nahrung und Platz, wächst sie immer schneller: Doppelt so viele Tiere bekommen
+      doppelt so viele Junge. Das heißt <strong>exponentielles Wachstum</strong>.
+    </p>
+    <p>
+      Auf Dauer reicht die Nahrung dafür nicht. Je mehr Tiere es gibt, desto stärker konkurrieren
+      sie miteinander, und das Wachstum wird langsamer. Es endet bei der Zahl, die der Lebensraum
+      auf Dauer ernähren kann, der <strong>Umweltkapazität</strong> K. Das heißt
+      <strong>logistisches Wachstum</strong>. Echte Populationen schwanken oft um diese Zahl.
+    </p>
+
+    <h2>Das Modell von Lotka und Volterra</h2>
+    <p>
+      Während des Ersten Weltkriegs wurde in der Adria viel weniger gefischt. Der Biologe Umberto
+      D’Ancona stellte fest, dass in diesen Jahren der Anteil der Raubfische in den Fängen stieg.
+      Der Mathematiker Vito Volterra suchte nach einer Erklärung und beschrieb Räuber und Beute 1926
+      mit zwei Gleichungen. Dieselben Gleichungen hatte Alfred J. Lotka schon 1925 verwendet.
+    </p>
+    <p class="equation">dN/dt = r · N − a · N · P</p>
+    <p class="equation">dP/dt = b · N · P − m · P</p>
+    <ul>
+      <li>
+        N ist die Zahl der Beutetiere, P die der Räuber. dN/dt und dP/dt sagen, wie schnell sich die
+        Zahlen ändern.
+      </li>
+      <li>r · N: Ohne Räuber wächst die Beute exponentiell.</li>
+      <li>
+        a · N · P: Je mehr Beute und je mehr Räuber es gibt, desto öfter treffen sie sich, und desto
+        mehr Beute wird gefressen.
+      </li>
+      <li>b · N · P: Aus gefressener Beute werden neue Räuber.</li>
+      <li>m · P: Ohne Beute sterben die Räuber nach und nach aus.</li>
+    </ul>
+    <p>
+      Das Modell nimmt an, dass die Beute immer genug Futter findet, dass die Räuber nur von dieser
+      Beute leben und nie satt werden und dass sich die Umwelt nicht ändert. In der Natur gilt
+      nichts davon genau. Trotzdem erklärt das Modell, warum die Zahlen von Räuber und Beute auf und
+      ab gehen.
+    </p>
+
+    <h2>Die Volterra-Regeln</h2>
+    <p>Aus den Gleichungen folgen drei Regeln:</p>
+    <ol>
+      <li>
+        <strong>Periodische Schwankung:</strong> Die Zahlen von Räuber und Beute schwanken
+        regelmäßig, die des Räubers mit Verspätung.
+      </li>
+      <li>
+        <strong>Konstante Mittelwerte:</strong> Über lange Zeit gemittelt bleiben beide Zahlen
+        gleich. Mit wie vielen Tieren es beginnt, spielt keine Rolle.
+      </li>
+      <li>
+        <strong>Störung der Mittelwerte:</strong> Werden beide Arten im gleichen Verhältnis
+        dezimiert, nimmt die Beute im Mittel zu und der Räuber ab.
+      </li>
+    </ol>
+    <p>
+      Die dritte Regel erklärt auch D’Anconas Beobachtung: Fischerei dezimiert Räuber und Beute.
+      Wird weniger gefischt, kehrt sich die Wirkung um, und die Raubfische nehmen zu. Auch Gifte
+      gegen Schädlinge können so das Gegenteil bewirken, wenn sie deren Feinde mit töten.
+    </p>
+
+    <h2>In der Natur ist es komplizierter</h2>
+    <p>
+      Hase und Luchs gelten als Musterbeispiel für das Modell. Genaue Auswertungen der Zahlenreihen
+      zeigen aber: Der Luchs hängt vor allem vom Hasen ab, der Hase dagegen von seinem Futter und
+      von vielen Räubern zugleich, darunter Füchse, Kojoten, Eulen und Greifvögel.
+    </p>
+    <p>
+      Das bestätigt ein Versuch, der acht Jahre lang im Yukon lief. Auf Flächen von einem
+      Quadratkilometer sperrte man Raubsäuger wie den Luchs aus oder gab zusätzliches Futter. Ohne
+      diese Räuber lebten dort doppelt so viele Hasen wie auf unveränderten Flächen, mit mehr Futter
+      dreimal so viele und mit beidem elfmal so viele.
+    </p>
+    <p>
+      Auch die Fortpflanzung schwankt mit: Ein Hasenweibchen bekommt je nach Phase im Mittel 6,9 bis
+      18,9 Junge im Jahr.
+    </p>
+
+    <h2>Das Tal</h2>
+    <p>
+      Das Tal der Simulation ist erfunden. Der Boden ist grün, wo viele Pflanzen stehen, und
+      gelbbraun, wo die Hasen sie abgefressen haben. In jedem Busch kann sich ein Hase verstecken.
+      Jungtiere sind klein und haben einen großen Kopf und große Augen, trächtige Weibchen sind
+      runder. Verhungerte Tiere liegen grau auf der Seite.
+    </p>
+    <p>
+      Die Simulation läuft von Anfang an. „Pause“ hält sie an; ein zweiter Klick darauf oder „Start“
+      lässt sie weiterlaufen. Der Knopf mit dem Kreispfeil fragt erst nach und setzt dann alles auf
+      den Anfang zurück, auch die Regler. „Neu starten“ bei den Reglern beginnt ebenfalls von vorn,
+      behält aber die Einstellungen.
+    </p>
+    <p>
+      Die Kurven sind am Anfang ausgeblendet. „Verlauf“ zeigt die Zahlen gegen die Zeit,
+      „Phasendiagramm“ die Luchse gegen die Hasen. „Messwerte kopieren“ legt alle Werte in die
+      Zwischenablage, zum Beispiel für ein Tabellenprogramm.
+    </p>
+
+    <h2>So rechnet die Simulation</h2>
+    <ul>
+      <li>
+        Sie rechnet nicht mit den Gleichungen von Lotka und Volterra. Jedes Tier hat seinen eigenen
+        Ort, sein Alter und seine Energie, und die Kurven werden gezählt. Das Auf und Ab ist nicht
+        vorgegeben.
+      </li>
+      <li>
+        Ein Schritt ist ein Tag. Das Tal ist 70 × 70 Felder groß. In jedem Feld wachsen die Pflanzen
+        logistisch nach.
+      </li>
+      <li>
+        Ein Hase läuft zufällig umher und frisst, was auf seinem Feld wächst. Je mehr dort steht,
+        desto mehr Energie gewinnt er. In einem Busch findet ihn kein Luchs. Ist er satt, bleibt er
+        dort fast an derselben Stelle.
+      </li>
+      <li>
+        Ein Luchs läuft ebenfalls zufällig umher. Ist ein Hase ohne Versteck in der Nähe, erwischt
+        er ihn mit einer Wahrscheinlichkeit von 4,5&nbsp;% pro Tag. Satte Luchse jagen nicht.
+        Hungrige decken 75&nbsp;% ihres Bedarfs aus anderer Beute, zum Beispiel Eichhörnchen.
+      </li>
+      <li>
+        Ein Weibchen wird trächtig, wenn es genug Energie hat und ein erwachsenes Männchen in der
+        Nähe ist. Die Tragzeit dauert bei Hasen 37 und bei Luchsen 63 Tage. Ein Wurf hat 3 junge
+        Hasen oder höchstens 2,4 junge Luchse im Mittel; je hungriger die Luchsin ist, desto weniger
+        sind es.
+      </li>
+      <li>
+        Tiere sterben, wenn ihre Energie aufgebraucht ist, wenn sie gefressen werden, zufällig aus
+        anderen Gründen oder weil sie zu alt sind.
+      </li>
+      <li>
+        Der Zufall kommt aus einer Rechenvorschrift. Deshalb läuft die Simulation nach jedem
+        Zurücksetzen gleich ab. „Anderer Zufall“ ändert das.
+      </li>
+    </ul>
+
+    <h2>Vereinfachungen</h2>
+    <ul>
+      <li>
+        Es gibt viel zu viele Luchse: im Mittel einen auf etwa acht Hasen. In der Natur kommen auf
+        einen Luchs Hunderte bis Tausende von Hasen. Die Luchse der Simulation stehen für alle
+        Räuber zusammen und fressen dafür wenig: Ein Hase reicht ihnen für einen Monat. Ein echter
+        Luchs braucht etwa alle zwei Tage einen.
+      </li>
+      <li>
+        Die Luchse folgen den Hasen etwa vier Jahre später, in der Natur sind es ein bis zwei.
+      </li>
+      <li>
+        Die Einstellungen sind so gewählt, dass der Rhythmus etwa zehn Jahre dauert. Er beweist also
+        nichts. Aus der Natur stammen nur die Tragzeiten und ungefähr die Zahl der Jungen und der
+        Würfe.
+      </li>
+      <li>
+        Es gibt keine Jahreszeiten. In der Natur bekommen Hasen nur in der warmen Jahreshälfte
+        Junge, und im Winter wird ihr Fell weiß.
+      </li>
+      <li>
+        Jungtiere leben vom ersten Tag an allein, und junge Luchse jagen sofort. In der Natur werden
+        Hasen etwa vier Wochen gesäugt, und junge Luchse bleiben neun bis zehn Monate bei der
+        Mutter.
+      </li>
+      <li>
+        Das Tal ist abgeschlossen. Nur wenn der Regler „Einwanderer über den Pass“ aufgedreht ist,
+        kommen Tiere von außen dazu.
+      </li>
+      <li>
+        Am Anfang beginnen alle Tiere gleichzeitig. Deshalb springen die Zahlen in den ersten zwei
+        bis drei Jahren.
+      </li>
+      <li>Die Tiere sind im Vergleich zum Tal viel zu groß gezeichnet, damit man sie sieht.</li>
+    </ul>
+
+    <h2>Quellen</h2>
+    <ul>
+      <li>
+        OpenStax: Biology 2e (englisch).
+        <a href="https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth">45.3</a>
+        exponentielles und logistisches Wachstum,
+        <a href="https://openstax.org/books/biology-2e/pages/45-6-community-ecology">45.6</a> Räuber
+        und Beute, Luchs und Schneeschuhhase
+      </li>
+      <li>
+        N. C. Stenseth u. a. (1997): Population regulation in snowshoe hare and Canadian lynx. PNAS
+        94, 5147–5152 (englisch). Rhythmus von 9 bis 11 Jahren, Einfluss von Futter und Räubern.
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC24646">PMC24646</a>
+      </li>
+      <li>
+        C. J. Krebs u. a. (1995): Impact of Food and Predation on the Snowshoe Hare Cycle. Science
+        269, 1112–1115 (englisch). Versuch im Yukon.
+        <a href="https://doi.org/10.1126/science.269.5227.1112">doi:10.1126/science.269.5227.1112</a>
+      </li>
+      <li>
+        C. I. Stefan, C. J. Krebs (2001): Reproductive changes in a cyclic population of snowshoe
+        hares. Canadian Journal of Zoology 79, 2101–2108 (englisch). Würfe und Junge pro Jahr.
+        <a href="https://www.zoology.ubc.ca/~krebs/papers/190.pdf">PDF</a>
+      </li>
+      <li>
+        US Forest Service, Fire Effects Information System (englisch):
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/lyca/all.html">Lynx
+        canadensis</a>, Tragzeit, Würfe, Dichte, Aufzucht;
+        <a href="https://www.fs.usda.gov/database/feis/animals/mammal/leam/all.html">Lepus
+        americanus</a>, Tragzeit, Würfe, Säugezeit
+      </li>
+      <li>
+        Wikipedia (englisch): <a href="https://en.wikipedia.org/wiki/Canada_lynx">Canada lynx</a>,
+        Bedarf an Hasen und Dichte der Hasen;
+        <a href="https://en.wikipedia.org/wiki/Snowshoe_hare">Snowshoe hare</a>, Nahrung, Fell und
+        Feinde
+      </li>
+      <li>
+        V. Volterra (1926): Fluctuations in the Abundance of a Species considered Mathematically.
+        Nature 118, 558–560 (englisch).
+        <a href="https://doi.org/10.1038/118558a0">doi:10.1038/118558a0</a>
+      </li>
+      <li>
+        Wikipedia:
+        <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
+        equations</a> (englisch), Gleichungen, Annahmen und Geschichte;
+        <a href="https://de.wikipedia.org/wiki/Lotka-Volterra-Regeln">Lotka-Volterra-Regeln</a>, die
+        drei Regeln und Schädlingsbekämpfung
+      </li>
+    </ul>
+
+    <footer>
+      &copy; 2026 A. Untergasser
+      &middot; <a href="../index.html">Simulation</a>
+      &middot; <a href="../tutorial/de.html">Tutorial</a>
+      &middot; <a href="../legal/impressum.html">Impressum</a>
+      &middot; <a href="../legal/privacy.html">Datenschutz</a>
+    </footer>
+
+  </main>
+</body>
+</html>
