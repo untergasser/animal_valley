@@ -42,11 +42,11 @@ renderer.shadowMap.autoUpdate = false;  // only bushes and trees have such shado
 
 // It starts at a place where one soon sees lynxes hunting, at least in the run with seed 1
 const camera = new THREE.PerspectiveCamera(46, 1, 0.5, 2000);
-camera.position.set(40, 11, 122);
+camera.position.set(-60, 11, 127);
 
 // Turning, moving and zooming with mouse or fingers
 const orbit = new THREE.OrbitControls(camera, byId('view'));
-orbit.target.set(40, 1, 85);
+orbit.target.set(-60, 1, 90);
 orbit.maxPolarAngle = 1.53;   // not below the ground
 orbit.minDistance = 6;
 orbit.maxDistance = 260;
@@ -551,7 +551,11 @@ const SLIDER_GROUPS = [
   {
     heading: 'Hare',
     sliders: [
-      { key: 'hareLitter', label: 'Young per litter', min: 1, max: 8, step: 1, text: plainText },
+      {
+        key: 'hareLitter', label: 'Young per litter, at most',
+        min: 1, max: 12, step: 1, text: plainText,
+        hint: 'The better she has eaten, the more',
+      },
       {
         key: 'hareMateSight', label: 'Sees a mate up to',
         min: 1, max: 40, step: 1, text: secondsText,
@@ -566,7 +570,11 @@ const SLIDER_GROUPS = [
   {
     heading: 'Lynx',
     sliders: [
-      { key: 'lynxLitter', label: 'Young per litter', min: 1, max: 8, step: 1, text: plainText },
+      {
+        key: 'lynxLitter', label: 'Young per litter, at most',
+        min: 1, max: 8, step: 1, text: plainText,
+        hint: 'The better she has eaten, the more',
+      },
       {
         key: 'lynxSight', label: 'Sees hares up to',
         min: 1, max: 60, step: 1, text: secondsText,
@@ -574,7 +582,7 @@ const SLIDER_GROUPS = [
       },
       {
         key: 'lynxStarveTime', label: 'Starves without hares after',
-        min: 10, max: 60, step: 1, text: secondsText,
+        min: 10, max: 120, step: 1, text: secondsText,
       },
     ],
   },
@@ -583,7 +591,7 @@ const SLIDER_GROUPS = [
     sliders: [
       {
         key: 'grassTime', label: 'Eaten grass grows again in',
-        min: 50, max: 600, step: 10, text: secondsText,
+        min: 20, max: 400, step: 5, text: secondsText,
       },
       {
         key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second
@@ -608,7 +616,7 @@ const SLIDER_GROUPS = [
     sliders: [
       {
         key: 'haresAtStart', label: 'Hares at the start',
-        min: 50, max: 2000, step: 50, text: plainText,
+        min: 50, max: 2000, step: 10, text: plainText,
       },
       {
         key: 'lynxesAtStart', label: 'Lynxes at the start',
@@ -616,7 +624,7 @@ const SLIDER_GROUPS = [
       },
       {
         key: 'bushShare', label: 'Bushes to hide in',         // the model needs a share of plots
-        min: 0, max: 0.4, step: 0.02,
+        min: 0, max: 0.25, step: 0.005,
         text: (value) => numberText(Math.round(value * (SIZE / BUSH_PLOT) ** 2)),
       },
     ],
@@ -971,7 +979,7 @@ function resetAll() {
   orbit.reset();
   chooseChart('time');
   openCurves(false);
-  openSettings(!isNarrow());
+  openSettings(false);
   // Whoever wants less motion presses start
   setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   restart();

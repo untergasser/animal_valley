@@ -328,6 +328,19 @@ function meltedDistance(parts, softness, x, y, z) {
   return result;
 }
 
+/** The direction that points straight away from the surface: there, the distance grows fastest. */
+function surfaceNormal(parts, softness, x, y, z) {
+  const TINY_STEP = 0.002;
+  const distance = meltedDistance(parts, softness, x, y, z);
+  const slope = [
+    meltedDistance(parts, softness, x + TINY_STEP, y, z) - distance,
+    meltedDistance(parts, softness, x, y + TINY_STEP, z) - distance,
+    meltedDistance(parts, softness, x, y, z + TINY_STEP) - distance,
+  ];
+  const steepness = Math.hypot(...slope) || 1;
+  return slope.map((value) => value / steepness);
+}
+
 /** How far in front the surface is at this place, seen from the front. For eyes and noses. */
 function frontOf(parts, softness, x, y) {
   let z = Math.max(...parts.map((part) => part.high[2])) + 0.1;

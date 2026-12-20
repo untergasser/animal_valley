@@ -143,8 +143,17 @@ function paintWhiskerDots(pen, x, y, size, color) {
   });
 }
 
-/** A large shining eye. colors: outline, edge and middle of the iris, light at the bottom. */
-function paintEye(pen, [outline, edge, middle, light], pupilWidth, pupilHeight) {
+/** The edge of a lynx eye at this angle, as [x, y]. Like the eye of a cat, it has two corners: its
+    shape is between an oval and a lens. */
+function lynxEyeEdge(angle) {
+  const up = Math.sin(angle);
+  return [Math.cos(angle), LYNX_EYE_OPENING * up * Math.abs(up) ** LYNX_EYE_CORNERS];
+}
+
+/** A large shining eye. colors: outline, edge and middle of the iris, light at the bottom. Large
+    pupils look friendly, small ones stare. opening: the height of the eye between its lids. 1 is
+    a round eye, with a smaller number it gets the shape of a lynx eye. */
+function paintEye(pen, [outline, edge, middle, light], pupilWidth, pupilHeight, opening = 1) {
   pen.fillStyle = outline;
   pen.fillRect(-1, -1, 2, 2);
   const iris = pen.createRadialGradient(0, -0.12, 0.2, 0, 0, 0.91);
@@ -152,7 +161,7 @@ function paintEye(pen, [outline, edge, middle, light], pupilWidth, pupilHeight) 
   iris.addColorStop(0.62, middle);
   iris.addColorStop(1, edge);
   spot(pen, 0, 0, 0.9, 0.9, iris);
-  softSpot(pen, 0, -0.5, 0.62, 0.42, light, 0.9);
+  softSpot(pen, 0, -0.5 * opening, 0.62, 0.42 * opening, light, 0.9);
 
   // Fine rays in the iris
   for (let ray = 0; ray < 36; ray += 1) {
@@ -165,9 +174,19 @@ function paintEye(pen, [outline, edge, middle, light], pupilWidth, pupilHeight) 
   spot(pen, 0, 0.02, pupilWidth, pupilHeight, '#120c09');
 
   // The upper lid throws a shadow. Two points of light make the eye shine.
-  softSpot(pen, 0, 0.95, 1.1, 0.55, '#120c09', 0.75);
-  spot(pen, -0.3, 0.36, 0.2, 0.23, '#ffffff');
-  spot(pen, 0.31, -0.3, 0.1, 0.11, seeThrough('#ffffff', 0.9));
+  softSpot(pen, 0, 0.95 * opening, 1.1, 0.55 * opening, '#120c09', 0.75);
+  spot(pen, -0.3, 0.36 * opening, 0.2, 0.23, '#ffffff');
+  spot(pen, 0.31, -0.3 * opening, 0.1, 0.11, seeThrough('#ffffff', 0.9));
+  if (opening < 1) {                    // dark edges of the lids
+    pen.beginPath();
+    for (let part = 0; part < 60; part += 1) {
+      pen.lineTo(...lynxEyeEdge((part / 60) * 2 * Math.PI));
+    }
+    pen.closePath();
+    pen.strokeStyle = outline;
+    pen.lineWidth = 0.16;
+    pen.stroke();
+  }
 }
 
 
@@ -203,35 +222,35 @@ function paintHareFace(pen, { eyeX, eyeY, eyeSize, noseY, noseSize, blush }) {
 }
 
 function paintLynxFace(pen, { eyeX, eyeY, eyeSize, noseY, noseSize, blush, stripes }) {
-  const dark = seeThrough('#3f2f23', stripes);
+  const dark = seeThrough('#5b4636', stripes);
   onBothSides(pen, () => {
-    softSpot(pen, eyeX, eyeY, 1.75 * eyeSize, 1.7 * eyeSize, '#fffaf0', 1);         // light ring
-    softSpot(pen, eyeX * 0.7, eyeY - 1.3 * eyeSize, 0.3, 0.3, '#fffaf0', 0.8);
-    softSpot(pen, 0.17, noseY - 0.2, 0.34, 0.27, '#fffdf8', 1);                     // muzzle
-    softSpot(pen, eyeX + 0.14, noseY - 0.02, 0.22, 0.15, '#ee8f85', blush);         // red cheek
+    softSpot(pen, eyeX, eyeY, 1.9 * eyeSize, 1.8 * eyeSize, '#fffaf0', 1);          // light ring
+    softSpot(pen, eyeX * 0.7, eyeY - 1.3 * eyeSize, 0.34, 0.34, '#fffaf0', 0.9);
+    softSpot(pen, 0.17, noseY - 0.18, 0.38, 0.3, '#fffdf8', 1);                     // muzzle
+    softSpot(pen, eyeX + 0.17, noseY - 0.06, 0.24, 0.17, '#f0958c', blush);         // red cheek
 
-    // Stripes on the forehead and on the cheeks
-    stripe(pen, dark, 0.07, [0.1, eyeY + 1.2 * eyeSize], [0.07, 0.62], [0.13, 0.98]);
-    stripe(pen, dark, 0.06, [0.27, eyeY + 1.5 * eyeSize], [0.27, 0.68], [0.36, 0.95]);
-    stripe(pen, dark, 0.05, [0.45, eyeY + 1.45 * eyeSize], [0.5, 0.62], [0.6, 0.82]);
-    stripe(pen, dark, 0.06, [eyeX + 1.25 * eyeSize, eyeY - 0.1], [0.8, eyeY - 0.16], [0.97, -0.2]);
-    stripe(pen, dark, 0.06, [eyeX + 0.9 * eyeSize, eyeY - 0.34], [0.72, -0.38], [0.88, -0.62]);
+    // Soft stripes on the forehead and on the cheeks
+    stripe(pen, dark, 0.06, [0.1, eyeY + 1.5 * eyeSize], [0.07, 0.68], [0.12, 0.95]);
+    stripe(pen, dark, 0.05, [0.28, eyeY + 1.75 * eyeSize], [0.28, 0.74], [0.35, 0.93]);
+    stripe(pen, dark, 0.045, [eyeX + 1.4 * eyeSize, eyeY - 0.12], [0.84, eyeY - 0.17],
+      [0.97, -0.16]);
+    stripe(pen, dark, 0.045, [eyeX + 1.2 * eyeSize, eyeY - 0.36], [0.8, -0.36], [0.92, -0.5]);
 
-    // A dark line from the eye down to the nose, and a lash outside
-    stripe(pen, '#2b1d14', 0.045, [eyeX - 0.9 * eyeSize, eyeY - 0.35 * eyeSize],
-      [eyeX - 1.25 * eyeSize, eyeY - 1.0 * eyeSize], [eyeX - 1.15 * eyeSize, noseY + 0.02]);
-    stripe(pen, '#2b1d14', 0.04, [eyeX + 0.85 * eyeSize, eyeY + 0.7 * eyeSize],
-      [eyeX + 1.25 * eyeSize, eyeY + 0.95 * eyeSize],
-      [eyeX + 1.6 * eyeSize, eyeY + 1.2 * eyeSize]);
+    // A fine lash line above the eye, pointed at both ends, that curves down on the outside
+    stripe(pen, '#6b4f3b', 0.04, [eyeX - 0.8 * eyeSize, eyeY + 0.95 * eyeSize],
+      [eyeX + 0.25 * eyeSize, eyeY + 1.65 * eyeSize],
+      [eyeX + 1.25 * eyeSize, eyeY + 0.3 * eyeSize]);
   });
-  softSpot(pen, 0, noseY + 0.16, 0.12, 0.26, '#a98d70', 0.6);           // bridge of the nose
-  paintNoseAndMouth(pen, noseY, noseSize, '#dd857c', '#4a2d22');
-  paintWhiskerDots(pen, 1.25 * noseSize, noseY - 1.1 * noseSize, 0.06, '#4a2d22');
+  softSpot(pen, 0, noseY + 0.16, 0.12, 0.26, '#b89a7c', 0.45);          // bridge of the nose
+  paintNoseAndMouth(pen, noseY, noseSize, '#e8948b', '#6a4436');
+  paintWhiskerDots(pen, 1.35 * noseSize, noseY - 1.1 * noseSize, 0.05, seeThrough('#6a4436', 0.7));
 }
 
 const HARE_EYE = ['#1c110b', '#2e1a10', '#5d3a22', '#b97a45'];
-const LYNX_EYE = ['#21160e', '#8a5410', '#efb52f', '#ffe58a'];
-const YOUNG_LYNX_EYE = ['#1d1a1a', '#235a78', '#62add0', '#c4ecfa'];
+const LYNX_EYE = ['#3a281c', '#7d4f1e', '#c08a3c', '#ffdc9a'];
+const YOUNG_LYNX_EYE = ['#2a2524', '#2b6585', '#6ab4d6', '#cdf0fc'];
+const LYNX_EYE_OPENING = 0.8;           // so high are the eyes, compared to their width
+const LYNX_EYE_CORNERS = 0.5;           // 0: oval without corners, 1: lens with pointed corners
 
 /** The pictures for all animals. eyeX and so on fit to the places of the eyes in animals.js. */
 function paintFaces() {
@@ -244,10 +263,10 @@ function paintFaces() {
       (pen) => paintEye(pen, HARE_EYE, 0.52, 0.54)),
     lynx: paintFacePicture(
       (pen) => paintLynxFace(pen, LYNX_FACE),
-      (pen) => paintEye(pen, LYNX_EYE, 0.4, 0.48)),
+      (pen) => paintEye(pen, LYNX_EYE, 0.5, 0.57, LYNX_EYE_OPENING)),
     youngLynx: paintFacePicture(
       (pen) => paintLynxFace(pen, YOUNG_LYNX_FACE),
-      (pen) => paintEye(pen, YOUNG_LYNX_EYE, 0.46, 0.5)),
+      (pen) => paintEye(pen, YOUNG_LYNX_EYE, 0.5, 0.57, LYNX_EYE_OPENING)),
   };
 }
 
@@ -259,8 +278,8 @@ const YOUNG_HARE_FACE = {
   eyeX: 0.5, eyeY: 0.03, eyeSize: 0.27, noseY: -0.27, noseSize: 0.11, blush: 0.75,
 };
 const LYNX_FACE = {
-  eyeX: 0.4, eyeY: 0.14, eyeSize: 0.25, noseY: -0.2, noseSize: 0.14, blush: 0.3, stripes: 0.85,
+  eyeX: 0.42, eyeY: 0.06, eyeSize: 0.25, noseY: -0.24, noseSize: 0.12, blush: 0.6, stripes: 0.6,
 };
 const YOUNG_LYNX_FACE = {
-  eyeX: 0.42, eyeY: 0.08, eyeSize: 0.26, noseY: -0.22, noseSize: 0.1, blush: 0.6, stripes: 0.55,
+  eyeX: 0.42, eyeY: 0.08, eyeSize: 0.26, noseY: -0.22, noseSize: 0.1, blush: 0.65, stripes: 0.5,
 };

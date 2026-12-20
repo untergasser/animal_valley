@@ -504,13 +504,13 @@ function plantMeadow(model) {
       x, z, direction, shade, width: 0.95 + 0.2 * random(), height: 0.85 + 0.5 * random(),
     });
     const chance = random();
-    if (chance < 0.025) {
+    if (chance < 0.07) {
       const height = 9 + 9 * random();
       plant(crowds.spruces, { x, z, direction, width: height * 0.95, height, shade: shade + 0.1 });
-    } else if (chance < 0.045) {
+    } else if (chance < 0.12) {
       const height = 9 + 6 * random();
       plant(crowds.aspens, { x, z, direction, width: height, height, shade: shade + 0.1 });
-    } else if (chance < 0.11) {
+    } else if (chance < 0.3) {
       const size = 0.4 + 0.7 * random();
       plant(crowds.rocks, { x: x + 1.9, z: z + 1.1, direction, width: size, height: size, shade });
     }

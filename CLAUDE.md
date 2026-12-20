@@ -81,8 +81,8 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
    purpose.
 6. **After every change of the model run `npm run stability -- 20`.** The system tips over easily,
    small changes let species die out.
-7. **Draw with `InstancedMesh`.** At the moment about 22 draw calls and 0.45 to 0.65 million
-   triangles with up to 1,900 animals. The number of triangles decides about the speed.
+7. **Draw with `InstancedMesh`.** At the moment 21 to 25 draw calls and 0.42 to 0.52 million
+   triangles with up to 1,600 animals. The number of triangles decides about the speed.
 8. **iPadOS 16.4 is the oldest that has to work,** because Three.js 0.187 needs Safari 16.4
    (`static { }` blocks). Decided by the user: no changes to Three.js for older ones. No CSS
    `light-dark()`.
@@ -116,19 +116,31 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   one, the others take the next best.
 - Mainly young and pregnant hares hide, and only in danger. Hunger drives them out. Hungry hares do
   not mate. Lynxes run around bushes, not through them.
-- Green grass is edible, eaten ground is brown.
+- Green grass is edible, eaten ground is brown. The same place can be eaten about five times before
+  it dies off. It grows back, but not if it is eaten too often.
+- Normally the lynxes limit the hares at about 1,500. Only at about 2,000 hares the grass is mostly
+  eaten and hares begin to starve. Few bushes.
+- No zigzag and no circles: animals see farther ahead than to the sides (ellipse) and run in curves.
+- All animals have an inner map of the whole meadow. Hungry lynxes without prey trot to where many
+  hares are, but not too many lynxes. Hares hop slowly to grass with 4 or 5 bites, 3 is neutral,
+  less than 2 repels them. If they are hungry, they eat the nearest grass, no matter how much it is.
+- Lynxes should not starve next to hares, and few of them should starve at all: hungry animals have
+  no young, only after several meals. Above that, the satiation decides about the size of the
+  litter. In return, lynxes survive longer without food. The same holds for hares.
 - Interventions can be shown: a thunderstorm kills half of both species (Volterra's third law). The
   whole picture must never flash, because flickering light can cause seizures.
 - Animals never glide: hares sit and leap, lynxes put their paws down without sliding.
-- The curves are measured and only shown on demand.
+- The curves are measured and only shown on demand. The settings are hidden at the start.
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
+- The hares keep the look they have. Lynxes are cute, not creepy: large pupils, eyes that lie flat
+  on the head and are a little pointed like those of cats, slight ridges above them.
 - Start, pause and reset as buttons with symbols, like in the sister projects: the time runs from
   the beginning, a second click on pause goes on. Reset asks in a dialog and then sets everything
   back to the start, only the language stays. "Restart" in the settings keeps the settings.
 
-Everything else (bushes, emergency food, pass, trapping, phase diagram, device test, look) is a
-suggestion by Claude and may be changed.
+Everything else (bushes, emergency food, pass, trapping, phase diagram, device test, the rest of the
+look) is a suggestion by Claude and may be changed.
 
 ## The model
 

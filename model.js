@@ -13,35 +13,45 @@
 // All settings. Lengths are in hare lengths, times in seconds.
 const DEFAULTS = {
   size: 300,                  // edge length of the meadow
-  haresAtStart: 300,
-  lynxesAtStart: 14,
-  bushShare: 0.25,            // share of the plots of 5 x 5 with a bush, where hares can hide
-  grassTime: 120,             // eaten grass needs about this time to grow again
+  haresAtStart: 400,
+  lynxesAtStart: 44,
+  bushShare: 0.065,           // share of the plots of 5 x 5 with a bush, where hares can hide
+  grassTime: 55,              // grass needs this time to grow again completely
+  leafTime: 15,               // the leaves of a bush, which hidden hares eat
 
   // Hare
   hareSpeed: 2,               // lengths per second
+  hareStrollSpeed: 1,         // without a goal it hops along slowly
   hareMateSight: 20,          // it sees mates as far as it runs in this time
   harePregnancy: 8,
-  hareLitter: 4,
+  hareLitter: 8,              // at most. The more she has eaten, the more young she has
   harePause: 7,               // after a birth, before it looks for a male again
-  hareAdultAge: 20,
+  hareAdultAge: 14,
   hareSpacing: 8,             // it wants to be so far away from other hares
   hareMealEvery: 3,           // after this time it wants to eat grass again
   hareEatTime: 0.8,
+  hareDigestTime: 8,          // in this time, its satiation sinks to about one third
+  hareHungry: 0.15,           // with less satiation it eats any grass, otherwise it is choosy
+  hareEnough: 0.5,            // only with more satiation it looks for a mate
   hareStarveTime: 30,         // it dies after this time without grass
+  hareBraveAfter: 15,         // after this time without grass, hunger is stronger than fear
 
   // Lynx
   lynxSpeed: 6,               // three times as fast as a hare
+  lynxTrotSpeed: 3,           // if it is hungry and sees no prey
+  lynxStrollSpeed: 2,
   lynxSight: 30,              // it sees hares and mates as far as it runs in this time
   lynxNotice: 2,              // a hare notices a lynx that needs less than this time to it
   lynxFullTime: 3,            // after a meal it does not care about hares for this time
-  lynxMateTime: 6,            // after a meal it looks for a mate for this time
-  lynxStarveTime: 30,
-  lynxPregnancy: 14,
-  lynxLitter: 2,
-  lynxPause: 15,
-  lynxAdultAge: 30,
-  lynxMaxAge: 150,            // it dies of old age. Otherwise there would soon be far too many
+  lynxMealEvery: 5,           // it would like to eat a hare so often
+  lynxDigestTime: 12,
+  lynxEnough: 0.5,            // only after several hares in a row it looks for a mate
+  lynxStarveTime: 60,
+  lynxPregnancy: 6,
+  lynxLitter: 2,              // at most. The more she has eaten, the more young she has
+  lynxPause: 12,
+  lynxAdultAge: 14,           // they have to multiply as fast as the hares to limit them
+  lynxMaxAge: 180,            // it dies of old age. Otherwise there would soon be far too many
   lynxSpacing: 40,            // it wants to be so far away from other lynxes
 
   trapping: 0,                // chance per second to get into a trap, for both species
@@ -51,7 +61,10 @@ const DEFAULTS = {
 };
 
 const STEP_TIME = 0.1;        // the model calculates ten steps per second
-const GRASS_PLOT = 3;         // the grass grows in plots of 3 x 3
+const GRASS_PLOT = 6;         // the grass grows in plots of 6 x 6
+const BITE = 0.2;             // a hare can eat five times from a plot, then it is bare
+const GOOD_GRASS = 3;         // bites. If a hare is not hungry, it only eats where it is so green
+const BARE_SLOWNESS = 1.5;    // bare ground needs so many times longer to get green again
 const BUSH_PLOT = 5;
 const BUSH_RADIUS = 2;        // in a bush, so close to its middle, no lynx finds a hare
 const BUSH_REACH = 10;        // young and pregnant hares flee to a bush that is not farther away,
@@ -59,7 +72,15 @@ const BUSH_REACH_ADULT = 4;   // all others only if it is right beside them
 const MEETING_DISTANCE = 0.9; // so close, two animals have reached each other
 const BOX_SIZE = 10;          // the animals are sorted into boxes to find neighbors quickly
 const GRASS_SIGHT = 40;       // so far away, a hare sees grass
+const PASSED_ON = 0.98;       // so much of its attraction a plot passes on, see InnerMap
+const MAP_PULL = 0.5;         // so strongly the inner map pulls, compared to walking straight on
+const SIDE_EFFORT = 1.5;      // so much farther away a goal feels that is not ahead
 const LOOK_EVERY = 5;         // animals look around for grass and neighbors every 5 steps
+const EDGE = 12;              // so close to the edge of the meadow, animals turn back
+
+// Animals run in curves: in one step they turn by this angle at most, written as cosine and sine
+const SHARP_TURN = { cos: 0.766, sin: 0.643 };        // 40 degrees, to a goal or away from a lynx
+const SLIGHT_TURN = { cos: 0.9848, sin: 0.1736 };     // 10 degrees, when they stroll
 const STORM_DELAY = 1;        // a thunderstorm begins with darkness, then lightning strikes
 const STORM_TIME = 4;
 const NOBODY = -1;
@@ -70,6 +91,19 @@ const EATS = 1;
 const FLEES = 2;
 const HIDES = 3;
 const HUNTS = 4;
+
+
+/** How far away a goal feels: ahead as far as it is, beside the animal 2.5 times and behind it 4
+    times as far. So its field of view is an ellipse, and the animal stands in one of its focal
+    points. The goal to which it runs lies ahead and remains the best one, so it does not change
+    its mind all the time. */
+function feltDistance(animals, i, x, y) {
+  const wayX = x - animals.x[i];
+  const wayY = y - animals.y[i];
+  const distance = Math.sqrt(wayX * wayX + wayY * wayY);
+  const ahead = wayX * animals.directionX[i] + wayY * animals.directionY[i];
+  return distance + SIDE_EFFORT * (distance - ahead);
+}
 
 
 /** All animals of one species. Every property is a list with one entry per animal. */
@@ -84,8 +118,11 @@ class Population {
     this.lastY = this.addList();
     this.directionX = this.addList();      // where it looks, together always 1 long
     this.directionY = this.addList();
+    this.courseX = this.addList();    // where it wants to go when it strolls
+    this.courseY = this.addList();
     this.age = this.addList();
     this.sinceMeal = this.addList();  // time since the last meal
+    this.satiation = this.addList();  // 1 if it eats as often as it likes, less if it finds less
     this.nextMeal = this.addList();   // hare: time until it wants to eat again
     this.busy = this.addList();       // it stands still for this time, because it eats
     this.pregnant = this.addList();   // time until the birth, 0 = not pregnant
@@ -94,12 +131,17 @@ class Population {
     this.enemy = this.addList(Int32Array);        // hare: the nearest lynx it notices, or NOBODY
     this.enemyDistance = this.addList();
     this.grassGoal = this.addList(Int32Array);    // hare: runs to this plot of grass, or NOBODY
+    this.prey = this.addList(Int32Array);         // lynx: hunts this hare, or NOBODY
+    this.hunter = this.addList(Int32Array);       // hare: the lynx that hunts it (its id),
+    this.huntedAt = this.addList(Int32Array);     // in which step that was,
+    this.hunterDistance = this.addList();         // and how far away the lynx was, as a square
     this.lightning = this.addList();  // time until lightning strikes it, 0 = never
     this.isFemale = this.addList(Uint8Array);
     this.isHidden = this.addList(Uint8Array);
     this.action = this.addList(Uint8Array);
     this.id = this.addList(Int32Array);
     this.isDead = new Uint8Array(limit);
+    this.movedTo = new Int32Array(limit);         // see removeDead()
   }
 
   /** One more number for every animal. The drawing uses this to remember things of its own. */
@@ -109,10 +151,12 @@ class Population {
     return list;
   }
 
-  /** Removes the dead animals. The others move up and keep their order. */
+  /** Removes the dead animals. The others move up and keep their order. movedTo[i] is the new
+      number of animal i, or NOBODY if it is dead. */
   removeDead() {
     let kept = 0;
     for (let i = 0; i < this.count; i += 1) {
+      this.movedTo[i] = this.isDead[i] ? NOBODY : kept;
       if (this.isDead[i]) {
         continue;
       }
@@ -172,18 +216,55 @@ class Boxes {
     }
   }
 
-  /** The nearest living animal within the radius for which isWanted(i) is true, or NOBODY. It
-      looks into the box of the place first, then into the ring of boxes around it, and so on. */
-  findNearest(x, y, radius, isWanted) {
+  /** The nearest animal to this place, or NOBODY if none is within the radius. It looks into the
+      box of the place first, then into the ring of boxes around it, and so on. */
+  findNearest(x, y, radius) {
     const { animals, perSide, first, next } = this;
     const column = Math.floor(x / BOX_SIZE);
     const row = Math.floor(y / BOX_SIZE);
     const lastRing = Math.min(perSide, Math.ceil(radius / BOX_SIZE));
     let nearest = NOBODY;
-    let smallest = radius * radius;         // distances are compared as squares
+    let smallest = radius * radius;               // distances are compared as squares
     for (let ring = 0; ring <= lastRing; ring += 1) {
-      const gap = (ring - 1) * BOX_SIZE;    // everything in this ring is farther away than this
-      if (nearest !== NOBODY && ring > 0 && smallest <= gap * gap) {
+      const gap = (ring - 1) * BOX_SIZE;          // everything in this ring is farther away
+      if (ring > 0 && smallest <= gap * gap) {
+        break;
+      }
+      const firstRow = Math.max(0, row - ring);
+      const lastRow = Math.min(perSide - 1, row + ring);
+      for (let r = firstRow; r <= lastRow; r += 1) {
+        const isFullRow = r === row - ring || r === row + ring;
+        const step = isFullRow || ring === 0 ? 1 : 2 * ring;      // otherwise only both ends
+        for (let c = column - ring; c <= column + ring; c += step) {
+          let i = c < 0 || c >= perSide ? NOBODY : first[r * perSide + c];
+          while (i !== NOBODY) {
+            const distanceX = animals.x[i] - x;
+            const distanceY = animals.y[i] - y;
+            const distance = distanceX * distanceX + distanceY * distanceY;
+            if (distance < smallest) {
+              smallest = distance;
+              nearest = i;
+            }
+            i = next[i];
+          }
+        }
+      }
+    }
+    return nearest;
+  }
+
+  /** The best goal for animal i of the population seekers: the living animal for which isWanted()
+      is true and that feels nearest. sight: farther away, nothing is seen. Returns NOBODY if there
+      is none. It searches in rings as well. */
+  findBest(seekers, i, sight, isWanted) {
+    const { animals, perSide, first, next } = this;
+    const column = Math.floor(seekers.x[i] / BOX_SIZE);
+    const row = Math.floor(seekers.y[i] / BOX_SIZE);
+    const lastRing = Math.min(perSide, Math.ceil(sight / BOX_SIZE));
+    let best = NOBODY;
+    let smallest = sight;
+    for (let ring = 0; ring <= lastRing; ring += 1) {
+      if (smallest <= (ring - 1) * BOX_SIZE) {    // everything in this ring is farther away
         break;
       }
       const firstRow = Math.max(0, row - ring);
@@ -195,28 +276,91 @@ class Boxes {
           if (c < 0 || c >= perSide) {
             continue;
           }
-          let i = first[r * perSide + c];
-          while (i !== NOBODY) {
-            const distanceX = animals.x[i] - x;
-            const distanceY = animals.y[i] - y;
-            const distance = distanceX * distanceX + distanceY * distanceY;
-            if (distance < smallest && !animals.isDead[i] && isWanted(i)) {
+          let other = first[r * perSide + c];
+          while (other !== NOBODY) {
+            const distance = feltDistance(seekers, i, animals.x[other], animals.y[other]);
+            if (distance < smallest && !animals.isDead[other] && isWanted(other)) {
               smallest = distance;
-              nearest = i;
+              best = other;
             }
-            i = next[i];
+            other = next[other];
           }
         }
       }
     }
-    return nearest;
+    return best;
   }
 }
 
 
-/** Finds pairs among the animals of one species. Every female wants the nearest male. If two want
-    the same one, the nearer one gets him, and the other one has to look for the next best. So
-    they do not all run to the same place. */
+/** What all animals of one species know about the whole meadow, even where they see nothing: how
+    much every plot of grass attracts them. Every plot passes most of this on to its neighbors. So
+    a good place is felt from far away as well, but the farther away, the more weakly. */
+class InnerMap {
+  constructor(perSide) {
+    this.perSide = perSide;
+    this.attraction = new Float64Array(perSide * perSide);    // of the plot alone, < 0: it repels
+    this.felt = new Float64Array(perSide * perSide);          // together with all other plots
+    this.lastFelt = new Float64Array(perSide * perSide);
+    this.pullX = 0;
+    this.pullY = 0;
+  }
+
+  /** Every plot gets a part of what its four neighbors had in the last step. */
+  spread() {
+    const { perSide, attraction } = this;
+    const last = this.felt;
+    const felt = this.lastFelt;
+    for (let row = 0; row < perSide; row += 1) {
+      for (let column = 0; column < perSide; column += 1) {
+        const plot = row * perSide + column;
+        const left = last[column > 0 ? plot - 1 : plot];      // at the edge, the plot itself
+        const right = last[column < perSide - 1 ? plot + 1 : plot];
+        const above = last[row > 0 ? plot - perSide : plot];
+        const below = last[row < perSide - 1 ? plot + perSide : plot];
+        felt[plot] = attraction[plot] + PASSED_ON * 0.25 * (left + right + above + below);
+      }
+    }
+    this.felt = felt;
+    this.lastFelt = last;
+  }
+
+  /** In which direction it gets better. The result is in pullX and pullY, together about 1 long,
+      or shorter if everything is the same around the plot. */
+  findPull(plot) {
+    const { perSide, felt } = this;
+    const column = plot % perSide;
+    const row = Math.floor(plot / perSide);
+    const left = felt[column > 0 ? plot - 1 : plot];
+    const right = felt[column < perSide - 1 ? plot + 1 : plot];
+    const above = felt[row > 0 ? plot - perSide : plot];
+    const below = felt[row < perSide - 1 ? plot + perSide : plot];
+    const x = right - left;
+    const y = below - above;
+    const length = Math.sqrt(x * x + y * y) + 0.001;
+    this.pullX = x / length;
+    this.pullY = y / length;
+  }
+}
+
+
+/** How much grass attracts a hare that is not hungry. Plots with 4 or 5 bites attract it, with 2
+    or 3 bites it does not care, and bare ground repels it. */
+function attractionOfGrass(grass) {
+  const bites = grass / BITE;
+  if (bites > 3) {
+    return (bites - 3) / 2;
+  }
+  if (bites < 2) {
+    return (bites - 2) / 2;
+  }
+  return 0;
+}
+
+
+/** Finds pairs among the animals of one species. Every female wants the male that feels nearest.
+    If two want the same one, the nearer one gets him, and the other one has to look for the next
+    best. So they do not all run to the same place. */
 class Pairs {
   constructor(animals, boxes) {
     this.animals = animals;
@@ -237,7 +381,7 @@ class Pairs {
     }
     while (waiting.length > 0) {
       const female = waiting.pop();
-      const male = boxes.findNearest(animals.x[female], animals.y[female], sight, (other) => {
+      const male = boxes.findBest(animals, female, sight, (other) => {
         return isMale(other)
           && (partner[other] === NOBODY || this.isNearer(female, partner[other], other));
       });
@@ -315,6 +459,8 @@ class Model {
     this.harePairs = new Pairs(this.hares, this.hareBoxes);
     this.lynxPairs = new Pairs(this.lynxes, this.lynxBoxes);
     this.growMeadow();
+    this.grassMap = new InnerMap(this.grassPerSide);      // for the hares: where the grass is green
+    this.hareMap = new InnerMap(this.grassPerSide);       // for the lynxes: where the hares are
     this.hares.count = 0;
     this.lynxes.count = 0;
     this.addManyAnimals(this.hares, Math.floor(haresAtStart), 60);
@@ -326,19 +472,20 @@ class Model {
     const { size, bushShare } = this.settings;
     this.grassPerSide = Math.floor(size / GRASS_PLOT);
     this.grass = new Float64Array(this.grassPerSide * this.grassPerSide);
-    this.grassSpeed = new Float64Array(this.grass.length);        // 1 is the usual speed
+    this.bareSpeed = new Float64Array(this.grass.length);         // see growGrass()
     // Which hare runs to a plot (its id), in which step, and how far away it was then
     this.takenBy = new Int32Array(this.grass.length);
     this.takenAt = new Int32Array(this.grass.length);
     this.takenFrom = new Float64Array(this.grass.length);
     for (let plot = 0; plot < this.grass.length; plot += 1) {
-      this.grass[plot] = this.random() < 0.9 ? 1 : this.random();       // nearly all is grown
-      this.grassSpeed[plot] = 1;
+      this.grass[plot] = 0.6 + 0.4 * this.random();
+      this.bareSpeed[plot] = 1 / BARE_SLOWNESS;
     }
 
     this.bushesPerSide = Math.floor(size / BUSH_PLOT);
     const plots = this.bushesPerSide * this.bushesPerSide;
     this.hasBush = new Uint8Array(plots);
+    this.leaves = new Float64Array(plots).fill(1);  // of each bush, like the grass from 0 to 1
     this.bushX = new Float64Array(plots);           // middle of the bush
     this.bushY = new Float64Array(plots);
     for (let plot = 0; plot < plots; plot += 1) {
@@ -379,9 +526,13 @@ class Model {
     animals.nextMeal[i] = this.random() * this.settings.hareMealEvery;
     animals.leaving[i] = age === 0 ? 1.5 : 0;
     animals.grassGoal[i] = NOBODY;
+    animals.prey[i] = NOBODY;
+    animals.huntedAt[i] = -2;               // nobody hunts it
+    animals.satiation[i] = age === 0 ? 0.5 : 0.8;
     animals.id[i] = this.nextId;
     this.nextId += 1;
     this.look(animals, i, this.random() - 0.5, this.random() - 0.5);
+    this.keepCourse(animals, i);
   }
 
 
@@ -394,11 +545,23 @@ class Model {
     this.growGrass();
     this.hareBoxes.fill();
     this.lynxBoxes.fill();
+    this.drawInnerMaps();
     this.moveHares();
     this.moveLynxes();
     this.letImmigrantsIn();
     this.hares.removeDead();
+    this.keepPrey();
     this.lynxes.removeDead();
+  }
+
+  /** The hares have got new numbers, but every lynx still hunts the same one. */
+  keepPrey() {
+    const { prey } = this.lynxes;
+    for (let i = 0; i < this.lynxes.count; i += 1) {
+      if (prey[i] !== NOBODY) {
+        prey[i] = this.hares.movedTo[prey[i]];
+      }
+    }
   }
 
   /** The oldest carcasses are at the beginning of the list, so it is enough to look there. */
@@ -412,14 +575,37 @@ class Model {
     carcasses.splice(0, old);
   }
 
+  /** Grass always grows again as long as something is left. Where hares eat too often, it dies
+      off, and bare ground recovers much more slowly. */
   growGrass() {
-    const { grass, grassSpeed } = this;
-    const growth = STEP_TIME / this.settings.grassTime;
+    const { grass, bareSpeed, leaves, settings } = this;
+    const growth = STEP_TIME / settings.grassTime;
     for (let plot = 0; plot < grass.length; plot += 1) {
-      if (grass[plot] < 1) {
-        grass[plot] = Math.min(1, grass[plot] + growth * grassSpeed[plot]);
-      }
+      const speed = grass[plot] < BITE ? bareSpeed[plot] : 1;
+      grass[plot] = Math.min(1, grass[plot] + growth * speed);
     }
+    for (let bush = 0; bush < leaves.length; bush += 1) {
+      leaves[bush] = Math.min(1, leaves[bush] + STEP_TIME / settings.leafTime);
+    }
+  }
+
+  /** Green grass attracts hares, and hares attract lynxes. But lynxes are loners: the more of them
+      are already there, the less they are attracted. */
+  drawInnerMaps() {
+    const { grass, grassMap, hares, hareMap, lynxes } = this;
+    for (let plot = 0; plot < grass.length; plot += 1) {
+      grassMap.attraction[plot] = attractionOfGrass(grass[plot]);
+    }
+    hareMap.attraction.fill(0);
+    for (let i = 0; i < hares.count; i += 1) {
+      hareMap.attraction[this.plotAt(hares.x[i], hares.y[i])] += 1;
+    }
+    const haresPerLynx = hares.count / Math.max(1, lynxes.count);
+    for (let i = 0; i < lynxes.count; i += 1) {
+      hareMap.attraction[this.plotAt(lynxes.x[i], lynxes.y[i])] -= haresPerLynx;
+    }
+    grassMap.spread();
+    hareMap.spread();
   }
 
   /** Now and then a grown-up animal comes over the pass at the edge of the meadow. */
@@ -444,14 +630,15 @@ class Model {
     const { hares, settings } = this;
     const count = hares.count;              // without the young that are born in this step
     const sight = settings.hareMateSight * settings.hareSpeed;
-    const isNotHungry = (i) => hares.nextMeal[i] > 0;     // hungry hares do not look for mates
-    this.findPairs(this.harePairs, settings.hareAdultAge, sight, isNotHungry);
+    this.findPairs(this.harePairs, settings.hareAdultAge, sight,          // not if it is hungry
+      (i) => hares.nextMeal[i] > 0 && hares.satiation[i] >= settings.hareEnough);
     this.noticeLynxes();
     for (let i = 0; i < count; i += 1) {
-      this.passTime(hares, i);
+      this.passTime(hares, i, settings.hareDigestTime);
       hares.nextMeal[i] -= STEP_TIME;
       if (this.isBirth(hares, i)) {
-        this.giveBirth(hares, i, settings.hareLitter, settings.harePause);
+        const litter = this.litterOf(hares, i, settings.hareLitter, settings.hareEnough);
+        this.giveBirth(hares, i, litter, settings.harePause);
       }
       if (this.isStruck(hares, i)) {
         this.die(hares, i, 'struck');
@@ -487,7 +674,7 @@ class Model {
     const { hareSpeed } = settings;
     hares.isHidden[i] = this.bushAt(hares.x[i], hares.y[i]) !== NOBODY ? 1 : 0;
 
-    const isStarving = hares.sinceMeal[i] > 0.5 * settings.hareStarveTime;
+    const isStarving = hares.sinceMeal[i] > settings.hareBraveAfter;
     if (hares.enemy[i] !== NOBODY && !isStarving) {         // great hunger is stronger than fear
       this.flee(i, hares.enemy[i]);
       return;
@@ -502,14 +689,15 @@ class Model {
     } else if (hares.nextMeal[i] <= 0) {
       this.lookForGrass(i);
     } else if (!this.runToMate(this.harePairs, i, hareSpeed, settings.harePregnancy)) {
-      this.keepDistance(hares, i, this.hareBoxes, settings.hareSpacing, hareSpeed);
+      this.stroll(hares, i, this.hareBoxes, settings.hareSpacing, settings.hareStrollSpeed,
+        this.grassMap);
     }
   }
 
   /** Runs to the middle of the nearest bush and stays there. Mainly young and pregnant hares do
-      that. Returns false if no bush is close enough. */
-  hideInBush(i) {
-    const { hares, settings } = this;
+      that. Returns false if no bush is close enough, or if the lynx would be there first. */
+  hideInBush(i, enemy) {
+    const { hares, lynxes, settings } = this;
     const isWeak = hares.age[i] < settings.hareAdultAge || hares.pregnant[i] > 0;
     const reach = isWeak ? BUSH_REACH : BUSH_REACH_ADULT;
     const bush = this.nearestBush(hares.x[i], hares.y[i], reach);
@@ -518,18 +706,32 @@ class Model {
     }
     const x = this.bushX[bush] - hares.x[i];
     const y = this.bushY[bush] - hares.y[i];
-    if (x * x + y * y > 1) {                // there is room for several hares around the middle
-      this.run(hares, i, x, y, this.settings.hareSpeed);
+    const distance = Math.sqrt(x * x + y * y);
+    const lynxX = this.bushX[bush] - lynxes.x[enemy];
+    const lynxY = this.bushY[bush] - lynxes.y[enemy];
+    const lynxDistance = Math.sqrt(lynxX * lynxX + lynxY * lynxY);
+    const isFirst = distance / settings.hareSpeed < lynxDistance / settings.lynxSpeed;
+    if (!hares.isHidden[i] && !isFirst) {
+      return false;
+    }
+    if (distance > 1) {                     // there is room for several hares around the middle
+      this.run(hares, i, x, y, settings.hareSpeed);
     }
     return true;
   }
 
-  /** Into a bush, where it waits until the lynx has gone, or simply away. */
+  /** Into a bush or simply away. In the bush it waits until the lynx has gone and eats its leaves.
+      If there are none left, hunger drives it out after a while. */
   flee(i, enemy) {
     const { hares, lynxes } = this;
     hares.busy[i] = 0;
-    if (this.hideInBush(i)) {
+    if (this.hideInBush(i, enemy)) {
       hares.action[i] = hares.isHidden[i] ? HIDES : FLEES;
+      const bush = this.bushAt(hares.x[i], hares.y[i]);
+      if (bush !== NOBODY && hares.nextMeal[i] <= 0 && this.leaves[bush] >= BITE) {
+        this.leaves[bush] -= BITE;
+        this.eat(i);
+      }
     } else {
       hares.action[i] = FLEES;
       this.run(hares, i, hares.x[i] - lynxes.x[enemy], hares.y[i] - lynxes.y[enemy],
@@ -537,25 +739,34 @@ class Model {
     }
   }
 
-  /** Eats the grass where it stands, or runs to the nearest free plot of grass. */
+  /** Eats the grass where it stands, or runs to the best free plot of grass. A hungry hare takes
+      any grass. The others are choosy, so they leave a place before it is bare. */
   lookForGrass(i) {
     const { hares, grass, grassPerSide, settings } = this;
+    const isHungry = hares.satiation[i] < settings.hareHungry;
+    const least = isHungry ? BITE : GOOD_GRASS * BITE;
     const plot = this.plotAt(hares.x[i], hares.y[i]);
-    if (grass[plot] === 1) {
-      this.eatGrass(i, plot);
+    if (grass[plot] >= least) {
+      grass[plot] -= BITE;
+      if (grass[plot] < BITE) {             // too little is left, the grass dies off
+        grass[plot] = 0;
+        this.bareSpeed[plot] = 1 / (BARE_SLOWNESS * (0.3 + 1.4 * this.random()));
+      }
+      this.eat(i);
       return;
     }
 
     // It loses its goal if somebody has eaten the grass or if a nearer hare wants it
     let goal = hares.grassGoal[i];
     if (this.isLookingAround(hares, i)) {
-      goal = this.nearestGrass(i);
-    } else if (goal !== NOBODY && !this.isFreeFor(i, goal)) {
+      goal = this.findGrass(i, least);
+    } else if (goal !== NOBODY && (grass[goal] < least || !this.isFreeFor(i, goal))) {
       goal = NOBODY;
     }
     hares.grassGoal[i] = goal;
     if (goal === NOBODY) {
-      this.keepDistance(hares, i, this.hareBoxes, settings.hareSpacing, settings.hareSpeed);
+      this.stroll(hares, i, this.hareBoxes, settings.hareSpacing, settings.hareSpeed,
+        this.grassMap);
       return;
     }
     this.takenBy[goal] = hares.id[i];
@@ -565,14 +776,11 @@ class Model {
       (Math.floor(goal / grassPerSide) + 0.5) * GRASS_PLOT, settings.hareSpeed);
   }
 
-  eatGrass(i, plot) {
+  eat(i) {
     const { hares, settings } = this;
-    this.grass[plot] = 0;
-    // It grows again in 0.1 to 1.9 times the usual time. If all grass came back at the same
-    // moment, all hares would starve before that.
-    this.grassSpeed[plot] = 1 / (0.1 + 1.8 * this.random());
     hares.grassGoal[i] = NOBODY;
     hares.sinceMeal[i] = 0;
+    hares.satiation[i] += settings.hareMealEvery / settings.hareDigestTime;
     hares.nextMeal[i] = settings.hareMealEvery;
     hares.busy[i] = settings.hareEatTime;
     hares.action[i] = EATS;
@@ -586,11 +794,12 @@ class Model {
     const count = lynxes.count;
     const sight = settings.lynxSight * settings.lynxSpeed;
     this.findPairs(this.lynxPairs, settings.lynxAdultAge, sight,
-      (i) => lynxes.sinceMeal[i] < settings.lynxMateTime);
+      (i) => lynxes.satiation[i] >= settings.lynxEnough);
     for (let i = 0; i < count; i += 1) {
-      this.passTime(lynxes, i);
+      this.passTime(lynxes, i, settings.lynxDigestTime);
       if (this.isBirth(lynxes, i)) {
-        this.giveBirth(lynxes, i, settings.lynxLitter, settings.lynxPause);
+        const litter = this.litterOf(lynxes, i, settings.lynxLitter, settings.lynxEnough);
+        this.giveBirth(lynxes, i, litter, settings.lynxPause);
       }
       if (this.isStruck(lynxes, i)) {
         this.die(lynxes, i, 'struck');
@@ -608,64 +817,84 @@ class Model {
     }
   }
 
-  /** After a meal it runs to a mate or strolls. Then it hunts again. */
+  /** If it has eaten enough lately, it runs to a mate. Otherwise it hunts. If there is no hare for
+      it, it trots to where many hares are. */
   decideLynx(i) {
     const { lynxes, settings } = this;
-    const { lynxSpeed, lynxPregnancy, lynxMateTime } = settings;
+    const isFull = lynxes.sinceMeal[i] < settings.lynxFullTime;
     lynxes.action[i] = WALKS;
     if (lynxes.busy[i] > 0) {
       lynxes.busy[i] -= STEP_TIME;
       lynxes.action[i] = EATS;
-    } else if (lynxes.sinceMeal[i] < lynxMateTime
-      && this.runToMate(this.lynxPairs, i, lynxSpeed, lynxPregnancy)) {
+    } else if (this.runToMate(this.lynxPairs, i, settings.lynxSpeed, settings.lynxPregnancy)) {
       // It is on its way to a mate
+    } else if (isFull) {
+      this.stroll(lynxes, i, this.lynxBoxes, settings.lynxSpacing, settings.lynxStrollSpeed, null);
     } else if (!this.hunt(i)) {
-      this.keepDistance(lynxes, i, this.lynxBoxes, settings.lynxSpacing, settings.hareSpeed);
+      this.stroll(lynxes, i, this.lynxBoxes, settings.lynxSpacing, settings.lynxTrotSpeed,
+        this.hareMap);
     }
   }
 
-  /** Runs to the nearest hare, but only if no other lynx is nearer to it. So they do not hunt the
-      same hares, and every lynx has an area of its own. It does not see hares in bushes. Returns
-      false if it is full or has no hare for itself. */
+  /** Runs to its prey. Returns false if there is none. Like the hares with the grass, it loses its
+      prey if a nearer lynx wants it. */
   hunt(i) {
     const { hares, lynxes, settings } = this;
-    if (lynxes.sinceMeal[i] < settings.lynxFullTime) {
-      return false;
+    let prey = lynxes.prey[i];
+    if (this.isLookingAround(lynxes, i) || (prey !== NOBODY && !this.isFreePrey(i, prey))) {
+      prey = this.hareBoxes.findBest(lynxes, i, settings.lynxSight * settings.lynxSpeed,
+        (hare) => this.isFreePrey(i, hare));
+      lynxes.prey[i] = prey;
     }
-    const prey = this.hareBoxes.findNearest(lynxes.x[i], lynxes.y[i],
-      settings.lynxSight * settings.lynxSpeed,
-      (hare) => !hares.isHidden[hare] && this.isNearestLynx(i, hare));
     if (prey === NOBODY) {
       return false;
     }
+    hares.hunter[prey] = lynxes.id[i];
+    hares.huntedAt[prey] = this.steps;
+    hares.hunterDistance[prey] = this.squareToHare(i, prey);
     lynxes.action[i] = HUNTS;
     if (this.runToAnimal(lynxes, i, hares, prey, settings.lynxSpeed)) {
       this.deaths.eaten += 1;
       this.die(hares, prey, 'eaten');
+      lynxes.prey[i] = NOBODY;
       lynxes.sinceMeal[i] = 0;
+      lynxes.satiation[i] += settings.lynxMealEvery / settings.lynxDigestTime;
       lynxes.busy[i] = 0.5 * settings.lynxFullTime;
       lynxes.action[i] = EATS;
     }
     return true;
   }
 
-  isNearestLynx(i, hare) {
+  /** It does not see hares in bushes, and it leaves two kinds of hares to other lynxes: those that
+      already flee from another one, and those that a nearer one hunts. So lynxes do not hunt
+      together. */
+  isFreePrey(i, hare) {
+    const { hares, lynxes } = this;
+    const enemy = hares.enemy[hare];
+    if (hares.isDead[hare] || hares.isHidden[hare] || (enemy !== NOBODY && enemy !== i)) {
+      return false;
+    }
+    return this.steps - hares.huntedAt[hare] > 1 || hares.hunter[hare] === lynxes.id[i]
+      || this.squareToHare(i, hare) < hares.hunterDistance[hare];
+  }
+
+  squareToHare(i, hare) {
     const { hares, lynxes } = this;
     const x = hares.x[hare] - lynxes.x[i];
     const y = hares.y[hare] - lynxes.y[i];
-    const distance = Math.sqrt(x * x + y * y);
-    return this.lynxBoxes.findNearest(hares.x[hare], hares.y[hare], distance,
-      (other) => other !== i) === NOBODY;
+    return x * x + y * y;
   }
 
 
   // ----- What both species do -----
 
-  passTime(animals, i) {
+  /** digestTime: the longer, the more slowly its satiation sinks. */
+  passTime(animals, i, digestTime) {
     animals.lastX[i] = animals.x[i];
     animals.lastY[i] = animals.y[i];
     animals.age[i] += STEP_TIME;
     animals.sinceMeal[i] += STEP_TIME;
+    animals.satiation[i] -= (animals.satiation[i] * STEP_TIME) / digestTime;
     if (animals.pause[i] > 0) {
       animals.pause[i] -= STEP_TIME;
     }
@@ -704,17 +933,46 @@ class Model {
     return (this.steps + animals.id[i]) % LOOK_EVERY === 0;
   }
 
-  /** Both species are loners: if another one is too close, it turns away from it. */
-  keepDistance(animals, i, boxes, spacing, speed) {
+  /** Without a goal, an animal follows its course in wide curves. map: the InnerMap that pulls it
+      to better places, or null. */
+  stroll(animals, i, boxes, spacing, speed, map) {
     if (this.isLookingAround(animals, i)) {
-      const x = animals.x[i];
-      const y = animals.y[i];
-      const other = boxes.findNearest(x, y, spacing, (neighbor) => neighbor !== i);
-      if (other !== NOBODY) {
-        this.look(animals, i, x - animals.x[other], y - animals.y[other]);
-      }
+      this.chooseCourse(animals, i, boxes, spacing, map);
     }
-    this.wander(animals, i, speed);
+    this.run(animals, i, animals.courseX[i], animals.courseY[i], speed, SLIGHT_TURN);
+  }
+
+  /** Straight on with a small change by chance, but away from others of its species that are too
+      close, because both species are loners, and away from the edge of the meadow. */
+  chooseCourse(animals, i, boxes, spacing, map) {
+    const { size } = this.settings;
+    const x = animals.x[i];
+    const y = animals.y[i];
+    const change = 0.6 * (this.random() - 0.5);
+    let courseX = animals.directionX[i] - change * animals.directionY[i];
+    let courseY = animals.directionY[i] + change * animals.directionX[i];
+    boxes.visitAll(x, y, spacing, (other, square) => {
+      if (other !== i) {
+        const distance = Math.sqrt(square) || 1;
+        const push = 1.5 * (1 - distance / spacing);        // the closer, the stronger
+        courseX += (push * (x - animals.x[other])) / distance;
+        courseY += (push * (y - animals.y[other])) / distance;
+      }
+    });
+    courseX += 2 * (Math.max(0, 1 - x / EDGE) - Math.max(0, 1 - (size - x) / EDGE));
+    courseY += 2 * (Math.max(0, 1 - y / EDGE) - Math.max(0, 1 - (size - y) / EDGE));
+    if (map !== null) {
+      map.findPull(this.plotAt(x, y));
+      courseX += MAP_PULL * map.pullX;
+      courseY += MAP_PULL * map.pullY;
+    }
+    animals.courseX[i] = courseX;
+    animals.courseY[i] = courseY;
+  }
+
+  keepCourse(animals, i) {
+    animals.courseX[i] = animals.directionX[i];
+    animals.courseY[i] = animals.directionY[i];
   }
 
   isBirth(animals, i) {
@@ -723,6 +981,13 @@ class Model {
     }
     animals.pregnant[i] -= STEP_TIME;
     return animals.pregnant[i] <= 0;
+  }
+
+  /** Food decides about the number of young: the largest litter if the mother has eaten as much as
+      she likes, and no young if her satiation has sunk to enough. */
+  litterOf(animals, mother, largest, enough) {
+    const share = (animals.satiation[mother] - enough) / (1 - enough);
+    return largest * Math.max(0, Math.min(1, share));
   }
 
   /** litter: young on average. With 2.5 there are 2 or 3 of them. */
@@ -763,9 +1028,29 @@ class Model {
     }
   }
 
-  /** One step in the direction x, y. At the edge of the meadow it turns around. */
-  run(animals, i, x, y, speed) {
-    this.look(animals, i, x, y);
+  /** Turns towards the direction x, y, which can have any length, but not too far in one step. */
+  turn(animals, i, x, y, most) {
+    const length = Math.sqrt(x * x + y * y);
+    if (length < 1e-9) {
+      return;
+    }
+    const oldX = animals.directionX[i];
+    const oldY = animals.directionY[i];
+    const cos = (oldX * x + oldY * y) / length;             // of the angle between both
+    if (cos >= most.cos) {
+      this.look(animals, i, x, y);
+      return;
+    }
+    const sin = oldX * y - oldY * x < 0 ? -most.sin : most.sin;             // to the left or right
+    this.look(animals, i, oldX * most.cos - oldY * sin, oldX * sin + oldY * most.cos);
+  }
+
+  /** One step in a curve towards the direction x, y. At the edge of the meadow it turns around. */
+  run(animals, i, x, y, speed, most = SHARP_TURN) {
+    this.turn(animals, i, x, y, most);
+    if (most === SHARP_TURN) {
+      this.keepCourse(animals, i);
+    }
     const last = this.settings.size - 0.01;
     animals.x[i] += animals.directionX[i] * speed * STEP_TIME;
     animals.y[i] += animals.directionY[i] * speed * STEP_TIME;
@@ -828,14 +1113,6 @@ class Model {
     }
     this.run(animals, i, x, y, speed);
     return false;
-  }
-
-  /** Walks on and changes the direction a little by chance. */
-  wander(animals, i, speed) {
-    const turn = (this.random() - 0.5) * 0.5;
-    const x = animals.directionX[i] - turn * animals.directionY[i];
-    const y = animals.directionY[i] + turn * animals.directionX[i];
-    this.run(animals, i, x, y, speed);
   }
 
 
@@ -934,24 +1211,25 @@ class Model {
     return Math.sqrt(x * x + y * y);
   }
 
-  /** Is the grass grown, and is no nearer hare on its way to it? */
+  /** Is there something to eat, and is no nearer hare on its way to it? */
   isFreeFor(i, plot) {
-    if (this.grass[plot] < 1) {
+    if (this.grass[plot] < BITE) {
       return false;
     }
     return this.steps - this.takenAt[plot] > 1 || this.takenBy[plot] === this.hares.id[i]
       || this.distanceToPlot(i, plot) < this.takenFrom[plot];
   }
 
-  /** The nearest free plot of grass that the hare sees, or NOBODY. It looks in rings around it. */
-  nearestGrass(i) {
+  /** The free plot that feels nearest and has at least so much grass, or NOBODY. It looks in rings
+      around the hare. */
+  findGrass(i, least) {
     const { hares, grass, grassPerSide } = this;
     const plot = this.plotAt(hares.x[i], hares.y[i]);
     const column = plot % grassPerSide;
     const row = Math.floor(plot / grassPerSide);
-    let nearest = NOBODY;
-    let smallest = Infinity;
-    for (let ring = 1; ring <= GRASS_SIGHT / GRASS_PLOT && nearest === NOBODY; ring += 1) {
+    let best = NOBODY;
+    let smallest = GRASS_SIGHT;
+    for (let ring = 1; (ring - 0.5) * GRASS_PLOT < smallest; ring += 1) {
       const firstRow = Math.max(0, row - ring);
       const lastRow = Math.min(grassPerSide - 1, row + ring);
       for (let r = firstRow; r <= lastRow; r += 1) {
@@ -959,18 +1237,18 @@ class Model {
         const step = isFullRow ? 1 : 2 * ring;                    // otherwise only both ends
         for (let c = column - ring; c <= column + ring; c += step) {
           const candidate = r * grassPerSide + c;
-          if (c < 0 || c >= grassPerSide || grass[candidate] < 1 || !this.isFreeFor(i, candidate)) {
+          if (c < 0 || c >= grassPerSide || grass[candidate] < least) {
             continue;
           }
-          const distance = this.distanceToPlot(i, candidate);
-          if (distance < smallest) {
+          const distance = feltDistance(hares, i, (c + 0.5) * GRASS_PLOT, (r + 0.5) * GRASS_PLOT);
+          if (distance < smallest && this.isFreeFor(i, candidate)) {
             smallest = distance;
-            nearest = candidate;
+            best = candidate;
           }
         }
       }
     }
-    return nearest;
+    return best;
   }
 }
 

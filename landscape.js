@@ -94,11 +94,11 @@ const grassPicture = new THREE.DataTexture(grassPixels, grassPerSide, grassPerSi
 grassPicture.magFilter = THREE.LinearFilter;
 grassPicture.minFilter = THREE.LinearFilter;
 
-/** Takes over the grass of the model. Hares can eat it when it is fully grown, and only then it
-    looks green: green means edible. */
+/** Takes over the grass of the model. It gets thinner with every bite. Where it is brown, there is
+    nothing left to eat. */
 function showGrass(model) {
   for (let plot = 0; plot < grassPixels.length; plot += 1) {
-    grassPixels[plot] = 255 * smoothStep(0.85, 1, model.grass[plot]);
+    grassPixels[plot] = 255 * model.grass[plot];
   }
   grassPicture.needsUpdate = true;
 }
@@ -129,10 +129,13 @@ const MEADOW = `
       + 0.16 * sin(spot.x * 0.21 + 1.1) * sin(spot.y * 0.18);
   }
 
-  // From 0 (eaten) to 1 (grown). The noise hides the straight edges of the plots.
+  // How dense the grass is, from 0 (bare) to 1. The noise hides the edges of the plots, and the
+  // less grass is left, the more bare spots there are between the tufts.
   float grassAt(vec2 spot) {
-    vec2 shift = texture2D(noisePicture, spot * 0.05).rg - 0.5;
-    return texture2D(grassPicture, (spot + 2.2 * shift) / ${SIZE}.0 + 0.5).r;
+    vec2 shift = texture2D(noisePicture, spot * 0.03).rg - 0.5;
+    float left = texture2D(grassPicture, (spot + 5.0 * shift) / ${SIZE}.0 + 0.5).r;
+    float spots = texture2D(noisePicture, spot * 0.045 + 0.37).g;
+    return smoothstep(0.0, 0.3, left - 0.55 * spots + 0.08) * smoothstep(0.08, 0.2, left);
   }
 
   vec3 meadowColor(vec2 spot) {
