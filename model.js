@@ -85,7 +85,7 @@ const SHARP_TURN = { cos: 0.766, sin: 0.643 };        // 40 degrees, to a goal o
 const SLIGHT_TURN = { cos: 0.9848, sin: 0.1736 };     // 10 degrees, when they stroll
 const STORM_DELAY = 1;        // a thunderstorm begins with darkness, then lightning strikes
 const STORM_TIME = 4;
-const NOBODY = -1;
+const NOBODY = -1;            // no animal and no plot. -1, because the numbers begin with 0
 
 // What an animal is doing, for the drawing
 const WALKS = 0;
@@ -113,7 +113,7 @@ class Population {
   constructor(limit) {
     this.limit = limit;       // there is room for so many animals
     this.count = 0;           // so many are alive
-    this.lists = [];
+    this.lists = [];          // all lists below, so that they can be copied together
     this.x = this.addList();          // place on the meadow
     this.y = this.addList();
     this.lastX = this.addList();      // place one step before, only for the drawing
@@ -184,6 +184,8 @@ class Boxes {
     this.next = new Int32Array(animals.limit);                    // the one after it
   }
 
+  /** Puts every animal into the box where it stands. The animals of a box form a chain: first[box]
+      is one of them, next[i] the one after animal i, and NOBODY ends the chain. */
   fill() {
     const { animals, perSide, first, next } = this;
     first.fill(NOBODY);
@@ -195,7 +197,8 @@ class Boxes {
     }
   }
 
-  /** Calls visit(i, distance) for every animal within the radius. The distance is a square. */
+  /** Calls visit(i, distance) for every animal within the radius. The distance is given as its
+      square, distance * distance: that saves a square root, and the order stays the same. */
   visitAll(x, y, radius, visit) {
     const { animals, perSide, first, next } = this;
     const firstColumn = Math.max(0, Math.floor((x - radius) / BOX_SIZE));
@@ -400,13 +403,13 @@ class Pairs {
     }
   }
 
-  /** Is animal i nearer to the goal than its rival? */
+  /** Is animal i nearer to the goal than its rival? Both distances are compared as squares. */
   isNearer(i, rival, goal) {
     const { x, y } = this.animals;
-    const own = (x[i] - x[goal]) * (x[i] - x[goal]) + (y[i] - y[goal]) * (y[i] - y[goal]);
-    const other = (x[rival] - x[goal]) * (x[rival] - x[goal])
+    const ownSquare = (x[i] - x[goal]) * (x[i] - x[goal]) + (y[i] - y[goal]) * (y[i] - y[goal]);
+    const rivalSquare = (x[rival] - x[goal]) * (x[rival] - x[goal])
       + (y[rival] - y[goal]) * (y[rival] - y[goal]);
-    return own < other;
+    return ownSquare < rivalSquare;
   }
 }
 
@@ -447,6 +450,7 @@ class Model {
 
   // ----- Start -----
 
+  /** Everything as at the beginning: random numbers, meadow and animals. */
   start(seed) {
     const { size, haresAtStart, lynxesAtStart } = this.settings;
     this.startRandom(seed);
@@ -512,6 +516,8 @@ class Model {
     }
   }
 
+  /** A new animal at this place, female or male by chance. A newborn (age 0) first hops away from
+      its mother. If there is no room left, nothing happens. */
   addAnimal(animals, x, y, age) {
     if (animals.count >= animals.limit) {
       return;
@@ -532,7 +538,7 @@ class Model {
     animals.leaving[i] = age === 0 ? 1.5 : 0;
     animals.grassGoal[i] = NOBODY;
     animals.prey[i] = NOBODY;
-    animals.huntedAt[i] = -2;               // nobody hunts it
+    animals.huntedAt[i] = -2;               // long ago, so nobody hunts it, see isFreePrey()
     animals.satiation[i] = age === 0 ? 0.5 : 0.8;
     animals.id[i] = this.nextId;
     this.nextId += 1;
@@ -543,6 +549,8 @@ class Model {
 
   // ----- One step -----
 
+  /** Lets STEP_TIME pass, a tenth of a second: the grass grows, every animal decides and moves,
+      immigrants and hunters come, and at the end the dead are removed. */
   step() {
     this.steps += 1;
     this.time = this.steps * STEP_TIME;
@@ -559,6 +567,7 @@ class Model {
     this.removeDead();
   }
 
+  /** Removes the dead animals of both species from their lists. */
   removeDead() {
     this.hares.removeDead();
     this.keepPrey();
@@ -579,11 +588,11 @@ class Model {
   removeOldCarcasses() {
     const { carcasses, time } = this;
     const { carcassTime } = this.settings;
-    let old = 0;
-    while (old < carcasses.length && time - carcasses[old].time > carcassTime) {
-      old += 1;
+    let tooOld = 0;           // so many at the beginning of the list
+    while (tooOld < carcasses.length && time - carcasses[tooOld].time > carcassTime) {
+      tooOld += 1;
     }
-    carcasses.splice(0, old);
+    carcasses.splice(0, tooOld);
   }
 
   /** Grass always grows again as long as something is left. Where hares eat too often, it dies
@@ -637,6 +646,8 @@ class Model {
 
   // ----- Hares; i is the number of the animal in its population -----
 
+  /** Every hare grows older and hungrier, perhaps gives birth or dies, and then decides what to
+      do. */
   moveHares() {
     const { hares, settings } = this;
     const count = hares.count;              // without the young that are born in this step
@@ -715,18 +726,18 @@ class Model {
     if (bush === NOBODY) {
       return false;
     }
-    const x = this.bushX[bush] - hares.x[i];
-    const y = this.bushY[bush] - hares.y[i];
-    const distance = Math.sqrt(x * x + y * y);
-    const lynxX = this.bushX[bush] - lynxes.x[enemy];
-    const lynxY = this.bushY[bush] - lynxes.y[enemy];
-    const lynxDistance = Math.sqrt(lynxX * lynxX + lynxY * lynxY);
+    const wayX = this.bushX[bush] - hares.x[i];
+    const wayY = this.bushY[bush] - hares.y[i];
+    const distance = Math.sqrt(wayX * wayX + wayY * wayY);
+    const lynxWayX = this.bushX[bush] - lynxes.x[enemy];
+    const lynxWayY = this.bushY[bush] - lynxes.y[enemy];
+    const lynxDistance = Math.sqrt(lynxWayX * lynxWayX + lynxWayY * lynxWayY);
     const isFirst = distance / settings.hareSpeed < lynxDistance / settings.lynxSpeed;
     if (!hares.isHidden[i] && !isFirst) {
       return false;
     }
     if (distance > 1) {                     // there is room for several hares around the middle
-      this.run(hares, i, x, y, settings.hareSpeed);
+      this.run(hares, i, wayX, wayY, settings.hareSpeed);
     }
     return true;
   }
@@ -755,9 +766,9 @@ class Model {
   lookForGrass(i) {
     const { hares, grass, grassPerSide, settings } = this;
     const isHungry = hares.satiation[i] < settings.hareHungry;
-    const least = isHungry ? BITE : GOOD_GRASS * BITE;
+    const leastGrass = isHungry ? BITE : GOOD_GRASS * BITE;
     const plot = this.plotAt(hares.x[i], hares.y[i]);
-    if (grass[plot] >= least) {
+    if (grass[plot] >= leastGrass) {
       grass[plot] -= BITE;
       if (grass[plot] < BITE) {             // too little is left, the grass dies off
         grass[plot] = 0;
@@ -770,8 +781,8 @@ class Model {
     // It loses its goal if somebody has eaten the grass or if a nearer hare wants it
     let goal = hares.grassGoal[i];
     if (this.isLookingAround(hares, i)) {
-      goal = this.findGrass(i, least);
-    } else if (goal !== NOBODY && (grass[goal] < least || !this.isFreeFor(i, goal))) {
+      goal = this.findGrass(i, leastGrass);
+    } else if (goal !== NOBODY && (grass[goal] < leastGrass || !this.isFreeFor(i, goal))) {
       goal = NOBODY;
     }
     hares.grassGoal[i] = goal;
@@ -780,6 +791,7 @@ class Model {
         this.grassMap);
       return;
     }
+    // The plot belongs to this hare, until a nearer one wants it, see isFreeFor()
     this.takenBy[goal] = hares.id[i];
     this.takenAt[goal] = this.steps;
     this.takenFrom[goal] = this.distanceToPlot(i, goal);
@@ -787,6 +799,8 @@ class Model {
       (Math.floor(goal / grassPerSide) + 0.5) * GRASS_PLOT, settings.hareSpeed);
   }
 
+  /** A meal: the hare stands still for a moment, its satiation rises, and it does not want to eat
+      again for a while. */
   eat(i) {
     const { hares, settings } = this;
     hares.grassGoal[i] = NOBODY;
@@ -800,6 +814,8 @@ class Model {
 
   // ----- Lynxes -----
 
+  /** Like moveHares(): every lynx grows older and hungrier, perhaps gives birth or dies, and then
+      decides what to do. */
   moveLynxes() {
     const { lynxes, settings } = this;
     const count = lynxes.count;
@@ -889,11 +905,12 @@ class Model {
       || this.squareToHare(i, hare) < hares.hunterDistance[hare];
   }
 
+  /** The distance from lynx i to the hare, as a square. */
   squareToHare(i, hare) {
     const { hares, lynxes } = this;
-    const x = hares.x[hare] - lynxes.x[i];
-    const y = hares.y[hare] - lynxes.y[i];
-    return x * x + y * y;
+    const wayX = hares.x[hare] - lynxes.x[i];
+    const wayY = hares.y[hare] - lynxes.y[i];
+    return wayX * wayX + wayY * wayY;
   }
 
 
@@ -962,14 +979,15 @@ class Model {
     const change = 0.6 * (this.random() - 0.5);
     let courseX = animals.directionX[i] - change * animals.directionY[i];
     let courseY = animals.directionY[i] + change * animals.directionX[i];
-    boxes.visitAll(x, y, spacing, (other, square) => {
+    boxes.visitAll(x, y, spacing, (other, squaredDistance) => {
       if (other !== i) {
-        const distance = Math.sqrt(square) || 1;
+        const distance = Math.sqrt(squaredDistance) || 1;
         const push = 1.5 * (1 - distance / spacing);        // the closer, the stronger
         courseX += (push * (x - animals.x[other])) / distance;
         courseY += (push * (y - animals.y[other])) / distance;
       }
     });
+    // Near the edge a push inwards, which grows from 0 at the distance EDGE to 2 at the edge
     courseX += 2 * (Math.max(0, 1 - x / EDGE) - Math.max(0, 1 - (size - x) / EDGE));
     courseY += 2 * (Math.max(0, 1 - y / EDGE) - Math.max(0, 1 - (size - y) / EDGE));
     if (map !== null) {
@@ -981,11 +999,13 @@ class Model {
     animals.courseY[i] = courseY;
   }
 
+  /** When it strolls again, it goes on in the direction in which it looks now. */
   keepCourse(animals, i) {
     animals.courseX[i] = animals.directionX[i];
     animals.courseY[i] = animals.directionY[i];
   }
 
+  /** Counts down the pregnancy. True in the step of the birth. */
   isBirth(animals, i) {
     if (animals.pregnant[i] <= 0) {
       return false;
@@ -1040,8 +1060,9 @@ class Model {
     }
   }
 
-  /** Turns towards the direction x, y, which can have any length, but not too far in one step. */
-  turn(animals, i, x, y, most) {
+  /** Turns towards the direction x, y, which can have any length, but not farther than
+      largestTurn in one step: SHARP_TURN or SLIGHT_TURN. */
+  turn(animals, i, x, y, largestTurn) {
     const length = Math.sqrt(x * x + y * y);
     if (length < 1e-9) {
       return;
@@ -1049,29 +1070,33 @@ class Model {
     const oldX = animals.directionX[i];
     const oldY = animals.directionY[i];
     const cos = (oldX * x + oldY * y) / length;             // of the angle between both
-    if (cos >= most.cos) {
+    if (cos >= largestTurn.cos) {
       this.look(animals, i, x, y);
       return;
     }
-    const sin = oldX * y - oldY * x < 0 ? -most.sin : most.sin;             // to the left or right
-    this.look(animals, i, oldX * most.cos - oldY * sin, oldX * sin + oldY * most.cos);
+    // Turned by the largest angle, to the left or to the right
+    let sin = largestTurn.sin;
+    if (oldX * y - oldY * x < 0) {
+      sin = -largestTurn.sin;
+    }
+    this.look(animals, i, oldX * largestTurn.cos - oldY * sin, oldX * sin + oldY * largestTurn.cos);
   }
 
   /** One step in a curve towards the direction x, y. At the edge of the meadow it turns around. */
-  run(animals, i, x, y, speed, most = SHARP_TURN) {
-    this.turn(animals, i, x, y, most);
-    if (most === SHARP_TURN) {
+  run(animals, i, x, y, speed, largestTurn = SHARP_TURN) {
+    this.turn(animals, i, x, y, largestTurn);
+    if (largestTurn === SHARP_TURN) {
       this.keepCourse(animals, i);
     }
-    const last = this.settings.size - 0.01;
+    const farthest = this.settings.size - 0.01;             // the largest place on the meadow
     animals.x[i] += animals.directionX[i] * speed * STEP_TIME;
     animals.y[i] += animals.directionY[i] * speed * STEP_TIME;
-    if (animals.x[i] < 0 || animals.x[i] > last) {
-      animals.x[i] = Math.max(0, Math.min(last, animals.x[i]));
+    if (animals.x[i] < 0 || animals.x[i] > farthest) {
+      animals.x[i] = Math.max(0, Math.min(farthest, animals.x[i]));
       animals.directionX[i] *= -1;
     }
-    if (animals.y[i] < 0 || animals.y[i] > last) {
-      animals.y[i] = Math.max(0, Math.min(last, animals.y[i]));
+    if (animals.y[i] < 0 || animals.y[i] > farthest) {
+      animals.y[i] = Math.max(0, Math.min(farthest, animals.y[i]));
       animals.directionY[i] *= -1;
     }
     if (animals === this.lynxes) {
@@ -1102,9 +1127,9 @@ class Model {
     const awayY = lynxes.lastY[i] + lynxes.directionY[i] * step - this.bushY[bush];
     const distance = Math.sqrt(awayX * awayX + awayY * awayY) || 1;
     const stretch = Math.max(1, (BUSH_RADIUS + 0.01) / distance);           // not inside
-    const last = this.settings.size - 0.01;
-    lynxes.x[i] = Math.max(0, Math.min(last, this.bushX[bush] + awayX * stretch));
-    lynxes.y[i] = Math.max(0, Math.min(last, this.bushY[bush] + awayY * stretch));
+    const farthest = this.settings.size - 0.01;
+    lynxes.x[i] = Math.max(0, Math.min(farthest, this.bushX[bush] + awayX * stretch));
+    lynxes.y[i] = Math.max(0, Math.min(farthest, this.bushY[bush] + awayY * stretch));
   }
 
   /** One step towards a place, but not beyond it. */
@@ -1150,6 +1175,7 @@ class Model {
     return true;
   }
 
+  /** Counts down the time until the lightning. True in the step in which it strikes. */
   isStruck(animals, i) {
     if (animals.lightning[i] === 0) {
       return false;
@@ -1174,9 +1200,10 @@ class Model {
     if (this.random() >= (perMinute / 60) * STEP_TIME) {
       return;
     }
+    // It begins with any animal and takes the first one that can be seen
     const first = Math.floor(this.random() * animals.count);
     for (let k = 0; k < animals.count; k += 1) {
-      const i = (first + k) % animals.count;
+      const i = (first + k) % animals.count;          // after the last one comes animal 0
       if (!animals.isDead[i] && !animals.isHidden[i]) {
         this.shoot(animals, i);
         return;
@@ -1186,8 +1213,8 @@ class Model {
 
   /** The animal lies there like a starved one. Between two steps, removeDead() has to follow. */
   shoot(animals, i) {
-    const number = animals === this.hares ? 'haresShot' : 'lynxesShot';
-    this.deaths[number] += 1;
+    const counter = animals === this.hares ? 'haresShot' : 'lynxesShot';
+    this.deaths[counter] += 1;
     this.die(animals, i, 'shot');
   }
 
@@ -1245,11 +1272,12 @@ class Model {
     return row * grassPerSide + column;
   }
 
+  /** The distance from hare i to the middle of the plot. */
   distanceToPlot(i, plot) {
     const { hares, grassPerSide } = this;
-    const x = ((plot % grassPerSide) + 0.5) * GRASS_PLOT - hares.x[i];
-    const y = (Math.floor(plot / grassPerSide) + 0.5) * GRASS_PLOT - hares.y[i];
-    return Math.sqrt(x * x + y * y);
+    const wayX = ((plot % grassPerSide) + 0.5) * GRASS_PLOT - hares.x[i];
+    const wayY = (Math.floor(plot / grassPerSide) + 0.5) * GRASS_PLOT - hares.y[i];
+    return Math.sqrt(wayX * wayX + wayY * wayY);
   }
 
   /** Is there something to eat, and is no nearer hare on its way to it? */
@@ -1261,9 +1289,9 @@ class Model {
       || this.distanceToPlot(i, plot) < this.takenFrom[plot];
   }
 
-  /** The free plot that feels nearest and has at least so much grass, or NOBODY. It looks in rings
+  /** The free plot that feels nearest and has at least leastGrass, or NOBODY. It looks in rings
       around the hare. */
-  findGrass(i, least) {
+  findGrass(i, leastGrass) {
     const { hares, grass, grassPerSide } = this;
     const plot = this.plotAt(hares.x[i], hares.y[i]);
     const column = plot % grassPerSide;
@@ -1278,7 +1306,7 @@ class Model {
         const step = isFullRow ? 1 : 2 * ring;                    // otherwise only both ends
         for (let c = column - ring; c <= column + ring; c += step) {
           const candidate = r * grassPerSide + c;
-          if (c < 0 || c >= grassPerSide || grass[candidate] < least) {
+          if (c < 0 || c >= grassPerSide || grass[candidate] < leastGrass) {
             continue;
           }
           const distance = feltDistance(hares, i, (c + 0.5) * GRASS_PLOT, (r + 0.5) * GRASS_PLOT);

@@ -23,6 +23,7 @@ function paintPicture(paint) {
   return finishPicture(pixels, PIXELS);
 }
 
+/** Turns the pixels into a picture for the graphics card, with smaller copies for far away. */
 function finishPicture(pixels, pixelsPerSide) {
   pixels.set([255, 255, 255, 255]);               // the corner without gaps, see addPoint()
   const picture = new THREE.DataTexture(pixels, pixelsPerSide, pixelsPerSide, THREE.RGBAFormat);
@@ -351,11 +352,13 @@ function addTwigs(body, balls, number, size, darkColor, lightColor) {
     along.addScaledVector(outwards, 0.9 * (random() - 0.5)).normalize();
     const brightness = (0.2 + 0.8 * (y / highest)) * (0.7 + 0.3 * random());
     const color = dark.clone().lerp(light, brightness);
-    const corner = (a, b) => body.addPoint(
-      x + (along.x * a + across.x * b) * size,
-      y + (along.y * a + across.y * b) * size,
-      z + (along.z * a + across.z * b) * size,
-      outwards.x, outwards.y + 0.4, outwards.z, color, [0.5 + a / 2, 0.5 + b / 2]);
+    // alongSide and acrossSide are -1 or 1: the four corners of the picture
+    const corner = (alongSide, acrossSide) => body.addPoint(
+      x + (along.x * alongSide + across.x * acrossSide) * size,
+      y + (along.y * alongSide + across.y * acrossSide) * size,
+      z + (along.z * alongSide + across.z * acrossSide) * size,
+      outwards.x, outwards.y + 0.4, outwards.z, color,
+      [0.5 + alongSide / 2, 0.5 + acrossSide / 2]);
     body.addSquare(corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1));
   }
 }
@@ -385,6 +388,7 @@ function buildAspen() {
   return body.finish();
 }
 
+/** A stone: a ball with dents and bumps from the noise, flat at the bottom. */
 function buildRock() {
   const shape = new THREE.IcosahedronGeometry(1, 2);
   const points = shape.attributes.position;
@@ -400,7 +404,7 @@ function buildRock() {
 const leafPicture = paintLeaves();
 const needlePicture = paintNeedles();
 const skirtPicture = paintSkirt();
-const grassBladesPicture = paintGrass();
+const grassBladesPicture = paintGrass();  // not grassPicture, the model's grass in landscape.js
 const crowds = {};            // all plants and stones on the meadow
 
 const FOREST_TREES = 3000;
@@ -438,6 +442,8 @@ function plantForest() {
   }
 }
 
+/** The crowds for the plants on the meadow. Where they stand comes from the model, see
+    plantMeadow(). */
 function buildMeadowPlants() {
   const leaves = createPlantMaterial(0.012, leafPicture);
   crowds.nearBushes = addCrowd(buildBush(true), leaves, 1600);
@@ -653,6 +659,7 @@ function moveGroundCover(x, z, cameraDistance) {
   }
 }
 
+/** Everything that grows, once at the start. */
 function buildPlants() {
   plantForest();
   buildMeadowPlants();

@@ -42,6 +42,7 @@ function createNoise(seed) {
     return between(front, back, partZ);
   };
 }
+// Two noises that do not resemble each other, for different things
 const noiseA = createNoise(7);
 const noiseB = createNoise(8);
 
@@ -86,7 +87,7 @@ function drawNoise() {
 }
 const noisePicture = drawNoise();
 
-// Where one sees grass on the meadow: one pixel per plot of the model
+// Where one sees grass on the meadow: one pixel per plot of the model, 255 is fully grown
 const grassPerSide = Math.floor(SIZE / GRASS_PLOT);
 const grassPixels = new Uint8Array(grassPerSide * grassPerSide);
 const grassPicture = new THREE.DataTexture(grassPixels, grassPerSide, grassPerSide,
@@ -185,20 +186,23 @@ function landscapeHeight(x, z) {
 const PATCH = 86;
 const patchCenter = { value: new THREE.Vector2() };
 
-/** From -1 to 1 over the whole landscape: many small triangles on the meadow, large ones behind. */
-function spread(part) {
+/** Stretches a point of the net from -1 to 1 over the whole landscape: the points lie close
+    together on the meadow, which gets many small triangles, and far apart behind it. */
+function gridToLandscape(part) {
   const inner = 170 * (Math.abs(part) / 0.55);
   const outer = Math.max(0, Math.abs(part) - 0.55) / 0.45;
   return Math.sign(part) * (inner + 480 * outer * outer);
 }
 
+/** The ground of the whole landscape: a net of triangles that follows landscapeHeight(). Its
+    colors come from the program for the graphics card: grass, earth, forest, rock and snow. */
 function buildGround() {
   const PARTS = 184;
   const shape = new THREE.PlaneGeometry(2, 2, PARTS, PARTS).rotateX(-Math.PI / 2);
   const points = shape.attributes.position;
   for (let i = 0; i < points.count; i += 1) {
-    const x = spread(points.getX(i));
-    const z = spread(points.getZ(i));
+    const x = gridToLandscape(points.getX(i));
+    const z = gridToLandscape(points.getZ(i));
     points.setXYZ(i, x, landscapeHeight(x, z), z);
   }
   shape.computeVertexNormals();
@@ -271,6 +275,7 @@ const SLOPES = `
 
 // ----- Sky and light -----
 
+/** A large ball around everything, painted from inside: blue above, haze at the horizon, clouds. */
 function buildSky() {
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -387,6 +392,7 @@ function putCopy(crowd, i, x, y, z, sin, cos, tilt, width, height, length) {
   matrix[start + 15] = 1;
 }
 
+/** Everything except plants and animals, once at the start. */
 function buildLandscape() {
   buildSky();
   buildLight();

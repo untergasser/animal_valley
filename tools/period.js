@@ -45,13 +45,15 @@ function findPeaks(readings) {
   return peaks;
 }
 
-function describe(readings) {
-  if (readings.length === 0) {
+/** Median and spread of some durations, which are counted in readings. */
+function describe(durations) {
+  if (durations.length === 0) {
     return 'no clear peaks';
   }
-  const sorted = [...readings].sort((a, b) => a - b);
+  const sorted = [...durations].sort((a, b) => a - b);
+  // The duration in seconds below which this share of all durations lies
   const at = (share) => Math.round(sorted[Math.floor(sorted.length * share)] * READING_TIME);
-  return `median ${at(0.5)} s, 10 to 90 %: ${at(0.1)} to ${at(0.9)} s (n=${readings.length})`;
+  return `median ${at(0.5)} s, 10 to 90 %: ${at(0.1)} to ${at(0.9)} s (n=${durations.length})`;
 }
 
 function main() {

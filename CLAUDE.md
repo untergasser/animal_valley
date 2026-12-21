@@ -5,7 +5,8 @@ Canada lynxes makes Lotka-Volterra visible. Every animal is simulated on its own
 measured from that. Runs in the browser; the only library is Three.js, which is in the repository.
 Sister projects with the same rules: https://github.com/untergasser/neuron,
 https://github.com/untergasser/titration and https://github.com/untergasser/eudiometer
-Repository: https://github.com/untergasser/animal_valley (GPL-3.0)
+Repository: https://github.com/untergasser/animal_valley (GPL-3.0), online with GitHub Pages at
+https://untergasser.github.io/animal_valley/
 
 Status (2026-12-20): prototype. Tested in Firefox 161 and in WebKit (WebKitGTK 2.52), not yet in
 Chrome and not on a real iPad.
@@ -36,6 +37,8 @@ Chrome and not on a real iPad.
   experiments and 8 tasks (solutions fold out), figures as SVG in the page; linked as "Tutorial" in
   the footer, opens in a new tab
 - `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
+- `code_introduction.md`: explains the code for upper secondary students, with changes to try
+  out
 - `tools/`: web server, test and measurements, see Commands
 
 There is no build step, all pages are edited directly. The folder is complete as it is and can go to
@@ -98,10 +101,13 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
     quoted as in `TRANSLATIONS`. Every fact needs a source.
 13. **The code is also for upper secondary students to read:** meaningful names, short comments in
     simple English, no dense one-liners, 2 spaces per level, at most 100 characters per line.
+    `code_introduction.md` must match it: when names or values change, update it and measure its
+    numbers and "Try it yourself" again (seeds 1 to 20, minutes 5 to 25, as in the tutorial).
 
 ## As decided by the user
 
 - Three.js, settings can be changed, for students. Has to run on iPads.
+- For upper and middle secondary level (Oberstufe and Mittelstufe).
 - Valley surrounded by mountains, with plenty of meadows and a few trees. It is in Canada.
 - Hares and lynxes have to meet, are then pregnant for a while and have x young.
 - New mechanics, 1 day = about 1 second. Hares: see mates as far as they run in 20 s and approach
@@ -131,6 +137,9 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Interventions can be shown: a thunderstorm kills half of both species (Volterra's third law). The
   whole picture must never flash, because flickering light can cause seizures.
 - Animals never glide: hares sit and leap, lynxes put their paws down without sliding.
+- Animals do not run through each other and do not sit in each other. Only the drawing prevents
+  it, the model stays as it is: lynxes step aside (`makeRoom` in `movement.js`), a hare only
+  comes down where no other one rests (`takeOff`), in a bush on a free place of this bush.
 - Navigation with buttons: forward, back, turn, zoom in and out. Dragging works as before.
 - Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
   animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
@@ -138,8 +147,11 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - The curves are measured and only shown on demand. The settings are hidden at the start.
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
-- The hares keep the look they have. Lynxes are cute, not creepy: large pupils, eyes that lie flat
-  on the head and are a little pointed like those of cats, slight ridges above them.
+- Hares look like soft toys: a round body, a large head with full cheeks, short wide ears, large
+  eyes with lashes. They are white, the grown-up ones with dark tips of the ears. Lynxes are cute,
+  not creepy, and close to soft toys as well: dark brown fur with darker spots, light belly and
+  cheeks, a large round head, black tufts, thick legs with large paws. The grown-up one has a
+  short beard and brown eyes with lashes, the young one amber eyes.
 - Start, pause and reset as buttons with symbols, like in the sister projects: the time runs from
   the beginning, a second click on pause goes on. Reset asks in a dialog and then sets everything
   back to the start, only the language stays. "Restart" in the settings keeps the settings.
@@ -221,12 +233,11 @@ bringing back the species that has died out, so "survived" only counts in a clos
 2. Ideal Lotka-Volterra curve on top of the measured one. Estimate its parameters from the
    readings, the sliders are not Lotka-Volterra rates.
 3. Have native speakers check the translations.
-4. `code_introduction.md` like in the sister projects: explains the code for students.
 
 To clarify with the user:
 
-- For whom: the tutorial is written for upper secondary level, with marks for the advanced course.
-- Switch on GitHub Pages? README and privacy policy already assume it.
+- The tutorial is written for the Oberstufe (Q3.1, with marks for the advanced course). What does
+  it need for the Mittelstufe: marks of its own, easier tasks, the curriculum of Sek I as source?
 
 ## Checks after every change
 

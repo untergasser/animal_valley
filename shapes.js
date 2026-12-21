@@ -18,6 +18,7 @@ function createRandom(seed) {
   };
 }
 
+/** The value at this part of the way from one number to another: part 0 gives from, 1 gives to. */
 const between = (from, to, part) => from + (to - from) * part;
 
 /** 0 below low, 1 above high, and a soft way between them. */
@@ -326,19 +327,6 @@ function meltedDistance(parts, softness, x, y, z) {
     result = Math.min(distance, result) - (closeness * closeness * softness) / 4;
   }
   return result;
-}
-
-/** The direction that points straight away from the surface: there, the distance grows fastest. */
-function surfaceNormal(parts, softness, x, y, z) {
-  const TINY_STEP = 0.002;
-  const distance = meltedDistance(parts, softness, x, y, z);
-  const slope = [
-    meltedDistance(parts, softness, x + TINY_STEP, y, z) - distance,
-    meltedDistance(parts, softness, x, y + TINY_STEP, z) - distance,
-    meltedDistance(parts, softness, x, y, z + TINY_STEP) - distance,
-  ];
-  const steepness = Math.hypot(...slope) || 1;
-  return slope.map((value) => value / steepness);
 }
 
 /** How far in front the surface is at this place, seen from the front. For eyes and noses. */

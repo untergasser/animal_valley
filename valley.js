@@ -2,9 +2,12 @@
  * The page: camera, time, curves, settings and device test.
  *
  * The calculation is in model.js, the landscape in landscape.js and plants.js, the bodies of the
- * animals are in animals.js and their movement in movement.js, the languages in translations.js,
- * the buttons that move the view in navigation.js and the hunting mode in hunting.js.
- * THREE is Three.js, a library for 3D graphics, see three.js.
+ * animals are in animals.js and faces.js and their movement in movement.js, the thunderstorm in
+ * storm.js, the languages in translations.js, the buttons that move the view in navigation.js and
+ * the hunting mode in hunting.js. THREE is Three.js, a library for 3D graphics, see three.js.
+ *
+ * This script is loaded last, so it can use the names of all others. At its end it builds the
+ * valley and starts the loop: drawFrame() for every picture.
  */
 'use strict';
 
@@ -80,9 +83,10 @@ const QUALITIES = [
   { pixelRatio: Math.min(window.devicePixelRatio, 1), plants: 0.5 },
 ];
 const SLOW_PICTURE = 0.04;    // seconds
-let quality = 0;
-let slowPictures = 0;
+let quality = 0;              // the number of the row in QUALITIES
+let slowPictures = 0;         // goes up with every slow picture and down with every fast one
 
+/** Adapts the picture to the size of the window and to the quality. */
 function fitToWindow() {
   const { innerWidth, innerHeight } = window;
   renderer.setPixelRatio(QUALITIES[quality].pixelRatio);
@@ -95,9 +99,14 @@ function fitToWindow() {
   drawChart();
 }
 
-/** Makes the pictures coarser when most of them have taken too long. */
+/** Makes the pictures coarser when most of them have taken too long. A few slow ones do not count:
+    a fast picture makes up for two slow ones. */
 function watchQuality(seconds) {
-  slowPictures = seconds > SLOW_PICTURE ? slowPictures + 1 : Math.max(0, slowPictures - 2);
+  if (seconds > SLOW_PICTURE) {
+    slowPictures += 1;
+  } else {
+    slowPictures = Math.max(0, slowPictures - 2);
+  }
   if (slowPictures > 45 && quality < QUALITIES.length - 1) {
     quality += 1;
     slowPictures = 0;
@@ -117,6 +126,7 @@ let animalTime = 0;           // for small movements like breathing, stands stil
 let lastFrame = 0;            // time of the last picture in ms
 let frameNumber = 0;
 
+/** Notes the numbers of hares and lynxes at this moment, for the curves. */
 function addReading() {
   readings.push({
     time: Math.round(model.time), hares: model.hares.count, lynxes: model.lynxes.count,
@@ -148,7 +158,7 @@ function showMeadow() {
 
 /** Calculates so many steps, but fewer if that takes too long for a smooth picture. */
 function runSteps(steps) {
-  const latestEnd = performance.now() + 14;
+  const latestEnd = performance.now() + 14;               // ms, a picture lasts 16.7 ms
   for (let i = 0; i < steps; i += 1) {
     model.step();
     if (model.steps % STEPS_PER_READING === 0) {
@@ -176,11 +186,12 @@ function noticeExtinction() {
 
 /** Seconds as minutes and seconds, for example 3:25. */
 function clockText(seconds) {
-  const whole = Math.round(seconds * 10) / 10;              // without tiny errors like 59.99999
-  const minutes = Math.floor(whole / 60);
-  return minutes + ':' + String(Math.floor(whole % 60)).padStart(2, '0');
+  const rounded = Math.round(seconds * 10) / 10;            // without tiny errors like 59.99999
+  const minutes = Math.floor(rounded / 60);
+  return minutes + ':' + String(Math.floor(rounded % 60)).padStart(2, '0');
 }
 
+/** The message that a species has died out, in the chosen language. */
 function showMessage() {
   if (extinction === null) {
     return;
@@ -275,8 +286,8 @@ function drawFrame(now) {
 
 // ----- Curves -----
 
-const TIME_SHOWN = 1200;      // the time course shows the last 20 minutes, but at least 5
-const AXIS_WIDTH = 46;        // room for the numbers on the left
+const TIME_SHOWN = 1200;      // seconds: the curves show the last 20 minutes, a reading per second
+const AXIS_WIDTH = 46;        // room for the numbers on the left, in pixels
 let chartKind = 'time';       // 'time': time course, 'phase': phase diagram
 let pointerX = null;          // where the finger or the mouse reads the curve
 
@@ -287,6 +298,7 @@ function roundUp(number) {
   return steps.map((step) => step * power).find((end) => end >= number);
 }
 
+/** The colors of the page, see base.css: so the chart also fits the dark look. */
 function chartColors() {
   const style = getComputedStyle(document.body);
   const colors = {};
@@ -335,7 +347,7 @@ function drawChart() {
 
 /** Hares and lynxes in two fields, one above the other: no chart with two different y axes. */
 function drawTimeCourse(pen, width, height, colors) {
-  const end = Math.max(readings.at(-1).time, 300);
+  const end = Math.max(readings.at(-1).time, 300);          // at least 5 minutes wide
   const start = Math.max(0, end - TIME_SHOWN);
   const shown = readings.filter((reading) => reading.time >= start);
   const secondsPerPixel = (end - start) / (width - AXIS_WIDTH - 8);
@@ -344,8 +356,8 @@ function drawTimeCourse(pen, width, height, colors) {
   let marked = null;          // the reading at the finger or the mouse
   if (pointerX !== null) {
     const time = start + (pointerX - AXIS_WIDTH) * secondsPerPixel;
-    const number = Math.round(time - shown[0].time);
-    marked = shown[Math.max(0, Math.min(shown.length - 1, number))];
+    const index = Math.round(time - shown[0].time);         // one reading per second
+    marked = shown[Math.max(0, Math.min(shown.length - 1, index))];
   }
 
   const fieldHeight = (height - 24) / 2;
@@ -502,6 +514,7 @@ function showReading(marked) {
   byId('reading').textContent = text;
 }
 
+/** Remembers where the finger or the mouse is on the chart, and draws it again. */
 function readAtPointer(event) {
   pointerX = event.clientX - byId('chart').getBoundingClientRect().left;
   drawChart();
@@ -513,6 +526,7 @@ byId('chart').addEventListener('pointerleave', () => {
   drawChart();
 });
 
+/** kind: 'time' or 'phase'. */
 function chooseChart(kind) {
   chartKind = kind;
   pointerX = null;
@@ -662,16 +676,17 @@ function createText(tag, english) {
   return element;
 }
 
-/** Builds one slider: name and value above it, perhaps a hint below it. */
+/** Builds one slider: name and value above it, perhaps a hint below it. Without needsRestart, the
+    model takes over a new value at once. */
 function createSlider({ key, label, min, max, step, text, hint }, needsRestart) {
   const row = document.createElement('div');
   row.className = 'slider';
 
-  const name = document.createElement('label');
-  name.htmlFor = 'slider_' + key;
-  const value = document.createElement('output');
-  value.id = 'value_' + key;
-  name.append(createText('span', label), value);
+  const caption = document.createElement('label');
+  caption.htmlFor = 'slider_' + key;
+  const output = document.createElement('output');
+  output.id = 'value_' + key;
+  caption.append(createText('span', label), output);
 
   const input = document.createElement('input');
   input.type = 'range';
@@ -681,13 +696,13 @@ function createSlider({ key, label, min, max, step, text, hint }, needsRestart) 
   input.step = step;
   input.addEventListener('input', () => {
     changes[key] = Number(input.value);
-    value.textContent = text(changes[key]);
+    output.textContent = text(changes[key]);
     if (!needsRestart) {
       model.settings[key] = changes[key];
     }
   });
 
-  row.append(name, input);
+  row.append(caption, input);
   if (hint) {
     row.append(createText('small', hint));
   }
@@ -696,16 +711,17 @@ function createSlider({ key, label, min, max, step, text, hint }, needsRestart) 
 
 /** The switch for the hunting mode. Only when it is on, the sliders below it appear. */
 function createHuntingSwitch() {
-  const box = document.createElement('input');
-  box.type = 'checkbox';
-  box.id = 'hunting_mode';
-  box.addEventListener('change', () => setHunting(box.checked));
-  const name = document.createElement('label');
-  name.className = 'switch';
-  name.append(box, createText('span', 'Hunting mode'));
-  return name;
+  const checkbox = document.createElement('input');
+  checkbox.type = 'checkbox';
+  checkbox.id = 'hunting_mode';
+  checkbox.addEventListener('change', () => setHunting(checkbox.checked));
+  const caption = document.createElement('label');
+  caption.className = 'switch';
+  caption.append(checkbox, createText('span', 'Hunting mode'));
+  return caption;
 }
 
+/** All groups of sliders from SLIDER_GROUPS, each with its heading. */
 function createSliders() {
   for (const { heading, sliders, needsRestart, isHunting } of SLIDER_GROUPS) {
     byId('sliders').append(createText('h2', heading));
@@ -766,6 +782,7 @@ byId('defaults').addEventListener('click', () => {
 
 const SPEEDS = [1, 2, 5, 10];            // so many times faster than the clock
 
+/** One button for each speed in SPEEDS. */
 function createSpeedButtons() {
   for (const factor of SPEEDS) {
     const button = document.createElement('button');
@@ -820,6 +837,7 @@ function openCurves(isOpen) {
   drawChart();
 }
 
+/** The button says what it does: show the curves or hide them. */
 function showCurvesButton() {
   byId('toggle_curves').textContent =
     translate(byId('curves').hidden ? 'Show curves' : 'Hide curves');
@@ -857,13 +875,13 @@ new ResizeObserver(() => {
 
 // ----- Device test: the same valley, but with a fixed number of animals -----
 
-const TEST_NUMBERS = [250, 500, 1000, 2000, 4000];
+const TEST_NUMBERS = [250, 500, 1000, 2000, 4000];        // numbers of animals, one after another
 const WARM_UP = 700;          // ms before it measures
 const TEST_TIME = 2700;       // ms for each number, with the warm-up
 const SMOOTH = 50;            // frames per second
-const USABLE = 28;
-const TOO_SLOW = 20;          // then it does not try more animals
-let deviceTest = null;        // the running test
+const USABLE = 28;            // frames per second
+const TOO_SLOW = 20;          // frames per second. Then it does not try more animals
+let deviceTest = null;        // the running test, or null
 let testResults = [];         // of the last test: { animals, framesPerSecond, computingTime }
 
 byId('start_test').addEventListener('click', () => {
@@ -923,6 +941,7 @@ function showTestPicture(now) {
   }
 }
 
+/** Notes the result for this number of animals, then goes on with the next one or ends. */
 function finishTestNumber(now) {
   const { animals, frameTimes, computingTime, results } = deviceTest;
   const totalTime = frameTimes.reduce((sum, time) => sum + time, 0);
@@ -937,6 +956,7 @@ function finishTestNumber(now) {
   }
 }
 
+/** Brings back the valley and the view from before the test. */
 function endTest() {
   testResults = deviceTest.results;
   model = deviceTest.model;
@@ -950,11 +970,12 @@ function endTest() {
 }
 
 /** The largest number of animals with at least so many frames per second, or 0. */
-function mostAnimals(leastFrames) {
-  const enough = testResults.filter((result) => result.framesPerSecond >= leastFrames);
+function mostAnimals(leastFramesPerSecond) {
+  const enough = testResults.filter((result) => result.framesPerSecond >= leastFramesPerSecond);
   return enough.length > 0 ? enough.at(-1).animals : 0;
 }
 
+/** The result of the test in one sentence. */
 function testSummary() {
   const smooth = mostAnimals(SMOOTH);
   const usable = mostAnimals(USABLE);
@@ -1011,6 +1032,7 @@ function addTableRow(table, cellTag, texts) {
 
 // ----- Language: the texts that are not in the page but come from this script -----
 
+/** Writes all texts of this script again, for example in another language. */
 function showAllTexts() {
   showNumbers();
   showMessage();
@@ -1055,6 +1077,7 @@ byId('confirm').addEventListener('close', () => {
   }
 });
 
+// Build everything once, then the browser calls drawFrame() for every picture
 buildLandscape();
 buildPlants();
 createSliders();

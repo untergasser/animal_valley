@@ -7,6 +7,8 @@
  */
 'use strict';
 
+// The three levels of detail. cell: how large the cells of the soft parts are, see addSoftShape()
+// in shapes.js; the larger, the fewer triangles. round: how many corners a small ball has.
 const NEAR = { cell: 1.25, round: 10, isNear: true };
 const FAR = { cell: 2.9, round: 5, isNear: false };
 const TINY = null;            // such a body is only made of a few balls
@@ -20,17 +22,22 @@ const FRONT_RIGHT = 5;
 const HIND_LEFT = 6;
 const HIND_RIGHT = 7;
 
-const HARE_FUR = '#a5815c';
-const LIGHT_HARE_FUR = '#c9a883';
-const CREAM = '#f1e2c6';
+const HARE_FUR = '#f0eade';
+const LIGHT_HARE_FUR = '#f6f1e6';
+const CREAM = '#fbf6ea';
 const WHITE = '#fffaf0';
-const LYNX_FUR = '#b09c84';
-const DARK_LYNX_FUR = '#8b7a68';
-const LIGHT_LYNX_FUR = '#f0e9dd';
+const LYNX_FUR = '#765f4c';
+const DARK_LYNX_FUR = '#614a38';
+const LIGHT_LYNX_FUR = '#f3e6d0';
+const LYNX_SPOT = '#4d3928';
+const YOUNG_LYNX_SPOT = '#543e2e';
+const LYNX_EAR = '#f1e2c6';           // the light fur inside the ears
 const PINK = '#e79a92';
+const EAR_PINK = '#efaaa0';
+const EAR_TIP = '#5a4c42';
 const DARK_BROWN = '#2b1c14';
 const BLACK = '#1d1815';
-const BONE = '#f3ecd9';
+const BONE = '#c9b78c';
 
 
 // ----- Parts that all animals have -----
@@ -67,73 +74,6 @@ function addEyes(body, detail, head, [x, y], size, outwards) {
   }
 }
 
-/** Slight ridges above the eyes of lynxes: a bow from its inner end over the middle to its outer
-    end, each given as [x, y]. */
-function buildBrows(head, places, thickness) {
-  const [inner, middle, outer] = places.map(([x, y]) => {
-    return [x, y, frontOf(head, HEAD_SOFTNESS, x, y)];
-  });
-  return [
-    ...pair(limb(LYNX_FUR, inner, 0.6 * thickness, middle, thickness)),
-    ...pair(limb(LYNX_FUR, middle, thickness, outer, 0.5 * thickness)),
-  ];
-}
-
-/** The eyes of lynxes lie on the surface of the head like contact lenses and are only slightly
-    domed. They are pointed at both corners, and the outer corner is a little higher.
-    size: half of the width. */
-function addFlatEyes(body, detail, head, [x, y], size) {
-  const TILT = 0.14;
-  const RINGS = detail.isNear ? 5 : 2;
-  const SIDES = detail.isNear ? 20 : 8;
-  const color = new THREE.Color(DARK_BROWN);
-
-  for (const side of [1, -1]) {
-    const z = frontOf(head, HEAD_SOFTNESS, side * x, y);
-    const middleOfEye = new THREE.Vector3(side * x, y, z);
-    const away = new THREE.Vector3(...surfaceNormal(head, HEAD_SOFTNESS, side * x, y, z));
-    const toRight = new THREE.Vector3(away.z, 0, -away.x).normalize();
-    const upwards = away.clone().cross(toRight);
-
-    // A point of a flat lens, pulled onto the head. part: from the middle (0) to the edge (1)
-    const addEyePoint = (part, angle) => {
-      const [right, up] = lynxEyeEdge(angle).map((way) => part * way);
-      const tiltedRight = right * Math.cos(TILT) - side * up * Math.sin(TILT);
-      const tiltedUp = up * Math.cos(TILT) + side * right * Math.sin(TILT);
-      const place = middleOfEye.clone().addScaledVector(toRight, tiltedRight * size)
-        .addScaledVector(upwards, tiltedUp * size).addScaledVector(away, size);
-      for (let round = 0; round < 20; round += 1) {
-        place.addScaledVector(away, -0.8 * meltedDistance(head, HEAD_SOFTNESS, ...place.toArray()));
-      }
-      const normal = new THREE.Vector3(
-        ...surfaceNormal(head, HEAD_SOFTNESS, ...place.toArray()));
-      normal.addScaledVector(toRight, 0.3 * right).addScaledVector(upwards, 0.3 * up);
-      place.addScaledVector(away, size * (0.04 + 0.16 * (1 - part * part)));          // domed
-      return body.addPoint(...place.toArray(), ...normal.toArray(), color,
-        [(right + 3) / 4, (up + 1) / 2]);
-    };
-
-    body.useJoint(EYES, [y, z]);
-    const middle = addEyePoint(0, 0);
-    let inner = null;
-    for (let ring = 1; ring <= RINGS; ring += 1) {
-      const points = [];
-      for (let k = 0; k < SIDES; k += 1) {
-        points.push(addEyePoint(ring / RINGS, (k / SIDES) * 2 * Math.PI));
-      }
-      points.forEach((point, k) => {
-        const next = (k + 1) % SIDES;
-        if (inner === null) {
-          body.triangles.push(middle, point, points[next]);
-        } else {
-          body.addSquare(inner[k], point, points[next], inner[next]);
-        }
-      });
-      inner = points;
-    }
-  }
-}
-
 /** Three thin hairs on each side of the nose, only for animals near the camera. */
 function addWhiskers(body, detail, head, [x, y], length, colorName) {
   if (!detail.isNear) {
@@ -141,15 +81,15 @@ function addWhiskers(body, detail, head, [x, y], length, colorName) {
   }
   const z = frontOf(head, HEAD_SOFTNESS, x, y) - 0.01;
   const color = new THREE.Color(colorName);
-  const thick = 0.014 * length;
+  const halfThickness = 0.014 * length;           // at the root, the tip is a point
   for (const side of [1, -1]) {
     for (const hair of [-1, 0, 1]) {
       const rootY = y + 0.08 * hair * length;
       const addPoint = (pointX, pointY, pointZ) => {
         return body.addPoint(side * pointX, pointY, pointZ, 0, 1, 0.3, color);
       };
-      const top = addPoint(x, rootY + thick, z);
-      const bottom = addPoint(x, rootY - thick, z);
+      const top = addPoint(x, rootY + halfThickness, z);
+      const bottom = addPoint(x, rootY - halfThickness, z);
       const tip = addPoint(x + length, rootY + (0.3 * hair - 0.06) * length, z - 0.3 * length);
       body.triangles.push(top, bottom, tip, top, tip, bottom);          // visible from both sides
     }
@@ -173,7 +113,8 @@ function addEars(body, cell, parts) {
 
 // ----- Simple bodies for animals far away -----
 
-/** Each ball is [part, joint, color, place, radii]. */
+/** Each ball is [part, joint, color, place, radii]. Large balls get a few more corners than small
+    ones, which are only octahedrons. */
 function buildTinyBody(balls) {
   const body = new Body();
   const large = new THREE.SphereGeometry(1, 5, 4);
@@ -204,19 +145,22 @@ const HARE_JOINTS = {
   front: [0.36, 0.13],
   hind: [0.3, -0.2],
   knees: [0, 0, 0, 0],
-  face: { height: 0.65, size: 0.25 },
+  face: { height: 0.66, size: 0.27 },
 };
 
+/** The body of an adult hare: round like a soft toy, with a large head, full cheeks and short wide
+    ears. detail: NEAR, FAR or TINY. The other animals are built the same way: soft parts for
+    trunk and head, then nose, whiskers, eyes, ears and legs. */
 function buildHare(detail) {
   const { neck, front, hind } = HARE_JOINTS;
   if (detail === TINY) {
     return buildTinyBody([
-      [0, neck, HARE_FUR, [0, 0.33, -0.12], [0.24, 0.26, 0.38]],
-      [HEAD, neck, HARE_FUR, [0, 0.65, 0.25], [0.18, 0.17, 0.21]],
+      [0, neck, HARE_FUR, [0, 0.33, -0.12], [0.26, 0.28, 0.38]],
+      [HEAD, neck, HARE_FUR, [0, 0.65, 0.25], [0.21, 0.19, 0.22]],
       [0, neck, WHITE, [0, 0.37, -0.5], [0.1, 0.1, 0.09]],
-      ...tinyPair(BOTH_EARS, [0.79, 0.19], HARE_FUR, [0.1, 0.96, 0.15], [0.06, 0.24, 0.04]),
+      ...tinyPair(BOTH_EARS, [0.79, 0.19], HARE_FUR, [0.1, 0.907, 0.15], [0.072, 0.173, 0.04]),
       ...tinyPair(FRONT_LEGS, front, CREAM, [0.09, 0.15, 0.2], [0.06, 0.18, 0.08]),
-      ...tinyPair(HIND_LEGS, hind, CREAM, [0.17, 0.08, -0.12], [0.08, 0.1, 0.22]),
+      ...tinyPair(HIND_LEGS, hind, WHITE, [0.17, 0.08, -0.12], [0.08, 0.1, 0.22]),
     ]).finish(1, HARE_JOINTS.face);
   }
   const body = new Body();
@@ -227,27 +171,29 @@ function buildHare(detail) {
     return smoothStep(0, 0.17, y - neck[0] + 0.4 * (z - neck[1]));
   });
   const trunkAndHead = [
-    ball(HARE_FUR, [0, 0.33, -0.2], [0.23, 0.25, 0.29]),
-    ball(HARE_FUR, [0, 0.37, 0.05], [0.17, 0.21, 0.21]),
+    ball(HARE_FUR, [0, 0.33, -0.2], [0.248, 0.27, 0.29]),
+    ball(HARE_FUR, [0, 0.37, 0.05], [0.184, 0.227, 0.21]),
     ball(CREAM, [0, 0.36, 0.17], [0.11, 0.14, 0.1]),
-    ball(CREAM, [0, 0.17, -0.12], [0.16, 0.11, 0.26]),
-    ball(HARE_FUR, [0, 0.675, 0.235], [0.195, 0.178, 0.19]),
-    ...pair(ball(LIGHT_HARE_FUR, [0.1, 0.605, 0.305], [0.1, 0.085, 0.1])),
-    ball(CREAM, [0, 0.588, 0.385], [0.085, 0.066, 0.07]),
+    ball(CREAM, [0, 0.17, -0.12], [0.173, 0.11, 0.26]),
+    ball(HARE_FUR, [0, 0.685, 0.225], [0.22, 0.2, 0.205]),
+    ...pair(ball(LIGHT_HARE_FUR, [0.115, 0.6, 0.3], [0.12, 0.1, 0.11])),
+    ball(CREAM, [0, 0.595, 0.385], [0.08, 0.06, 0.065]),
     ball(WHITE, [0, 0.37, -0.5], [0.09, 0.09, 0.08]),
   ];
   body.addSoftShape(trunkAndHead, cell, HEAD_SOFTNESS);
 
   body.useJoint(HEAD, neck);
-  addNose(body, detail, trunkAndHead, 0.622, 0.032);
-  addWhiskers(body, detail, trunkAndHead, [0.055, 0.585], 0.2, '#c9b49a');
-  addEyes(body, detail, trunkAndHead, [0.125, 0.7], 0.062, 0.6);
+  addNose(body, detail, trunkAndHead, 0.628, 0.03);
+  addWhiskers(body, detail, trunkAndHead, [0.055, 0.59], 0.2, '#d6c2a6');
+  addEyes(body, detail, trunkAndHead, [0.14, 0.705], 0.068, 0.55);
 
+  // The ears are thin. Far away they are thicker, otherwise the large cells there would lose them
+  const earDepth = detail.isNear ? 1 : 1.5;
   body.useJoint(EARS, [0.79, 0.19]);
   addEars(body, 0.02 * detail.cell, [
-    ball(HARE_FUR, [0.105, 0.97, 0.15], [0.068, 0.215, 0.034], -0.28, -0.13),
-    ball(DARK_BROWN, [0.13, 1.15, 0.094], [0.044, 0.055, 0.026], -0.28, -0.13),
-    ball(PINK, [0.105, 0.955, 0.172], [0.044, 0.165, 0.026], -0.28, -0.13),
+    ball(HARE_FUR, [0.113, 0.913, 0.167], [0.082, 0.155, 0.034 * earDepth], -0.28, -0.13),
+    ball(EAR_TIP, [0.131, 1.042, 0.126], [0.053, 0.055, 0.026 * earDepth], -0.28, -0.13),
+    ball(EAR_PINK, [0.113, 0.902, 0.182], [0.053, 0.119, 0.026 * earDepth], -0.28, -0.13),
   ]);
   addLegs(body, cell, front, FRONT_LEGS, [
     limb(HARE_FUR, [0.085, 0.36, 0.12], 0.07, [0.085, 0.1, 0.2], 0.045),
@@ -256,7 +202,7 @@ function buildHare(detail) {
   addLegs(body, cell, hind, HIND_LEGS, [
     ball(HARE_FUR, [0.155, 0.25, -0.17], [0.1, 0.17, 0.2], 0.3),
     ball(HARE_FUR, [0.17, 0.1, -0.25], [0.06, 0.08, 0.07]),
-    ball(WHITE, [0.17, 0.045, -0.1], [0.062, 0.045, 0.2]),
+    ball(WHITE, [0.17, 0.045, -0.105], [0.062, 0.045, 0.19]),
   ]);
   return body.finish(1, HARE_JOINTS.face);
 }
@@ -268,19 +214,21 @@ const YOUNG_HARE_JOINTS = {
   front: [0.25, 0.04],
   hind: [0.24, -0.2],
   knees: [0, 0, 0, 0],
-  face: { height: 0.6, size: 0.3 },
+  face: { height: 0.6, size: 0.32 },
 };
 
+/** Built at the size of an adult, finish() makes it smaller. */
 function buildYoungHare(detail) {
   const { neck, front, hind } = YOUNG_HARE_JOINTS;
   if (detail === TINY) {
     return buildTinyBody([
-      [0, neck, LIGHT_HARE_FUR, [0, 0.29, -0.14], [0.25, 0.25, 0.3]],
-      [HEAD, neck, LIGHT_HARE_FUR, [0, 0.59, 0.13], [0.28, 0.26, 0.27]],
+      [0, neck, LIGHT_HARE_FUR, [0, 0.29, -0.14], [0.265, 0.265, 0.3]],
+      [HEAD, neck, LIGHT_HARE_FUR, [0, 0.59, 0.13], [0.3, 0.27, 0.28]],
       [0, neck, WHITE, [0, 0.3, -0.45], [0.11, 0.11, 0.1]],
-      ...tinyPair(BOTH_EARS, [0.79, 0.07], LIGHT_HARE_FUR, [0.16, 0.92, 0.05], [0.08, 0.2, 0.05]),
+      ...tinyPair(BOTH_EARS, [0.79, 0.07], LIGHT_HARE_FUR, [0.16, 0.882, 0.05],
+        [0.092, 0.16, 0.05]),
       ...tinyPair(FRONT_LEGS, front, CREAM, [0.12, 0.1, 0.1], [0.08, 0.12, 0.1]),
-      ...tinyPair(HIND_LEGS, hind, CREAM, [0.18, 0.08, -0.1], [0.09, 0.1, 0.18]),
+      ...tinyPair(HIND_LEGS, hind, WHITE, [0.18, 0.08, -0.1], [0.09, 0.1, 0.18]),
     ]).finish(YOUNG_HARE_SIZE, YOUNG_HARE_JOINTS.face);
   }
   const body = new Body();
@@ -289,24 +237,25 @@ function buildYoungHare(detail) {
     return smoothStep(0, 0.2, y - neck[0] + 0.4 * (z - neck[1]));
   });
   const trunkAndHead = [
-    ball(LIGHT_HARE_FUR, [0, 0.28, -0.18], [0.24, 0.24, 0.27]),
+    ball(LIGHT_HARE_FUR, [0, 0.28, -0.18], [0.254, 0.254, 0.27]),
     ball(CREAM, [0, 0.27, 0.02], [0.15, 0.17, 0.14]),
-    ball(LIGHT_HARE_FUR, [0, 0.6, 0.12], [0.27, 0.245, 0.25]),
-    ...pair(ball(CREAM, [0.11, 0.51, 0.24], [0.12, 0.1, 0.11])),
-    ball(CREAM, [0, 0.5, 0.33], [0.08, 0.065, 0.06]),
+    ball(LIGHT_HARE_FUR, [0, 0.6, 0.12], [0.29, 0.26, 0.26]),
+    ...pair(ball(CREAM, [0.12, 0.5, 0.24], [0.135, 0.105, 0.115])),
+    ball(CREAM, [0, 0.5, 0.335], [0.075, 0.06, 0.055]),
     ball(WHITE, [0, 0.3, -0.45], [0.1, 0.1, 0.09]),
   ];
   body.addSoftShape(trunkAndHead, cell, HEAD_SOFTNESS);
 
   body.useJoint(HEAD, neck);
-  addNose(body, detail, trunkAndHead, 0.52, 0.036);
-  addWhiskers(body, detail, trunkAndHead, [0.06, 0.48], 0.2, '#d8c6ac');
-  addEyes(body, detail, trunkAndHead, [0.15, 0.61], 0.08, 0.5);
+  addNose(body, detail, trunkAndHead, 0.522, 0.033);
+  addWhiskers(body, detail, trunkAndHead, [0.06, 0.48], 0.2, '#e0d0b8');
+  addEyes(body, detail, trunkAndHead, [0.16, 0.61], 0.086, 0.5);
 
+  const earDepth = detail.isNear ? 1 : 1.6;       // thicker far away, like those of the adults
   body.useJoint(EARS, [0.79, 0.07]);
   addEars(body, 0.028 * detail.cell, [
-    ball(LIGHT_HARE_FUR, [0.155, 0.91, 0.055], [0.08, 0.185, 0.04], -0.22, -0.25),
-    ball(PINK, [0.153, 0.9, 0.08], [0.052, 0.135, 0.03], -0.22, -0.25),
+    ball(LIGHT_HARE_FUR, [0.164, 0.876, 0.062], [0.092, 0.148, 0.04 * earDepth], -0.22, -0.25),
+    ball(EAR_PINK, [0.162, 0.868, 0.087], [0.06, 0.108, 0.03 * earDepth], -0.22, -0.25),
   ]);
   addLegs(body, cell, front, FRONT_LEGS, [
     limb(LIGHT_HARE_FUR, [0.11, 0.24, 0.03], 0.07, [0.11, 0.08, 0.09], 0.055),
@@ -323,11 +272,30 @@ function buildYoungHare(detail) {
 // ----- Lynx -----
 
 /** The black tips of the ears. */
-function addTufts(body, detail, [x, y, z], size) {
+function addTufts(body, detail, [x, y, z], length, thickness) {
   for (const side of [1, -1]) {
     body.addShape(new THREE.ConeGeometry(1, 1, detail.isNear ? 6 : 3), BLACK, [side * x, y, z],
-      [size * 0.13, size, size * 0.13], [-0.15, 0, side * -0.22]);
+      [thickness, length, thickness], [-0.15, 0, side * -0.2]);
   }
+}
+
+/** Dark spots in the fur: flat balls that lie in the surface on both sides of the body. Each
+    place is given as height and depth, the surface is searched from the side. */
+function buildSpots(trunk, color, places) {
+  const spots = [];
+  for (const [y, z] of places) {
+    let x = 0.6;                                  // beside the body, then step by step onto it
+    for (let round = 0; round < 40; round += 1) {
+      x -= 0.7 * meltedDistance(trunk, HEAD_SOFTNESS, x, y, z);
+    }
+    spots.push(...pair(ball(color, [x - 0.02, y, z], [0.03, 0.045, 0.055])));
+  }
+  return spots;
+}
+
+/** Dark spots on the outside of a leg, at these places. */
+function buildLegSpots(color, places) {
+  return places.map((place) => ball(color, place, [0.03, 0.04, 0.04]));
 }
 
 // knees: height and depth, first of the front legs, then of the hind legs
@@ -336,29 +304,33 @@ const LYNX_JOINTS = {
   front: [0.95, 0.34],
   hind: [1, -0.42],
   knees: [0.5, 0.36, 0.56, -0.36],
-  face: { height: 1.42, size: 0.38 },
+  face: { height: 1.45, size: 0.46 },
 };
 
+/** The body of a grown-up lynx: fur with dark spots, a large round head with full cheeks and a
+    short beard, thick legs with large paws. Legs and tail are thin: far away they get smaller
+    cells than the body. Otherwise the legs would fall apart into pieces, and the tail would be
+    lost. */
 function buildLynx(detail) {
   const { neck, front, hind } = LYNX_JOINTS;
   if (detail === TINY) {
     return buildTinyBody([
       [0, neck, LYNX_FUR, [0, 0.98, -0.06], [0.27, 0.3, 0.68]],
-      [HEAD, neck, LYNX_FUR, [0, 1.43, 0.72], [0.35, 0.31, 0.29]],
-      [HEAD, neck, LIGHT_LYNX_FUR, [0, 1.27, 0.82], [0.34, 0.16, 0.2]],
-      [0, neck, BLACK, [0, 1.12, -0.83], [0.1, 0.1, 0.14]],
-      ...tinyPair([HEAD, HEAD], neck, LYNX_FUR, [0.26, 1.74, 0.68], [0.11, 0.18, 0.06]),
-      ...tinyPair([HEAD, HEAD], neck, BLACK, [0.31, 1.91, 0.65], [0.035, 0.11, 0.035]),
-      ...tinyPair(BOTH_EYES, [1.44, 0.96], DARK_BROWN, [0.16, 1.44, 0.98], [0.08, 0.09, 0.06]),
-      ...tinyPair(FRONT_LEGS, front, LYNX_FUR, [0.14, 0.48, 0.36], [0.12, 0.52, 0.13]),
-      ...tinyPair(FRONT_LEGS, front, LIGHT_LYNX_FUR, [0.14, 0.09, 0.42], [0.13, 0.1, 0.17]),
-      ...tinyPair(HIND_LEGS, hind, LYNX_FUR, [0.155, 0.52, -0.44], [0.13, 0.55, 0.16]),
-      ...tinyPair(HIND_LEGS, hind, LIGHT_LYNX_FUR, [0.155, 0.09, -0.42], [0.13, 0.1, 0.18]),
+      [0, neck, BLACK, [0, 1.12, -0.76], [0.1, 0.1, 0.2]],
+      ...tinyPair(FRONT_LEGS, front, LYNX_FUR, [0.14, 0.48, 0.36], [0.12, 0.52, 0.156]),
+      ...tinyPair(FRONT_LEGS, front, LIGHT_LYNX_FUR, [0.14, 0.09, 0.42], [0.13, 0.1, 0.204]),
+      ...tinyPair(HIND_LEGS, hind, LYNX_FUR, [0.155, 0.52, -0.44], [0.13, 0.55, 0.192]),
+      ...tinyPair(HIND_LEGS, hind, LIGHT_LYNX_FUR, [0.155, 0.09, -0.42], [0.13, 0.1, 0.216]),
+      [HEAD, neck, LYNX_FUR, [0, 1.46, 0.72], [0.4, 0.355, 0.325]],
+      [HEAD, neck, LIGHT_LYNX_FUR, [0, 1.28, 0.83], [0.38, 0.17, 0.2]],
+      ...tinyPair([HEAD, HEAD], neck, LYNX_FUR, [0.27, 1.79, 0.69], [0.12, 0.2, 0.06]),
+      ...tinyPair(BOTH_EYES, [1.49, 0.99], DARK_BROWN, [0.182, 1.49, 1.01], [0.065, 0.07, 0.05]),
+      ...tinyPair([HEAD, HEAD], neck, BLACK, [0.32, 1.98, 0.655], [0.035, 0.11, 0.035]),
     ]).finish(1, LYNX_JOINTS.face);
   }
   const body = new Body();
   const cell = (detail.isNear ? 0.056 : 0.075) * detail.cell;
-  const legCell = detail.isNear ? cell : 0.12;
+  const thinCell = detail.isNear ? cell : 0.12;
   body.useJoint(HEAD, neck, (x, y, z) => smoothStep(-0.05, 0.3, z - neck[1] + 0.3 * (y - neck[0])));
   const trunkAndHead = [
     // Trunk: deep chest, high rump, light belly, dark back
@@ -366,44 +338,49 @@ function buildLynx(detail) {
     ball(LYNX_FUR, [0, 0.98, -0.1], [0.23, 0.27, 0.4]),
     ball(LYNX_FUR, [0, 1.04, -0.44], [0.25, 0.29, 0.3]),
     ball(LIGHT_LYNX_FUR, [0, 0.8, 0.05], [0.17, 0.16, 0.48]),
-    ball(LIGHT_LYNX_FUR, [0, 0.93, 0.53], [0.17, 0.23, 0.15]),
+    ball(LIGHT_LYNX_FUR, [0, 0.93, 0.53], [0.19, 0.25, 0.17]),
     ball(DARK_LYNX_FUR, [0, 1.18, -0.14], [0.1, 0.1, 0.5]),
-    ball(LYNX_FUR, [0, 1.19, 0.56], [0.2, 0.2, 0.2]),
-    // Head with a short muzzle, light rings around the eyes, and a beard on both cheeks
-    ball(LYNX_FUR, [0, 1.43, 0.72], [0.35, 0.31, 0.29]),
-    ball(DARK_LYNX_FUR, [0, 1.67, 0.76], [0.08, 0.08, 0.15]),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.16, 1.41, 0.93], [0.13, 0.12, 0.08])),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.25, 1.28, 0.78], [0.15, 0.15, 0.14])),
-    ...pair(limb(LIGHT_LYNX_FUR, [0.31, 1.26, 0.74], 0.1, [0.37, 1.12, 0.72], 0.035, 0.8)),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.065, 1.29, 0.98], [0.09, 0.07, 0.065])),
-    ball(LIGHT_LYNX_FUR, [0, 1.21, 0.92], [0.1, 0.06, 0.08]),
-    // Short tail with a black tip
+    ball(LYNX_FUR, [0, 1.2, 0.56], [0.21, 0.21, 0.2]),
+    // Head: large and round, with full cheeks, a short beard with two points and a short muzzle
+    ball(LYNX_FUR, [0, 1.46, 0.72], [0.4, 0.355, 0.325]),
+    ...pair(ball(LIGHT_LYNX_FUR, [0.25, 1.34, 0.82], [0.17, 0.145, 0.14])),
+    ...pair(limb(LIGHT_LYNX_FUR, [0.31, 1.33, 0.76], 0.09, [0.45, 1.23, 0.72], 0.04)),
+    ...pair(limb(LIGHT_LYNX_FUR, [0.28, 1.27, 0.77], 0.09, [0.38, 1.13, 0.72], 0.04)),
+    ...pair(ball(LIGHT_LYNX_FUR, [0.07, 1.32, 1.02], [0.1, 0.075, 0.075])),
+    ball(LIGHT_LYNX_FUR, [0, 1.24, 0.95], [0.09, 0.055, 0.075]),
+  ];
+  const spots = buildSpots(trunkAndHead, LYNX_SPOT, [[1.16, 0.3], [1.02, 0.12], [1.18, 0.02],
+    [0.92, -0.08], [1.1, -0.2], [1.22, -0.36], [0.96, -0.24], [1.24, 0.5]]);
+  body.addSoftShape([...trunkAndHead, ...spots], cell, HEAD_SOFTNESS);
+  body.addSoftShape([                             // short tail with a black tip
     ball(LYNX_FUR, [0, 1.12, -0.74], [0.095, 0.095, 0.15]),
     ball(BLACK, [0, 1.12, -0.88], [0.095, 0.095, 0.075]),
-  ];
-  const brows = buildBrows(trunkAndHead, [[0.07, 1.585], [0.165, 1.61], [0.265, 1.57]], 0.04);
-  body.addSoftShape([...trunkAndHead, ...brows], cell, HEAD_SOFTNESS);
+  ], thinCell, HEAD_SOFTNESS);
 
   body.useJoint(HEAD, neck);
   addEars(body, detail.isNear ? 0.04 : 0.065, [
-    limb(LYNX_FUR, [0.22, 1.62, 0.7], 0.14, [0.29, 1.84, 0.66], 0.045, 0.5),
-    limb(CREAM, [0.225, 1.66, 0.755], 0.08, [0.275, 1.79, 0.71], 0.03, 0.5),
-    limb(BLACK, [0.293, 1.81, 0.665], 0.04, [0.3, 1.87, 0.655], 0.02, 0.6),
+    limb(LYNX_FUR, [0.24, 1.67, 0.71], 0.15, [0.31, 1.91, 0.67], 0.045, 0.5),
+    limb(LYNX_EAR, [0.245, 1.71, 0.765], 0.085, [0.295, 1.85, 0.72], 0.03, 0.5),
+    limb(BLACK, [0.295, 1.82, 0.675], 0.06, [0.315, 1.93, 0.66], 0.024, 0.55),
   ]);
-  addTufts(body, detail, [0.312, 1.93, 0.645], 0.15);
-  addNose(body, detail, trunkAndHead, 1.335, 0.046);
-  addWhiskers(body, detail, trunkAndHead, [0.1, 1.27], 0.32, WHITE);
-  addFlatEyes(body, detail, trunkAndHead, [0.165, 1.443], 0.118);
-  addLegs(body, legCell, front, FRONT_LEGS, [
-    limb(LYNX_FUR, [0.13, 0.93, 0.32], 0.13, [0.14, 0.5, 0.36], 0.09),
-    limb(LYNX_FUR, [0.14, 0.5, 0.36], 0.09, [0.14, 0.12, 0.36], 0.08),
-    ball(LIGHT_LYNX_FUR, [0.14, 0.09, 0.42], [0.125, 0.09, 0.165]),
+  addTufts(body, detail, [0.328, 2, 0.648], 0.15, 0.027);
+  addNose(body, detail, trunkAndHead, 1.36, 0.045);
+  addWhiskers(body, detail, trunkAndHead, [0.11, 1.3], 0.32, WHITE);
+  addEyes(body, detail, trunkAndHead, [0.182, 1.49], 0.078, 0.3);
+  addLegs(body, thinCell, front, FRONT_LEGS, [
+    limb(LYNX_FUR, [0.13, 0.93, 0.32], 0.156, [0.14, 0.5, 0.36], 0.108),
+    limb(LYNX_FUR, [0.14, 0.5, 0.36], 0.108, [0.14, 0.12, 0.36], 0.096),
+    ball(LIGHT_LYNX_FUR, [0.14, 0.09, 0.42], [0.15, 0.09, 0.198]),
+    ...buildLegSpots(LYNX_SPOT,
+      [[0.27, 0.8, 0.31], [0.255, 0.62, 0.37], [0.24, 0.42, 0.34], [0.23, 0.27, 0.38]]),
   ]);
-  addLegs(body, legCell, hind, HIND_LEGS, [
-    limb(LYNX_FUR, [0.14, 0.95, -0.42], 0.18, [0.155, 0.58, -0.35], 0.115),
-    limb(LYNX_FUR, [0.155, 0.58, -0.35], 0.11, [0.155, 0.36, -0.56], 0.075),
-    limb(LYNX_FUR, [0.155, 0.36, -0.56], 0.075, [0.155, 0.1, -0.5], 0.075),
-    ball(LIGHT_LYNX_FUR, [0.155, 0.09, -0.42], [0.125, 0.09, 0.175]),
+  addLegs(body, thinCell, hind, HIND_LEGS, [
+    limb(LYNX_FUR, [0.14, 0.95, -0.42], 0.18, [0.155, 0.58, -0.35], 0.138),
+    limb(LYNX_FUR, [0.155, 0.58, -0.35], 0.132, [0.155, 0.36, -0.56], 0.09),
+    limb(LYNX_FUR, [0.155, 0.36, -0.56], 0.09, [0.155, 0.1, -0.5], 0.09),
+    ball(LIGHT_LYNX_FUR, [0.155, 0.09, -0.42], [0.15, 0.09, 0.208]),
+    ...buildLegSpots(LYNX_SPOT, [[0.31, 0.98, -0.36], [0.31, 0.8, -0.46], [0.285, 0.66, -0.34],
+      [0.25, 0.46, -0.5], [0.24, 0.26, -0.52]]),
   ]);
   return body.finish(1, LYNX_JOINTS.face);
 }
@@ -414,21 +391,22 @@ const YOUNG_LYNX_JOINTS = {
   front: [0.48, 0.08],
   hind: [0.5, -0.3],
   knees: [0.25, 0.1, 0.27, -0.28],
-  face: { height: 0.95, size: 0.42 },
+  face: { height: 0.96, size: 0.47 },
 };
 
+/** Like a soft toy: a large round head with full cheeks on a small body with short thick legs. */
 function buildYoungLynx(detail) {
   const { neck, front, hind } = YOUNG_LYNX_JOINTS;
   if (detail === TINY) {
     return buildTinyBody([
       [0, neck, LYNX_FUR, [0, 0.52, -0.14], [0.27, 0.27, 0.45]],
-      [HEAD, neck, LYNX_FUR, [0, 0.95, 0.3], [0.38, 0.33, 0.33]],
-      [HEAD, neck, LIGHT_LYNX_FUR, [0, 0.82, 0.42], [0.3, 0.16, 0.22]],
       [0, neck, BLACK, [0, 0.6, -0.62], [0.1, 0.1, 0.1]],
-      ...tinyPair([HEAD, HEAD], neck, LYNX_FUR, [0.28, 1.32, 0.25], [0.11, 0.2, 0.06]),
-      ...tinyPair(BOTH_EYES, [0.985, 0.55], BLACK, [0.17, 0.985, 0.6], [0.09, 0.1, 0.07]),
-      ...tinyPair(FRONT_LEGS, front, LYNX_FUR, [0.15, 0.24, 0.1], [0.13, 0.28, 0.14]),
-      ...tinyPair(HIND_LEGS, hind, LYNX_FUR, [0.16, 0.24, -0.32], [0.14, 0.28, 0.16]),
+      ...tinyPair(FRONT_LEGS, front, LYNX_FUR, [0.15, 0.24, 0.1], [0.13, 0.28, 0.161]),
+      ...tinyPair(HIND_LEGS, hind, LYNX_FUR, [0.16, 0.24, -0.32], [0.14, 0.28, 0.184]),
+      [HEAD, neck, LYNX_FUR, [0, 0.97, 0.3], [0.41, 0.36, 0.34]],
+      [HEAD, neck, LIGHT_LYNX_FUR, [0, 0.83, 0.43], [0.35, 0.16, 0.22]],
+      ...tinyPair([HEAD, HEAD], neck, LYNX_FUR, [0.29, 1.33, 0.25], [0.12, 0.19, 0.06]),
+      ...tinyPair(BOTH_EYES, [1, 0.6], DARK_BROWN, [0.19, 1, 0.62], [0.085, 0.09, 0.06]),
     ]).finish(YOUNG_LYNX_SIZE, YOUNG_LYNX_JOINTS.face);
   }
   const body = new Body();
@@ -440,33 +418,37 @@ function buildYoungLynx(detail) {
     ball(LYNX_FUR, [0, 0.53, -0.28], [0.27, 0.27, 0.32]),
     ball(LYNX_FUR, [0, 0.52, 0.04], [0.23, 0.25, 0.28]),
     ball(LIGHT_LYNX_FUR, [0, 0.42, -0.1], [0.18, 0.18, 0.34]),
-    ball(LIGHT_LYNX_FUR, [0, 0.52, 0.22], [0.16, 0.19, 0.13]),
-    ball(LYNX_FUR, [0, 0.95, 0.3], [0.38, 0.33, 0.32]),
-    ball(DARK_LYNX_FUR, [0, 1.22, 0.36], [0.08, 0.08, 0.15]),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.27, 0.8, 0.36], [0.15, 0.17, 0.12])),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.17, 0.97, 0.54], [0.12, 0.11, 0.08])),
-    ...pair(ball(LIGHT_LYNX_FUR, [0.06, 0.82, 0.6], [0.085, 0.07, 0.07])),
-    ball(BLACK, [0, 0.6, -0.62], [0.09, 0.09, 0.09]),
+    ball(LIGHT_LYNX_FUR, [0, 0.52, 0.22], [0.17, 0.2, 0.14]),
+    ball(LYNX_FUR, [0, 0.97, 0.3], [0.41, 0.36, 0.34]),
+    ...pair(ball(LIGHT_LYNX_FUR, [0.26, 0.85, 0.4], [0.19, 0.15, 0.14])),
+    ...pair(ball(LIGHT_LYNX_FUR, [0.055, 0.84, 0.62], [0.08, 0.06, 0.06])),
   ];
-  const brows = buildBrows(trunkAndHead, [[0.08, 1.14], [0.18, 1.167], [0.29, 1.125]], 0.036);
-  body.addSoftShape([...trunkAndHead, ...brows], cell, HEAD_SOFTNESS);
+  const spots = buildSpots(trunkAndHead, YOUNG_LYNX_SPOT,
+    [[0.66, -0.06], [0.56, -0.22], [0.7, -0.3], [0.6, -0.42], [0.5, -0.06]]);
+  body.addSoftShape([...trunkAndHead, ...spots], cell, HEAD_SOFTNESS);
+  body.addSoftShape([                             // the stub of a tail, lost far away otherwise
+    ball(LYNX_FUR, [0, 0.6, -0.54], [0.1, 0.1, 0.1]),
+    ball(BLACK, [0, 0.6, -0.63], [0.085, 0.085, 0.08]),
+  ], detail.isNear ? cell : 0.1, HEAD_SOFTNESS);
 
   body.useJoint(HEAD, neck);
   addEars(body, detail.isNear ? 0.045 : 0.065, [
-    limb(LYNX_FUR, [0.23, 1.16, 0.28], 0.13, [0.31, 1.42, 0.24], 0.035, 0.5),
-    limb(CREAM, [0.235, 1.2, 0.34], 0.075, [0.295, 1.35, 0.285], 0.025, 0.5),
+    limb(LYNX_FUR, [0.25, 1.2, 0.28], 0.15, [0.32, 1.42, 0.24], 0.055, 0.5),
+    limb(LYNX_EAR, [0.255, 1.24, 0.34], 0.085, [0.305, 1.36, 0.285], 0.035, 0.5),
   ]);
-  addTufts(body, detail, [0.325, 1.48, 0.23], 0.15);
-  addNose(body, detail, trunkAndHead, 0.858, 0.044);
-  addWhiskers(body, detail, trunkAndHead, [0.1, 0.8], 0.3, WHITE);
-  addFlatEyes(body, detail, trunkAndHead, [0.18, 0.985], 0.132);
+  addTufts(body, detail, [0.336, 1.485, 0.23], 0.1, 0.026);
+  addNose(body, detail, trunkAndHead, 0.885, 0.038);
+  addWhiskers(body, detail, trunkAndHead, [0.1, 0.82], 0.3, WHITE);
+  addEyes(body, detail, trunkAndHead, [0.19, 1], 0.095, 0.32);
   addLegs(body, cell * 0.8, front, FRONT_LEGS, [
-    limb(LYNX_FUR, [0.15, 0.46, 0.06], 0.13, [0.15, 0.13, 0.1], 0.095),
-    ball(LIGHT_LYNX_FUR, [0.15, 0.085, 0.15], [0.125, 0.085, 0.14]),
+    limb(LYNX_FUR, [0.15, 0.46, 0.06], 0.15, [0.15, 0.13, 0.1], 0.109),
+    ball(LIGHT_LYNX_FUR, [0.15, 0.085, 0.15], [0.144, 0.085, 0.161]),
+    ...buildLegSpots(YOUNG_LYNX_SPOT, [[0.285, 0.36, 0.065], [0.265, 0.22, 0.095]]),
   ]);
   addLegs(body, cell * 0.8, hind, HIND_LEGS, [
-    limb(LYNX_FUR, [0.16, 0.46, -0.3], 0.17, [0.165, 0.13, -0.34], 0.1),
-    ball(LIGHT_LYNX_FUR, [0.165, 0.085, -0.27], [0.125, 0.085, 0.15]),
+    limb(LYNX_FUR, [0.16, 0.46, -0.3], 0.17, [0.165, 0.13, -0.34], 0.115),
+    ball(LIGHT_LYNX_FUR, [0.165, 0.085, -0.27], [0.144, 0.085, 0.173]),
+    ...buildLegSpots(YOUNG_LYNX_SPOT, [[0.32, 0.42, -0.3], [0.295, 0.26, -0.34]]),
   ]);
   return body.finish(YOUNG_LYNX_SIZE, YOUNG_LYNX_JOINTS.face);
 }
@@ -691,11 +673,13 @@ function createFur({ neck, knees }, size, moves, facePicture) {
           vec2(placeInFur.x * 1.3 + placeInFur.y, placeInFur.z * 0.45)).b;
         diffuseColor.rgb *= 0.84 + 0.32 * hairs;
 
+        // The picture of the face is multiplied by its opacity, see faces.js: divided again,
+        // it gives the color of the paint
         vec4 faceColor = texture2D(facePicture, placeInFace.xy);
         float cover = faceColor.a * placeInFace.z;
         if (cover > 0.004) {
-          vec4 pure = sRGBTransferEOTF(vec4(faceColor.rgb / faceColor.a, 1.0));
-          diffuseColor.rgb = mix(diffuseColor.rgb, pure.rgb, cover);
+          vec4 paintColor = sRGBTransferEOTF(vec4(faceColor.rgb / faceColor.a, 1.0));
+          diffuseColor.rgb = mix(diffuseColor.rgb, paintColor.rgb, cover);
         }
 
         diffuseColor.rgb = mix(diffuseColor.rgb,

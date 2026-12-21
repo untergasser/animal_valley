@@ -74,6 +74,7 @@ function markShot(clientX, clientY, hasHit) {
   setTimeout(() => ring.remove(), SHOT_TIME);
 }
 
+/** A shot where the finger or the mouse has tapped. Hits the nearest animal, if any. */
 function shootAt(model, camera, event) {
   const smallest = SMALLEST_TARGET[event.pointerType] ?? SMALLEST_TARGET.other;
   const target = findTarget(model, camera, event.clientX, event.clientY, smallest);

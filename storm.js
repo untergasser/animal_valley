@@ -87,6 +87,7 @@ function collectStrikes(model) {
   storm.seenUntil = model.time;
 }
 
+/** Each flash gets weaker until it has gone. A bright spot on the ground belongs to it. */
 function drawBolts(seconds) {
   const color = new THREE.Color();
   storm.bolts = storm.bolts.filter((bolt) => bolt.timeLeft > seconds);
