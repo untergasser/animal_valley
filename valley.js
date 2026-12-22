@@ -1,5 +1,5 @@
 /*
- * The page: camera, time, curves, settings and device test.
+ * The page: camera, time, curves, settings, god mode and device test.
  *
  * The calculation is in model.js, the landscape in landscape.js and plants.js, the bodies of the
  * animals are in animals.js and faces.js and their movement in movement.js, the thunderstorm in
@@ -569,7 +569,16 @@ const secondsText = (value) => translate('{number} s', { number: numberText(valu
 const perMinuteText = (number) => translate('{number} per minute', { number });
 const plainText = (value) => numberText(value);
 
-// key: the name in DEFAULTS, see model.js. text: how the value is shown.
+/** A number, or "no limit" for Infinity. */
+function limitText(value) {
+  if (value === Infinity) {
+    return translate('no limit');
+  }
+  return numberText(value);
+}
+
+// key: the name in DEFAULTS, see model.js. text: how the value is shown. noLimitAt: at this
+// position, the right end of the slider, the model gets Infinity.
 const SLIDER_GROUPS = [
   {
     heading: 'Hare',
@@ -615,6 +624,11 @@ const SLIDER_GROUPS = [
       {
         key: 'grassTime', label: 'Eaten grass grows again in',
         min: 20, max: 400, step: 10, text: secondsText,
+      },
+      {
+        key: 'haresPerBush', label: 'Hiding places in one bush',
+        min: 0, max: 21, step: 1, noLimitAt: 21, text: limitText,
+        hint: 'So many hares can hide in it at the same time',
       },
       {
         key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second
@@ -676,9 +690,41 @@ function createText(tag, english) {
   return element;
 }
 
+/** What the model gets for a slider at this position. */
+function valueAt(slider, position) {
+  if (position === slider.noLimitAt) {
+    return Infinity;
+  }
+  return position;
+}
+
+/** Where a slider stands for this value of the model. */
+function positionOf(slider, value) {
+  if (value === Infinity) {
+    return slider.noLimitAt;
+  }
+  return value;
+}
+
+/** Writes the value of a setting next to its slider. If it is not the default value, that one
+    follows in brackets. */
+function showValue({ key, text }, value) {
+  const output = byId('value_' + key);
+  const shown = document.createElement('span');
+  shown.textContent = text(value);
+  output.replaceChildren(shown);
+  if (value !== DEFAULTS[key]) {
+    const usual = document.createElement('span');
+    usual.className = 'usual';
+    usual.textContent = translate('({value})', { value: text(DEFAULTS[key]) });
+    output.append(' ', usual);
+  }
+}
+
 /** Builds one slider: name and value above it, perhaps a hint below it. Without needsRestart, the
     model takes over a new value at once. */
-function createSlider({ key, label, min, max, step, text, hint }, needsRestart) {
+function createSlider(slider, needsRestart) {
+  const { key, label, min, max, step, hint } = slider;
   const row = document.createElement('div');
   row.className = 'slider';
 
@@ -695,8 +741,8 @@ function createSlider({ key, label, min, max, step, text, hint }, needsRestart) 
   input.max = max;
   input.step = step;
   input.addEventListener('input', () => {
-    changes[key] = Number(input.value);
-    output.textContent = text(changes[key]);
+    changes[key] = valueAt(slider, Number(input.value));
+    showValue(slider, changes[key]);
     if (!needsRestart) {
       model.settings[key] = changes[key];
     }
@@ -757,10 +803,10 @@ function setHunting(isOn) {
 /** Puts all sliders to the chosen settings. */
 function showSettings() {
   for (const { sliders } of SLIDER_GROUPS) {
-    for (const { key, text } of sliders) {
-      const value = changes[key] ?? DEFAULTS[key];
-      byId('slider_' + key).value = value;
-      byId('value_' + key).textContent = text(value);
+    for (const slider of sliders) {
+      const value = changes[slider.key] ?? DEFAULTS[slider.key];
+      byId('slider_' + slider.key).value = positionOf(slider, value);
+      showValue(slider, value);
     }
   }
 }
@@ -776,6 +822,63 @@ byId('defaults').addEventListener('click', () => {
   setHunting(false);
   restart();
 });
+
+
+// ----- God mode: lightning without a thunderstorm, and animals that rise out of the ground -----
+
+/** The whole number that is written in a field, with its sign, or 0 if there is none. */
+function numberIn(field) {
+  const text = field.value.trim().replace('\u2212', '-');   // the long minus sign of some keyboards
+  if (!/^[+-]?\d+$/.test(text)) {
+    return 0;
+  }
+  return Number(text);
+}
+
+let godDeed = null;           // what the god mode has done last: { species, number }, or null
+
+/** Writes below the fields what the god mode has done last, for example "Hares +50". */
+function showGodDeed() {
+  let text = '';
+  if (godDeed !== null) {
+    const sign = godDeed.number < 0 ? '\u2212' : '+';      // a minus as wide as the plus
+    text = translate(godDeed.species) + ' ' + sign + numberText(Math.abs(godDeed.number));
+  }
+  byId('god_text').textContent = text;
+}
+
+/** number above 0: so many animals come out of the ground. Below 0: lightning strikes so many.
+    species: 'Hares' or 'Lynxes'. The model decides which animals and where, see model.js. */
+function playGod(species, number) {
+  if (deviceTest !== null) {
+    return;
+  }
+  const animals = species === 'Hares' ? model.hares : model.lynxes;
+  godDeed = null;
+  if (number > 0) {
+    godDeed = { species, number: model.raiseAnimals(animals, number) };
+  } else if (number < 0) {
+    godDeed = { species, number: -model.strikeAnimals(animals, -number) };
+  }
+  showGodDeed();
+  if (godDeed !== null) {
+    setRunning(true);
+    showNumbers();
+  }
+}
+
+/** The buttons take the number without its sign. The Enter key takes it as it is written. */
+function listenToGod(species, field, strikeButton, raiseButton) {
+  strikeButton.addEventListener('click', () => playGod(species, -Math.abs(numberIn(field))));
+  raiseButton.addEventListener('click', () => playGod(species, Math.abs(numberIn(field))));
+  field.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      playGod(species, numberIn(field));
+    }
+  });
+}
+listenToGod('Hares', byId('god_hares'), byId('strike_hares'), byId('raise_hares'));
+listenToGod('Lynxes', byId('god_lynxes'), byId('strike_lynxes'), byId('raise_lynxes'));
 
 
 // ----- Toolbar -----
@@ -1040,6 +1143,7 @@ function showAllTexts() {
   showCurvesButton();
   showCopyButton();
   showSettings();
+  showGodDeed();
   showTest();
   drawChart();
 }
@@ -1056,6 +1160,9 @@ function resetAll() {
   deviceTest = null;
   testResults = [];
   byId('start_test').disabled = false;
+  byId('god_hares').value = 50;
+  byId('god_lynxes').value = 50;
+  godDeed = null;
   orbit.reset();
   chooseChart('time');
   openCurves(false);

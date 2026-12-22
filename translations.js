@@ -94,6 +94,11 @@ const TRANSLATIONS = {
     'Starves without grass after': 'Verhungert ohne Gras nach',
     'Starves without hares after': 'Verhungert ohne Hasen nach',
     'Eaten grass grows again in': 'Gefressenes Gras wächst nach in',
+    'Hiding places in one bush': 'Verstecke in einem Busch',
+    'So many hares can hide in it at the same time':
+      'So viele Hasen können sich gleichzeitig darin verstecken',
+    'no limit': 'unbegrenzt',
+    '({value})': '({value})',
     'Intervention: trapping': 'Eingriff: Fallenjagd',
     'Affects hares and lynxes equally': 'Trifft Hasen und Luchse gleich stark',
     'Immigrants over the pass': 'Einwanderer über den Pass',
@@ -114,6 +119,16 @@ const TRANSLATIONS = {
     'Tap an animal to shoot it': 'Ein Tier antippen, um es zu erlegen',
     'Hunters shoot hares': 'Jäger erlegen Hasen',
     'Hunters shoot lynxes': 'Jäger erlegen Luchse',
+    // God mode
+    'God mode': 'Gott-Modus',
+    'Minus: lightning strikes so many animals, without rain.':
+      'Minus: So viele Tiere trifft der Blitz, ohne Regen.',
+    'Plus: so many animals rise out of the ground anywhere on the meadow.':
+      'Plus: So viele Tiere erheben sich irgendwo auf der Wiese aus dem Boden.',
+    'Lightning strikes so many hares': 'So viele Hasen trifft der Blitz',
+    'So many hares rise out of the ground': 'So viele Hasen erheben sich aus dem Boden',
+    'Lightning strikes so many lynxes': 'So viele Luchse trifft der Blitz',
+    'So many lynxes rise out of the ground': 'So viele Luchse erheben sich aus dem Boden',
     // Device test
     'Device test': 'Gerätetest',
     'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
@@ -204,6 +219,11 @@ const TRANSLATIONS = {
     'Starves without grass after': 'Muere de hambre sin hierba tras',
     'Starves without hares after': 'Muere de hambre sin liebres tras',
     'Eaten grass grows again in': 'La hierba comida vuelve a crecer en',
+    'Hiding places in one bush': 'Escondites en un arbusto',
+    'So many hares can hide in it at the same time':
+      'Tantas liebres pueden esconderse en él a la vez',
+    'no limit': 'sin límite',
+    '({value})': '({value})',
     'Intervention: trapping': 'Intervención: caza con trampas',
     'Affects hares and lynxes equally': 'Afecta por igual a liebres y linces',
     'Immigrants over the pass': 'Inmigrantes por el paso de montaña',
@@ -223,6 +243,16 @@ const TRANSLATIONS = {
     'Tap an animal to shoot it': 'Tocar un animal para abatirlo',
     'Hunters shoot hares': 'Cazadores abaten liebres',
     'Hunters shoot lynxes': 'Cazadores abaten linces',
+    // God mode
+    'God mode': 'Modo dios',
+    'Minus: lightning strikes so many animals, without rain.':
+      'Menos: un rayo alcanza a tantos animales, sin lluvia.',
+    'Plus: so many animals rise out of the ground anywhere on the meadow.':
+      'Más: tantos animales surgen del suelo en cualquier lugar de la pradera.',
+    'Lightning strikes so many hares': 'Un rayo alcanza a tantas liebres',
+    'So many hares rise out of the ground': 'Tantas liebres surgen del suelo',
+    'Lightning strikes so many lynxes': 'Un rayo alcanza a tantos linces',
+    'So many lynxes rise out of the ground': 'Tantos linces surgen del suelo',
     'Device test': 'Prueba del dispositivo',
     'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
       'Mide cuántos animales muestra este dispositivo con fluidez. Dura unos 15 segundos.',
@@ -313,6 +343,11 @@ const TRANSLATIONS = {
     'Starves without grass after': 'Meurt de faim sans herbe après',
     'Starves without hares after': 'Meurt de faim sans lièvre après',
     'Eaten grass grows again in': 'L’herbe broutée repousse en',
+    'Hiding places in one bush': 'Cachettes dans un buisson',
+    'So many hares can hide in it at the same time':
+      'Autant de lièvres peuvent s’y cacher en même temps',
+    'no limit': 'sans limite',
+    '({value})': '({value})',
     'Intervention: trapping': 'Intervention\u00a0: piégeage',
     'Affects hares and lynxes equally': 'Touche autant les lièvres que les lynx',
     'Immigrants over the pass': 'Immigrants par le col',
@@ -332,6 +367,16 @@ const TRANSLATIONS = {
     'Tap an animal to shoot it': 'Toucher un animal pour l’abattre',
     'Hunters shoot hares': 'Des chasseurs abattent des lièvres',
     'Hunters shoot lynxes': 'Des chasseurs abattent des lynx',
+    // God mode
+    'God mode': 'Mode dieu',
+    'Minus: lightning strikes so many animals, without rain.':
+      'Moins\u00a0: la foudre frappe autant d’animaux, sans pluie.',
+    'Plus: so many animals rise out of the ground anywhere on the meadow.':
+      'Plus\u00a0: autant d’animaux sortent du sol n’importe où dans la prairie.',
+    'Lightning strikes so many hares': 'La foudre frappe autant de lièvres',
+    'So many hares rise out of the ground': 'Autant de lièvres sortent du sol',
+    'Lightning strikes so many lynxes': 'La foudre frappe autant de lynx',
+    'So many lynxes rise out of the ground': 'Autant de lynx sortent du sol',
     'Device test': 'Test de l’appareil',
     'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
       'Mesure combien d’animaux cet appareil affiche de façon fluide. Dure environ 15 secondes.',
@@ -419,6 +464,10 @@ const TRANSLATIONS = {
     'Starves without grass after': '没有草时饿死所需时间',
     'Starves without hares after': '没有雪兔时饿死所需时间',
     'Eaten grass grows again in': '被吃掉的草重新长出所需时间',
+    'Hiding places in one bush': '一丛灌木里的藏身位',
+    'So many hares can hide in it at the same time': '同时能藏这么多只雪兔',
+    'no limit': '不限',
+    '({value})': '（{value}）',
     'Intervention: trapping': '人为干预：陷阱捕猎',
     'Affects hares and lynxes equally': '对雪兔和猞猁的影响相同',
     'Immigrants over the pass': '经山口迁入的动物',
@@ -438,6 +487,16 @@ const TRANSLATIONS = {
     'Tap an animal to shoot it': '点按动物即可猎杀',
     'Hunters shoot hares': '猎人猎杀雪兔',
     'Hunters shoot lynxes': '猎人猎杀猞猁',
+    // God mode
+    'God mode': '上帝模式',
+    'Minus: lightning strikes so many animals, without rain.':
+      '减号：闪电击中这么多只动物，不下雨。',
+    'Plus: so many animals rise out of the ground anywhere on the meadow.':
+      '加号：这么多只动物从草地上任意位置的地下钻出来。',
+    'Lightning strikes so many hares': '闪电击中这么多只雪兔',
+    'So many hares rise out of the ground': '这么多只雪兔从地下钻出来',
+    'Lightning strikes so many lynxes': '闪电击中这么多只猞猁',
+    'So many lynxes rise out of the ground': '这么多只猞猁从地下钻出来',
     'Device test': '设备测试',
     'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
       '测量此设备能流畅显示多少只动物，大约需要 15 秒。',

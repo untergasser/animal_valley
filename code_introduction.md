@@ -118,7 +118,10 @@ comes first:
   decideHare(i) {
     const { hares, settings } = this;
     const { hareSpeed } = settings;
-    hares.isHidden[i] = this.bushAt(hares.x[i], hares.y[i]) !== NOBODY ? 1 : 0;
+    this.takeCover(i);
+    if (this.isRising(hares, i)) {
+      return;
+    }
 
     const isStarving = hares.sinceMeal[i] > settings.hareBraveAfter;
     if (hares.enemy[i] !== NOBODY && !isStarving) {         // great hunger is stronger than fear
@@ -150,6 +153,10 @@ So a hare
 4. looks for grass if it is time for a meal (`lookForGrass`),
 5. runs to its mate (`runToMate`),
 6. and otherwise strolls around (`stroll`).
+
+Before all that, `takeCover` notes whether the hare is hidden: it is, if it is in a bush and the
+bush still has room for it (`haresPerBush`, at the start there is no limit). And a hare that the
+god mode has just made does nothing until it has come out of the ground (`isRising`).
 
 ### What a lynx does
 
@@ -272,7 +279,7 @@ following number is a different one, and the whole run changes. That is why the 
 draw a random number if their slider is not at 0. Otherwise the hunting mode would have changed
 every run, also the runs without any hunter.
 
-### Thunderstorm, traps and hunters
+### Thunderstorm, traps, hunters and the god mode
 
 `startStorm` has to choose exactly half of all animals. It goes through them one after another
 and chooses each one with the chance missing / left:
@@ -288,6 +295,11 @@ was, the second one only has 1/3, otherwise 2/3. At the end exactly 2 are chosen
 With trapping, every animal gets into a trap in every step with the chance
 `trapping * STEP_TIME`. A tap in the hunting mode goes to `hunting.js`: `findTarget` looks for the
 animal that is nearest to the finger on the screen, and `model.shoot()` lets it die.
+
+The god mode at the bottom of the settings uses the same trick as the thunderstorm:
+`strikeAnimals` chooses exactly as many animals as the field says, and lightning strikes them
+without rain. `raiseAnimals` puts new animals anywhere on the meadow, as at the start, and they
+come out of the ground. Like the hunters, both only draw random numbers when somebody uses them.
 
 ## 7. From the model to the picture
 

@@ -22,9 +22,9 @@ const FRONT_RIGHT = 5;
 const HIND_LEFT = 6;
 const HIND_RIGHT = 7;
 
-const HARE_FUR = '#f0eade';
-const LIGHT_HARE_FUR = '#f6f1e6';
-const CREAM = '#fbf6ea';
+const HARE_FUR = '#b99064';
+const LIGHT_HARE_FUR = '#dab98f';
+const CREAM = '#f7ead2';
 const WHITE = '#fffaf0';
 const LYNX_FUR = '#765f4c';
 const DARK_LYNX_FUR = '#614a38';
@@ -34,10 +34,10 @@ const YOUNG_LYNX_SPOT = '#543e2e';
 const LYNX_EAR = '#f1e2c6';           // the light fur inside the ears
 const PINK = '#e79a92';
 const EAR_PINK = '#efaaa0';
-const EAR_TIP = '#5a4c42';
+const EAR_TIP = '#8a6747';
 const DARK_BROWN = '#2b1c14';
 const BLACK = '#1d1815';
-const BONE = '#c9b78c';
+const BONE = '#f3ecd9';
 
 
 // ----- Parts that all animals have -----

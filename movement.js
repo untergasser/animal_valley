@@ -215,6 +215,10 @@ const shadeOf = (id) => ((id * 7919) % 201) / 100 - 1;
 /** Now and then an animal closes its eyes for a moment. */
 const isBlinking = (id, time) => (time * 0.27 + id * 0.377) % 1 > 0.965;
 
+/** An animal of the god mode comes out of the ground, see raiseAnimals() in model.js: how much of
+    it is still below, from 1 at first to 0. */
+const partInGround = (animals, i) => smoothStep(0, 1, animals.rising[i] / RISE_TIME);
+
 
 // ----- Hares -----
 
@@ -517,7 +521,9 @@ function drawHare(model, i, crowd, x, z, height, isYoung, seconds, time) {
 
   const sin = hares.shownDirectionX[i];
   const cos = hares.shownDirectionY[i];
-  putCopy(crowd, copy, x, floorHeight(x, z) + height, z, sin, cos,
+  const inGround = partInGround(hares, i);
+  const sunk = inGround * (isYoung ? 0.75 : 1.15);
+  putCopy(crowd, copy, x, floorHeight(x, z) + height - sunk, z, sin, cos,
     pose[4] + 0.1 * lowered, width, tallness, pose[5]);
   const motion = crowd.motion.array;
   motion[copy * 4] = pose[0];
@@ -526,7 +532,7 @@ function drawHare(model, i, crowd, x, z, height, isYoung, seconds, time) {
   motion[copy * 4 + 3] = pose[3] - 0.75 * afraid - 0.25 * lowered + twitch;
   setMood(crowd, copy, isBlinking(id, time) ? 1 : 0, 0, shadeOf(id));
 
-  const size = (isYoung ? YOUNG_HARE_SIZE : 1) * (1 - 0.35 * height);
+  const size = (isYoung ? YOUNG_HARE_SIZE : 1) * (1 - 0.35 * height) * (1 - inGround);
   addShadow(x, z, sin, cos, 0.85 * size * width, 1.35 * size);
 }
 
@@ -748,7 +754,10 @@ function drawLynx(model, i, crowd, isYoung, seconds, time) {
   const z = lynxes.shownY[i] - HALF;
   const sin = lynxes.shownDirectionX[i];
   const cos = lynxes.shownDirectionY[i];
-  putCopy(crowd, copy, x, floorHeight(x, z) + height, z, sin, cos, tilt, width, tallness, length);
+  const inGround = partInGround(lynxes, i);
+  const sunk = inGround * (isYoung ? 1.25 : 2.2);
+  putCopy(crowd, copy, x, floorHeight(x, z) + height - sunk, z, sin, cos, tilt, width, tallness,
+    length);
   const motion = crowd.motion.array;
   motion[copy * 4] = lynxes.cycle[i];
   motion[copy * 4 + 1] = between(WALK_ANGLE, GALLOP_ANGLE, gallop) * moving;
@@ -763,7 +772,7 @@ function drawLynx(model, i, crowd, isYoung, seconds, time) {
     closedEyes = 1;
   }
   setMood(crowd, copy, closedEyes, 0, shadeOf(id));
-  const size = isYoung ? YOUNG_LYNX_SIZE * 0.85 : 1;
+  const size = (isYoung ? YOUNG_LYNX_SIZE * 0.85 : 1) * (1 - inGround);
   addShadow(x, z, sin, cos, 1.1 * size, 2.3 * size);
 }
 

@@ -497,9 +497,49 @@ body {
 
 .slider output {
   flex-shrink: 0;                 /* a long name gets two lines instead */
+  max-width: 62%;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.slider output span {             /* the value, and the default value in brackets behind it */
   white-space: nowrap;
+}
+
+.slider output .usual {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* God mode: name of the species, minus, number, plus */
+.god {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 15px;
+}
+
+.god label {
+  flex: 1;
+}
+
+.god input {
+  width: 84px;
+  min-height: 44px;               /* large enough for fingers */
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+#settings #god_text {
+  min-height: 21px;               /* so nothing jumps when the text appears */
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 
 .slider input {

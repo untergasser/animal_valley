@@ -16,6 +16,7 @@ const DEFAULTS = {
   haresAtStart: 320,
   lynxesAtStart: 40,
   bushShare: 0.065,           // share of the plots of 5 x 5 with a bush, where hares can hide
+  haresPerBush: Infinity,     // at most so many hares hide in one bush at the same time
   grassTime: 60,              // grass needs this time to grow again completely
   leafTime: 15,               // the leaves of a bush, which hidden hares eat
 
@@ -85,6 +86,8 @@ const SHARP_TURN = { cos: 0.766, sin: 0.643 };        // 40 degrees, to a goal o
 const SLIGHT_TURN = { cos: 0.9848, sin: 0.1736 };     // 10 degrees, when they stroll
 const STORM_DELAY = 1;        // a thunderstorm begins with darkness, then lightning strikes
 const STORM_TIME = 4;
+const STRIKE_TIME = 2;        // in the god mode, lightning strikes within this time
+const RISE_TIME = 1.5;        // in the god mode, a new animal comes out of the ground in this time
 const NOBODY = -1;            // no animal and no plot. -1, because the numbers begin with 0
 
 // What an animal is doing, for the drawing
@@ -130,6 +133,7 @@ class Population {
     this.pregnant = this.addList();   // time until the birth, 0 = not pregnant
     this.pause = this.addList();      // time until it can become pregnant again
     this.leaving = this.addList();    // a newborn hops away for this time
+    this.rising = this.addList();     // time until it is out of the ground, see raiseAnimals()
     this.enemy = this.addList(Int32Array);        // hare: the nearest lynx it notices, or NOBODY
     this.enemyDistance = this.addList();
     this.grassGoal = this.addList(Int32Array);    // hare: runs to this plot of grass, or NOBODY
@@ -495,6 +499,7 @@ class Model {
     const plots = this.bushesPerSide * this.bushesPerSide;
     this.hasBush = new Uint8Array(plots);
     this.leaves = new Float64Array(plots).fill(1);  // of each bush, like the grass from 0 to 1
+    this.hiddenHares = new Int32Array(plots);       // so many hares hide in each bush
     this.bushX = new Float64Array(plots);           // middle of the bush
     this.bushY = new Float64Array(plots);
     for (let plot = 0; plot < plots; plot += 1) {
@@ -655,6 +660,7 @@ class Model {
     this.findPairs(this.harePairs, settings.hareAdultAge, sight,          // not if it is hungry
       (i) => hares.nextMeal[i] > 0 && hares.satiation[i] >= settings.hareEnough);
     this.noticeLynxes();
+    this.countHiddenHares();
     for (let i = 0; i < count; i += 1) {
       this.passTime(hares, i, settings.hareDigestTime);
       hares.nextMeal[i] -= STEP_TIME;
@@ -694,7 +700,10 @@ class Model {
   decideHare(i) {
     const { hares, settings } = this;
     const { hareSpeed } = settings;
-    hares.isHidden[i] = this.bushAt(hares.x[i], hares.y[i]) !== NOBODY ? 1 : 0;
+    this.takeCover(i);
+    if (this.isRising(hares, i)) {
+      return;
+    }
 
     const isStarving = hares.sinceMeal[i] > settings.hareBraveAfter;
     if (hares.enemy[i] !== NOBODY && !isStarving) {         // great hunger is stronger than fear
@@ -716,13 +725,51 @@ class Model {
     }
   }
 
+  /** Counts for every bush the hares that hide in it. If the bush has become too full, because
+      haresPerBush was made smaller, the last ones lose their cover. */
+  countHiddenHares() {
+    const { hares, hiddenHares, settings } = this;
+    hiddenHares.fill(0);
+    for (let i = 0; i < hares.count; i += 1) {
+      const bush = hares.isHidden[i] ? this.bushAt(hares.x[i], hares.y[i]) : NOBODY;
+      if (bush !== NOBODY && hiddenHares[bush] < settings.haresPerBush) {
+        hiddenHares[bush] += 1;
+      } else if (bush !== NOBODY) {
+        hares.isHidden[i] = 0;
+      }
+    }
+  }
+
+  /** A hare in a bush is hidden. A hare that comes into a bush is hidden if there is room left
+      for it, see haresPerBush. */
+  takeCover(i) {
+    const { hares, hiddenHares, settings } = this;
+    const bush = this.bushAt(hares.x[i], hares.y[i]);
+    if (bush === NOBODY) {
+      hares.isHidden[i] = 0;
+    } else if (!hares.isHidden[i] && hiddenHares[bush] < settings.haresPerBush) {
+      hares.isHidden[i] = 1;
+      hiddenHares[bush] += 1;
+    }
+  }
+
+  /** Can hare i hide in this bush? Yes if it hides there already, or if there is room left. */
+  hasRoomFor(i, bush) {
+    const { hares, hiddenHares, settings } = this;
+    if (hiddenHares[bush] < settings.haresPerBush) {
+      return true;
+    }
+    return hares.isHidden[i] === 1 && this.bushAt(hares.x[i], hares.y[i]) === bush;
+  }
+
   /** Runs to the middle of the nearest bush and stays there. Mainly young and pregnant hares do
-      that. Returns false if no bush is close enough, or if the lynx would be there first. */
+      that. Returns false if no bush with room is close enough, or if the lynx would be there
+      first. */
   hideInBush(i, enemy) {
     const { hares, lynxes, settings } = this;
     const isWeak = hares.age[i] < settings.hareAdultAge || hares.pregnant[i] > 0;
     const reach = isWeak ? BUSH_REACH : BUSH_REACH_ADULT;
-    const bush = this.nearestBush(hares.x[i], hares.y[i], reach);
+    const bush = this.nearestBush(i, reach);
     if (bush === NOBODY) {
       return false;
     }
@@ -850,6 +897,9 @@ class Model {
     const { lynxes, settings } = this;
     const isFull = lynxes.sinceMeal[i] < settings.lynxFullTime;
     lynxes.action[i] = WALKS;
+    if (this.isRising(lynxes, i)) {
+      return;
+    }
     if (lynxes.busy[i] > 0) {
       lynxes.busy[i] -= STEP_TIME;
       lynxes.action[i] = EATS;
@@ -1189,6 +1239,54 @@ class Model {
   }
 
 
+  // ----- Intervention: the god mode -----
+
+  /** Lightning strikes so many animals of one species, chosen by chance, without a thunderstorm.
+      Returns how many it strikes: there may be fewer animals left. */
+  strikeAnimals(animals, number) {
+    let free = 0;                           // so many animals wait for no lightning yet
+    for (let i = 0; i < animals.count; i += 1) {
+      if (animals.lightning[i] === 0) {
+        free += 1;
+      }
+    }
+    const struck = Math.min(number, free);
+    let missing = struck;                   // so many still have to be chosen
+    for (let i = 0; i < animals.count && missing > 0; i += 1) {
+      if (animals.lightning[i] !== 0) {
+        continue;
+      }
+      if (this.random() * free < missing) {
+        animals.lightning[i] = STEP_TIME + this.random() * STRIKE_TIME;
+        missing -= 1;
+      }
+      free -= 1;
+    }
+    return struck;
+  }
+
+  /** So many animals of one species come out of the ground anywhere on the meadow, of any age as
+      at the start. Then they live like all others. Returns how many: there may be no room for
+      more. */
+  raiseAnimals(animals, number) {
+    const first = animals.count;
+    const risen = Math.min(number, animals.limit - first);
+    this.addManyAnimals(animals, risen, 60);
+    animals.rising.fill(RISE_TIME, first, animals.count);
+    return risen;
+  }
+
+  /** Counts down the time that an animal needs to come out of the ground. Until then it does
+      nothing. */
+  isRising(animals, i) {
+    if (animals.rising[i] <= 0) {
+      return false;
+    }
+    animals.rising[i] -= STEP_TIME;
+    return true;
+  }
+
+
   // ----- Intervention: hunters -----
 
   /** Hunters shoot so many animals per minute on average, chosen by chance. Like the lynxes, they
@@ -1236,9 +1334,12 @@ class Model {
     return distance < BUSH_RADIUS * BUSH_RADIUS ? plot : NOBODY;
   }
 
-  /** The plot with the nearest bush that is not farther away than this, or NOBODY. */
-  nearestBush(x, y, maxDistance) {
+  /** The plot with the nearest bush that has room for hare i and is not farther away than this,
+      or NOBODY. */
+  nearestBush(i, maxDistance) {
     const { bushesPerSide, hasBush, bushX, bushY } = this;
+    const x = this.hares.x[i];
+    const y = this.hares.y[i];
     const reach = Math.ceil(maxDistance / BUSH_PLOT);
     const column = Math.floor(x / BUSH_PLOT);
     const row = Math.floor(y / BUSH_PLOT);
@@ -1249,7 +1350,7 @@ class Model {
     for (let r = Math.max(0, row - reach); r <= lastRow; r += 1) {
       for (let c = Math.max(0, column - reach); c <= lastColumn; c += 1) {
         const plot = r * bushesPerSide + c;
-        if (!hasBush[plot]) {
+        if (!hasBush[plot] || !this.hasRoomFor(i, plot)) {
           continue;
         }
         const distanceX = bushX[plot] - x;

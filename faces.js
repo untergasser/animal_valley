@@ -177,8 +177,8 @@ function paintEye(pen, [outline, edge, middle, light], pupilWidth, pupilHeight) 
 /** eyeX, eyeY, eyeSize: place and size of the right eye in the picture. */
 function paintHareFace(pen, { eyeX, eyeY, eyeSize, noseY, noseSize, blush }) {
   onBothSides(pen, () => {
-    softSpot(pen, eyeX, eyeY, 1.75 * eyeSize, 1.8 * eyeSize, '#fffdf6', 0.95);      // ring
-    softSpot(pen, eyeX * 0.72, eyeY + 2 * eyeSize, 0.16, 0.09, '#fffdf6', 0.52);    // eyebrow
+    softSpot(pen, eyeX, eyeY, 1.75 * eyeSize, 1.8 * eyeSize, '#f8ecd4', 0.95);      // ring
+    softSpot(pen, eyeX * 0.72, eyeY + 2 * eyeSize, 0.16, 0.09, '#f8ecd4', 0.52);    // eyebrow
     softSpot(pen, eyeX + 0.1, noseY - 0.02, 0.24, 0.17, '#ee7f78', blush);          // red cheek
     softSpot(pen, 0.2, noseY - 0.17, 0.32, 0.25, '#fff6e6', 0.85);                  // muzzle
     // The upper lid is pointed at both ends and has a small lash outside
@@ -188,7 +188,7 @@ function paintHareFace(pen, { eyeX, eyeY, eyeSize, noseY, noseSize, blush }) {
     stripe(pen, '#3a2417', 0.03, [eyeX + 0.95 * eyeSize, eyeY + 0.75 * eyeSize],
       [eyeX + 1.25 * eyeSize, eyeY + 0.8 * eyeSize], [eyeX + 1.5 * eyeSize, eyeY + 0.95 * eyeSize]);
   });
-  softSpot(pen, 0, 0.62, 0.2, 0.4, '#cfc4b2', 0.2);                     // darker forehead
+  softSpot(pen, 0, 0.62, 0.2, 0.4, '#7c5a3a', 0.2);                     // darker forehead
   paintNoseAndMouth(pen, noseY, noseSize, '#ea9189', '#70402f');
   for (const side of [-1, 1]) {                                         // two small teeth
     pen.fillStyle = '#fffdf6';

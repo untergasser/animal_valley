@@ -26,7 +26,7 @@ Chrome and not on a real iPad.
 - `navigation.js`: six buttons at the bottom right and keys that move the view
 - `hunting.js`: the hunting mode: which animal a tap hits. The hunters of the two sliders are in
   `model.js`
-- `valley.js`: camera, time, curves, settings, device test
+- `valley.js`: camera, time, curves, settings, god mode, device test
 - `translations.js`: German, Spanish, French and Chinese, number formats, choice of the language
 - `three.js`: Three.js 0.187.0 with OrbitControls as one ordinary script. Never edit it, it is
   written by `tools/build_three.js`. `three.LICENSE.txt` (MIT) has to stay next to it
@@ -39,6 +39,12 @@ Chrome and not on a real iPad.
 - `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
 - `code_introduction.md`: explains the code for upper secondary students, with changes to try
   out
+- `variants.js`, `variants.html`: temporary. Six colors each for the hare and the young hare.
+  `variants.html` shows them, `index.html?hare=3&youngHare=3` uses them in the valley, without a
+  wish color 1, the built-in one. Only colors differ: `variants.js` swaps them while `animals.js`
+  and `faces.js` build, for that it replaces `ball()`, `limb()`, `addShape()`, `softSpot()`,
+  `spot()` and `stripe()`. When the user has chosen: write the colors into `animals.js` and
+  `faces.js`, delete both files and the script tag in `index.html`
 - `tools/`: web server, test and measurements, see Commands
 
 There is no build step, all pages are edited directly. The folder is complete as it is and can go to
@@ -141,6 +147,11 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   it, the model stays as it is: lynxes step aside (`makeRoom` in `movement.js`), a hare only
   comes down where no other one rests (`takeOff`), in a bush on a free place of this bush.
 - Navigation with buttons: forward, back, turn, zoom in and out. Dragging works as before.
+- God mode below the sliders: one field for hares and one for lynxes. Minus lets lightning strike
+  so many animals, without rain. Plus lets so many rise out of the ground at random places, then
+  they live like all others.
+- A slider limits how many hares can hide in one bush, down to 0. At the start there is no limit.
+- A slider that is changed shows its default value in brackets.
 - Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
   animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
   animals look like starved ones, without a weapon and without blood.
@@ -148,7 +159,8 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
 - Hares look like soft toys: a round body, a large head with full cheeks, short wide ears, large
-  eyes with lashes. They are white, the grown-up ones with dark tips of the ears. Lynxes are cute,
+  eyes with lashes. Their color is open again: the user does not like the white ones. Skeletons
+  stay white, darker bones were taken back. Lynxes are cute,
   not creepy, and close to soft toys as well: dark brown fur with darker spots, light belly and
   cheeks, a large round head, black tufts, thick legs with large paws. The grown-up one has a
   short beard and brown eyes with lashes, the young one amber eyes.
@@ -171,6 +183,8 @@ at the top of `model.js`. What is easily overlooked:
 - The inner map of the lynxes counts hares per lynx, otherwise they hunt in packs.
 - Hares never die of old age. Without lynxes, only hunger limits them.
 - Hunters only draw random numbers if their slider is not 0. So runs without hunting stay the same.
+  The same holds for the god mode: `strikeAnimals()` and `raiseAnimals()` draw them when used.
+- `haresPerBush` is `Infinity` without a limit. Its slider stands for that at its right end (21).
 - `shoot()` between two steps needs `removeDead()` at once, otherwise a dead animal takes part in
   the next step.
 
@@ -187,6 +201,10 @@ have the same number of animals per area at the start.
 | Closed, `size=200` | 11 of 20 | 397 | 67 |
 | Closed, `size=150` | 5 of 20 | 231 | 45 |
 | Closed, `size=100` | 0 of 20 | | |
+| Closed, `haresPerBush=10` | 19 of 20 | 887 | 176 |
+| Closed, `haresPerBush=5` | 19 of 20 | 757 | 167 |
+| Closed, `haresPerBush=2` | 18 of 20 | 780 | 227 |
+| Closed, `haresPerBush=0` | 0 of 20 | | |
 
 Runs of 25 minutes with seeds 1 to 20, means of minutes 5 to 25, as in the tutorial. Immigrants keep
 bringing back the species that has died out, so "survived" only counts in a closed valley.
@@ -236,6 +254,7 @@ bringing back the species that has died out, so "survived" only counts in a clos
 
 To clarify with the user:
 
+- Which of the six colors for the hare and the young hare (`variants.html`)?
 - The tutorial is written for the Oberstufe (Q3.1, with marks for the advanced course). What does
   it need for the Mittelstufe: marks of its own, easier tasks, the curriculum of Sek I as source?
 
@@ -251,7 +270,7 @@ LC_ALL=C awk 'length($0) > 100 || /\t/ {print FILENAME": "FNR}' index.html base.
 
 Then test in the browser, **by double-click and via the web server**: start, pause, reset (also
 Escape), speeds, curves and phase diagram, reading a curve, copying, sliders, restart, device test,
-the buttons and keys for the view, turning and zooming by dragging, the hunting mode, all five
+the buttons and keys for the view, turning and zooming by dragging, the hunting mode, the god mode, all five
 languages with the links in the footer, a wide, a tall and a narrow window. No errors may appear in
 the console. All names of `valley.js` can be used there: `isHalted = true` stops the pictures,
 `showNextPicture(0)` draws one.
