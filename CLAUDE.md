@@ -39,12 +39,6 @@ Chrome and not on a real iPad.
 - `legal/impressum.html`, `legal/privacy.html`: legal notice and privacy policy, in German
 - `code_introduction.md`: explains the code for upper secondary students, with changes to try
   out
-- `variants.js`, `variants.html`: temporary. Six colors each for the hare and the young hare.
-  `variants.html` shows them, `index.html?hare=3&youngHare=3` uses them in the valley, without a
-  wish color 1, the built-in one. Only colors differ: `variants.js` swaps them while `animals.js`
-  and `faces.js` build, for that it replaces `ball()`, `limb()`, `addShape()`, `softSpot()`,
-  `spot()` and `stripe()`. When the user has chosen: write the colors into `animals.js` and
-  `faces.js`, delete both files and the script tag in `index.html`
 - `tools/`: web server, test and measurements, see Commands
 
 There is no build step, all pages are edited directly. The folder is complete as it is and can go to
@@ -150,7 +144,7 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - God mode below the sliders: one field for hares and one for lynxes. Minus lets lightning strike
   so many animals, without rain. Plus lets so many rise out of the ground at random places, then
   they live like all others.
-- A slider limits how many hares can hide in one bush, down to 0. At the start there is no limit.
+- A slider limits how many hares can hide in one bush, from 0 to no limit. The default is 5.
 - A slider that is changed shows its default value in brackets.
 - Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
   animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
@@ -159,8 +153,8 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
 - Hares look like soft toys: a round body, a large head with full cheeks, short wide ears, large
-  eyes with lashes. Their color is open again: the user does not like the white ones. Skeletons
-  stay white, darker bones were taken back. Lynxes are cute,
+  eyes with lashes. They are light brown with a cream belly; white ones were tried and rejected.
+  Skeletons stay white. Lynxes are cute,
   not creepy, and close to soft toys as well: dark brown fur with darker spots, light belly and
   cheeks, a large round head, black tufts, thick legs with large paws. The grown-up one has a
   short beard and brown eyes with lashes, the young one amber eyes.
@@ -190,19 +184,20 @@ at the top of `model.js`. What is easily overlooked:
 
 ## Measured results
 
-Runs of 40 minutes, means without the first 5. "Closed" is without immigrants, the smaller valleys
-have the same number of animals per area at the start.
+All with the default limit of 5 hares per bush, measured on 2026-12-22. Runs of 40 minutes, means
+without the first 5. "Closed" is without immigrants, the smaller valleys have the same number of
+animals per area at the start (`size=250 haresAtStart=222 lynxesAtStart=28` and so on).
 
 | Case | Survived | Hares (mean) | Lynxes (mean) |
 |---|---|---|---|
-| Defaults | 40 of 40 | 835 | 174 |
-| Closed (`immigrants=0`) | 19 of 20 | 893 | 174 |
-| Closed, `size=250` | 18 of 20 | 606 | 113 |
-| Closed, `size=200` | 11 of 20 | 397 | 67 |
-| Closed, `size=150` | 5 of 20 | 231 | 45 |
+| Defaults | 39 of 40 | 700 | 159 |
+| Closed (`immigrants=0`) | 19 of 20 | 757 | 167 |
+| Closed, `size=250` | 13 of 20 | 503 | 109 |
+| Closed, `size=200` | 12 of 20 | 348 | 72 |
+| Closed, `size=150` | 7 of 20 | 201 | 43 |
 | Closed, `size=100` | 0 of 20 | | |
+| Closed, `haresPerBush=Infinity` (no limit) | 19 of 20 | 893 | 174 |
 | Closed, `haresPerBush=10` | 19 of 20 | 887 | 176 |
-| Closed, `haresPerBush=5` | 19 of 20 | 757 | 167 |
 | Closed, `haresPerBush=2` | 18 of 20 | 780 | 227 |
 | Closed, `haresPerBush=0` | 0 of 20 | | |
 
@@ -211,24 +206,27 @@ bringing back the species that has died out, so "survived" only counts in a clos
 
 | Case | Hares (mean) | Lynxes (mean) |
 |---|---|---|
-| Defaults | 869 | 177 |
-| Trapping 26 % per minute (`trapping=0.005`) | 927 | 51 |
+| Defaults | 704 | 166 |
+| Trapping 26 % per minute (`trapping=0.005`) | 839 | 67 |
 | Trapping 70 % per minute (`trapping=0.02`) | 1,097 | 1 |
-| `hareLitter=4` / `12` | 669 / 1,038 | 60 / 240 |
-| `lynxLitter=1` / `4` | 1,118 / 346 | 71 / 104 |
+| `hareLitter=4` / `12` | 540 / 896 | 59 / 239 |
+| `lynxLitter=1` / `4` | 1,107 / 341 | 85 / 91 |
 | Closed, `bushShare=0` / `0.03` / `0.15` | both survive in 0 / 5 / 20 of 20 | |
-| `lynxHunting=10` / `20` / `30` | 1,038 / 1,364 / 1,494 | 160 / 59 / 6 |
-| `hareHunting=60` / `100` / `200` | 814 / 616 / dies out | 137 / 95 / dies out |
+| `lynxHunting=10` / `20` / `30` | 918 / 1,238 / 1,436 | 171 / 97 / 24 |
+| `hareHunting=60` / `100` / `200` | 550 / 374 / dies out | 111 / 62 / dies out |
 
-- Period of the hares: median 323 s, mostly 297 to 363. The lynx peak follows 91 s later. Hare
-  peaks: median 1,811, 97 % between 1,000 and 2,200. At most about 2,500 animals at one time.
-- Per minute, 609 hares and 76 lynxes are born, 599 hares are eaten, hardly any hare starves, 45
-  lynxes starve and 28 die of old age. A litter has 2.3 hares or 0.7 lynxes on average.
+With `hareHunting=60` the hares die out in 6 of 20 runs, with `100` in 12.
+
+- Period of the hares: median 310 s, mostly 276 to 486. The lynx peak follows 84 s later. Hare
+  peaks: median 1,543, all between 800 and 2,200. At most about 2,300 animals at one time.
+- Per minute, 567 hares and 70 lynxes are born, 561 hares are eaten, hardly any hare starves, 41
+  lynxes starve and 27 die of old age. A litter has 2.4 hares or 0.7 lynxes on average.
 - Without lynxes, the hares double every 20 s, eat the meadow bare and then settle at about 1,450.
-- After a thunderstorm the hares are back first in 77 % of 128 cases. If it comes while they
-  increase: after 37 s, the lynxes after 111 s.
+- After a thunderstorm the hares are back first in 86 % of 128 cases (seeds 1 to 8, minutes 5 to
+  20). If it comes while they increase: after 38 s, the lynxes after 78 s (medians).
 - Single runs differ a lot. Check a claim with 20 runs before it goes into the tutorial: in the run
-  with seed 1, for example, trapping of 38 % does not increase the hares.
+  with seed 1, for example, the start of experiment 4 changes the mean of the hares by 38 %, in
+  20 runs by 2 %.
 
 ## Known weaknesses
 
@@ -236,7 +234,7 @@ bringing back the species that has died out, so "survived" only counts in a clos
   delay come in addition. Use it in class to discuss models, do not hide it.
 - The values were **found by trying,** so that both species survive and the lynxes limit the hares.
   The ups and downs prove nothing about nature.
-- Far too many lynxes, about one for every five hares. They stand for all predators together.
+- Far too many lynxes, about one for every four hares. They stand for all predators together.
 - The meadow is tiny, about 140 m wide, and times do not fit together: the ups and downs take five
   minutes instead of ten years, pregnancies 8 s and 6 s instead of 37 and 63 days.
 - After every peak there are many hungry lynxes for about a minute, because the remaining hares
@@ -254,7 +252,6 @@ bringing back the species that has died out, so "survived" only counts in a clos
 
 To clarify with the user:
 
-- Which of the six colors for the hare and the young hare (`variants.html`)?
 - The tutorial is written for the Oberstufe (Q3.1, with marks for the advanced course). What does
   it need for the Mittelstufe: marks of its own, easier tasks, the curriculum of Sek I as source?
 

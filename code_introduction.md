@@ -155,8 +155,8 @@ So a hare
 6. and otherwise strolls around (`stroll`).
 
 Before all that, `takeCover` notes whether the hare is hidden: it is, if it is in a bush and the
-bush still has room for it (`haresPerBush`, at the start there is no limit). And a hare that the
-god mode has just made does nothing until it has come out of the ground (`isRising`).
+bush still has room for it (`haresPerBush`, normally 5 hares). And a hare that the god mode has
+just made does nothing until it has come out of the ground (`isRising`).
 
 ### What a lynx does
 
@@ -204,8 +204,8 @@ nearer one gets the goal, the other one has to take the next best. For the grass
 `isFreeFor` then lets another hare have the plot only if it is nearer. For the prey of the
 lynxes the same is done with `hunter`, `huntedAt` and `hunterDistance`, for the pairs with
 `Pairs`. Without this rule, several lynxes would often run after the same hare. Measured in 20
-runs with the prey rule switched off, there were 771 hares and 152 lynxes on average instead of
-869 and 177.
+runs with the prey rule switched off, there were 668 hares and 147 lynxes on average instead of
+704 and 166.
 
 ### Satiation and young
 
@@ -356,16 +356,16 @@ only without the picture.
 Work with a copy of the whole folder. Search for the text in `model.js`, change it, save the file
 and reload `index.html` in the browser. Think first: what will happen? After Start you always see
 the same run, the one with seed 1. The means are those of the runs with the seeds 1 to 20, from
-minute 5 to 25, as in the tutorial. Without a change they are 869 hares and 177 lynxes.
+minute 5 to 25, as in the tutorial. Without a change they are 704 hares and 166 lynxes.
 
 | Search for | Change to | What to do | What happens |
 |---|---|---|---|
 | `lynxNotice: 2,` | `lynxNotice: 0,` | Start, show the curves | The hares no longer notice the lynxes and never flee. After 1:46 minutes no hare is left, and by minute 4 almost all lynxes have starved. From then on only immigrants come over the pass. In all 20 runs both species die out. |
-| `lynxMaxAge: 180,` | `lynxMaxAge: 1000,` | Start, show the curves | Lynxes hardly die of old age any more. They eat so many hares that both species stay rare: from minute 5 on there are never more than 268 hares, at the end 17 hares and 6 lynxes. Means: 134 hares and 39 lynxes. |
-| `lynxEnough: 0.5,` | `lynxEnough: 0,` | Start, show the curves | Hungry lynxes have young as well. After 2 minutes there are 555 lynxes. They eat almost all hares and then starve, after 20:48 minutes no lynx is left. Means: 55 hares and 50 lynxes. |
-| `const GOOD_GRASS = 3;` | `const GOOD_GRASS = 1;` | Start, show the curves | The hares are no longer choosy and eat every plot until it is bare, and bare ground grows back slowly. Now 56 hares per minute starve instead of 1, although the means hardly change: 851 hares and 190 lynxes. |
-| `const BARE_SLOWNESS = 1.5;` | `const BARE_SLOWNESS = 6;` | Start, show the curves | Bare ground needs four times as long to get green again. Means: 663 hares and 117 lynxes, and 27 hares per minute starve instead of 1. |
-| `const MEETING_DISTANCE = 0.9;` | `const MEETING_DISTANCE = 2;` | Start, show the curves | A lynx catches a hare already 2 hare lengths away, and mates meet from farther away. Fewer hares, 680 on average, but not more lynxes: 169. |
+| `lynxMaxAge: 180,` | `lynxMaxAge: 1000,` | Start, show the curves | Lynxes hardly die of old age any more. They eat so many hares that both species stay rare: from minute 5 on there are never more than 213 hares, and at the end no hare is left and 4 lynxes. Means: 138 hares and 42 lynxes. |
+| `lynxEnough: 0.5,` | `lynxEnough: 0,` | Start, show the curves | Hungry lynxes have young as well. After 2 minutes there are 531 lynxes. They eat almost all hares, and then most of them starve: at minute 25 only 6 hares and 10 lynxes are left. Means: 70 hares and 64 lynxes. |
+| `const GOOD_GRASS = 3;` | `const GOOD_GRASS = 1;` | Start, show the curves | The hares are no longer choosy and eat every plot until it is bare, and bare ground grows back slowly. Now 30 hares per minute starve instead of hardly any, but the means change only a little: 720 hares and 186 lynxes. |
+| `const BARE_SLOWNESS = 1.5;` | `const BARE_SLOWNESS = 6;` | Start, show the curves | Bare ground needs four times as long to get green again. Means: 663 hares and 122 lynxes, and 23 hares per minute starve instead of hardly any. |
+| `const MEETING_DISTANCE = 0.9;` | `const MEETING_DISTANCE = 2;` | Start, show the curves | A lynx catches a hare already 2 hare lengths away, and mates meet from farther away. Fewer hares, 481 on average, and fewer lynxes as well: 129. |
 
 A bigger project: in this valley, hares never die of old age. Let them die after 120 s, as the
 lynxes do after `lynxMaxAge`. Add a line to `DEFAULTS`, below `hareStarveTime`:
@@ -389,10 +389,10 @@ two more:
         this.die(hares, i, 'old');
 ```
 
-The hares no longer reach the high peaks: on average at most 1,189 at one time instead of 2,094.
-In the run with seed 1, only 12 hares and 9 lynxes are left after 5 minutes. In 10 of 20 runs
-the hares die out at least once, in 17 the lynxes. With `hareMaxAge: 60` both species die out in
-every run. Why do the lynxes suffer most, although only old hares die?
+The hares no longer reach the high peaks: on average at most 1,008 at one time instead of 1,845.
+In the run with seed 1, only 9 hares and 8 lynxes are left after 5 minutes. In 16 of 20 runs
+the hares die out at least once, the lynxes in all 20. With `hareMaxAge: 60` both species die out
+in every run. Why do the lynxes suffer most, although only old hares die?
 
 If nothing works any more, press F12 in the browser: the console shows the line with the error.
 Often a comma or a bracket is missing.

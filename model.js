@@ -16,7 +16,7 @@ const DEFAULTS = {
   haresAtStart: 320,
   lynxesAtStart: 40,
   bushShare: 0.065,           // share of the plots of 5 x 5 with a bush, where hares can hide
-  haresPerBush: Infinity,     // at most so many hares hide in one bush at the same time
+  haresPerBush: 5,            // at most so many hares hide in one bush at the same time
   grassTime: 60,              // grass needs this time to grow again completely
   leafTime: 15,               // the leaves of a bush, which hidden hares eat
 
