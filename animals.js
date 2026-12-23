@@ -10,7 +10,7 @@
 // The three levels of detail. cell: how large the cells of the soft parts are, see addSoftShape()
 // in shapes.js; the larger, the fewer triangles. round: how many corners a small ball has.
 const NEAR = { cell: 1.25, round: 10, isNear: true };
-const FAR = { cell: 2.9, round: 5, isNear: false };
+const FAR = { cell: 2.65, round: 5, isNear: false };
 const TINY = null;            // such a body is only made of a few balls
 
 // The parts of a body that move. The graphics card knows them by these numbers.
@@ -44,15 +44,20 @@ const BONE = '#f3ecd9';
 
 const HEAD_SOFTNESS = 0.1;    // so far the parts of trunk and head melt into each other
 
-/** A small nose on the surface of the head. */
-function addNose(body, { round }, head, y, size) {
+/** A small nose on the surface of the head, only for animals near the camera. Farther away, the net
+    of triangles is so coarse that the nose would float in front of it. There one sees the nose in
+    the picture of the face. */
+function addNose(body, { round, isNear }, head, y, size) {
+  if (!isNear) {
+    return;
+  }
   const z = frontOf(head, HEAD_SOFTNESS, 0, y);
   body.addShape(new THREE.SphereGeometry(1, round, Math.ceil(round * 0.7)), PINK, [0, y, z],
     [size, size * 0.8, size * 0.55]);
 }
 
-/** Both eyes: flat balls on the surface of the head, onto which the picture of an eye is projected.
-    outwards: the angle by which they look to the sides. */
+/** Both eyes of a lynx: flat balls on the surface of the head, onto which the picture of an eye is
+    projected. outwards: the angle by which they look to the sides. */
 function addEyes(body, detail, head, [x, y], size, outwards) {
   const shape = new THREE.SphereGeometry(1, detail.isNear ? 20 : 8, detail.isNear ? 14 : 6);
   const { position } = shape.attributes;
@@ -70,6 +75,49 @@ function addEyes(body, detail, head, [x, y], size, outwards) {
         up /= length;
       }
       body.setPicturePlace(first + i, (0.97 * right + 3) / 4, (0.97 * up + 1) / 2);
+    }
+  }
+}
+
+/** Both eyes of a hare: like lenses on the fur. The edge touches the head everywhere and only the
+    middle bulges, so that they do not stick out when one sees the hare from behind. */
+function addLensEyes(body, detail, head, [x, y], size) {
+  const BULGE = 0.25;                   // height in the middle, for an eye with the radius 1
+  const OUTWARDS = 0.4;                 // 0: it looks to the front, 1: straight away from the head
+  const lens = new THREE.RingGeometry(0, 1, detail.isNear ? 24 : 10, detail.isNear ? 6 : 2);
+  const { position } = lens.attributes;
+  const color = new THREE.Color(DARK_BROWN);
+  const lift = detail.isNear ? 0.0015 : 0.007;    // otherwise some hairs would cover the edge
+  const z = frontOf(head, HEAD_SOFTNESS, x, y);
+  body.useJoint(EYES, [y, z]);
+  for (const side of [1, -1]) {
+    // The eye looks ahead. The directions right and up lie across that
+    const middle = new THREE.Vector3(side * x, y, z);
+    const ahead = new THREE.Vector3(0, 0, 1)
+      .lerp(awayFromSurface(head, HEAD_SOFTNESS, middle), OUTWARDS).normalize();
+    const right = new THREE.Vector3(ahead.z, 0, -ahead.x).normalize();
+    const up = ahead.clone().cross(right);
+
+    const first = body.places.length / 3;
+    for (let i = 0; i < position.count; i += 1) {
+      const sideways = position.getX(i);          // from -1 to 1, like upwards
+      const upwards = position.getY(i);
+      const inFront = middle.clone().addScaledVector(ahead, 0.12)
+        .addScaledVector(right, 0.95 * size * sideways)
+        .addScaledVector(up, 1.08 * size * upwards);
+      const onFur = placeOnSurface(head, HEAD_SOFTNESS, inFront, ahead)
+        .addScaledVector(ahead, lift);
+      const height = BULGE * (1 - sideways ** 2 - upwards ** 2);
+      const place = onFur.clone().addScaledVector(ahead, height * size);
+      // The bulge tilts the surface to the outside, most of all at the edge
+      const normal = awayFromSurface(head, HEAD_SOFTNESS, onFur)
+        .addScaledVector(right, 2 * BULGE * sideways)
+        .addScaledVector(up, 2 * BULGE * upwards).normalize();
+      body.addPoint(place.x, place.y, place.z, normal.x, normal.y, normal.z, color,
+        [(0.97 * sideways + 3) / 4, (0.97 * upwards + 1) / 2]);
+    }
+    for (let corner = 0; corner < lens.index.count; corner += 1) {
+      body.triangles.push(first + lens.index.getX(corner));
     }
   }
 }
@@ -150,7 +198,8 @@ const HARE_JOINTS = {
 
 /** The body of an adult hare: round like a soft toy, with a large head, full cheeks and short wide
     ears. detail: NEAR, FAR or TINY. The other animals are built the same way: soft parts for
-    trunk and head, then nose, whiskers, eyes, ears and legs. */
+    trunk and head, then nose, whiskers, eyes, ears and legs. The legs are thin: far away they get
+    smaller cells than the body, otherwise the paws would be lost. */
 function buildHare(detail) {
   const { neck, front, hind } = HARE_JOINTS;
   if (detail === TINY) {
@@ -165,6 +214,7 @@ function buildHare(detail) {
   }
   const body = new Body();
   const cell = 0.042 * detail.cell;
+  const thinCell = detail.isNear ? cell : 0.07;
 
   // Trunk and head are one piece, so that the neck bends softly
   body.useJoint(HEAD, neck, (x, y, z) => {
@@ -185,21 +235,21 @@ function buildHare(detail) {
   body.useJoint(HEAD, neck);
   addNose(body, detail, trunkAndHead, 0.628, 0.03);
   addWhiskers(body, detail, trunkAndHead, [0.055, 0.59], 0.2, '#d6c2a6');
-  addEyes(body, detail, trunkAndHead, [0.14, 0.705], 0.068, 0.55);
+  addLensEyes(body, detail, trunkAndHead, [0.14, 0.705], 0.068);
 
   // The ears are thin. Far away they are thicker, otherwise the large cells there would lose them
   const earDepth = detail.isNear ? 1 : 1.5;
   body.useJoint(EARS, [0.79, 0.19]);
-  addEars(body, 0.02 * detail.cell, [
+  addEars(body, detail.isNear ? 0.025 : 0.05, [
     ball(HARE_FUR, [0.113, 0.913, 0.167], [0.082, 0.155, 0.034 * earDepth], -0.28, -0.13),
     ball(EAR_TIP, [0.131, 1.042, 0.126], [0.053, 0.055, 0.026 * earDepth], -0.28, -0.13),
     ball(EAR_PINK, [0.113, 0.902, 0.182], [0.053, 0.119, 0.026 * earDepth], -0.28, -0.13),
   ]);
-  addLegs(body, cell, front, FRONT_LEGS, [
+  addLegs(body, thinCell, front, FRONT_LEGS, [
     limb(HARE_FUR, [0.085, 0.36, 0.12], 0.07, [0.085, 0.1, 0.2], 0.045),
     ball(WHITE, [0.085, 0.045, 0.235], [0.052, 0.045, 0.08]),
   ]);
-  addLegs(body, cell, hind, HIND_LEGS, [
+  addLegs(body, thinCell, hind, HIND_LEGS, [
     ball(HARE_FUR, [0.155, 0.25, -0.17], [0.1, 0.17, 0.2], 0.3),
     ball(HARE_FUR, [0.17, 0.1, -0.25], [0.06, 0.08, 0.07]),
     ball(WHITE, [0.17, 0.045, -0.105], [0.062, 0.045, 0.19]),
@@ -233,6 +283,7 @@ function buildYoungHare(detail) {
   }
   const body = new Body();
   const cell = 0.055 * detail.cell;
+  const thinCell = detail.isNear ? cell : 0.1;
   body.useJoint(HEAD, neck, (x, y, z) => {
     return smoothStep(0, 0.2, y - neck[0] + 0.4 * (z - neck[1]));
   });
@@ -249,7 +300,7 @@ function buildYoungHare(detail) {
   body.useJoint(HEAD, neck);
   addNose(body, detail, trunkAndHead, 0.522, 0.033);
   addWhiskers(body, detail, trunkAndHead, [0.06, 0.48], 0.2, '#e0d0b8');
-  addEyes(body, detail, trunkAndHead, [0.16, 0.61], 0.086, 0.5);
+  addLensEyes(body, detail, trunkAndHead, [0.16, 0.61], 0.086);
 
   const earDepth = detail.isNear ? 1 : 1.6;       // thicker far away, like those of the adults
   body.useJoint(EARS, [0.79, 0.07]);
@@ -257,11 +308,11 @@ function buildYoungHare(detail) {
     ball(LIGHT_HARE_FUR, [0.164, 0.876, 0.062], [0.092, 0.148, 0.04 * earDepth], -0.22, -0.25),
     ball(EAR_PINK, [0.162, 0.868, 0.087], [0.06, 0.108, 0.03 * earDepth], -0.22, -0.25),
   ]);
-  addLegs(body, cell, front, FRONT_LEGS, [
+  addLegs(body, thinCell, front, FRONT_LEGS, [
     limb(LIGHT_HARE_FUR, [0.11, 0.24, 0.03], 0.07, [0.11, 0.08, 0.09], 0.055),
     ball(WHITE, [0.11, 0.05, 0.12], [0.065, 0.05, 0.085]),
   ]);
-  addLegs(body, cell, hind, HIND_LEGS, [
+  addLegs(body, thinCell, hind, HIND_LEGS, [
     ball(LIGHT_HARE_FUR, [0.17, 0.19, -0.18], [0.1, 0.14, 0.16], 0.3),
     ball(WHITE, [0.18, 0.05, -0.08], [0.072, 0.05, 0.17]),
   ]);
@@ -271,11 +322,14 @@ function buildYoungHare(detail) {
 
 // ----- Lynx -----
 
-/** The black tips of the ears. */
+/** The black tips of the ears. Far away, large cells make the ears a bit shorter. There the tufts
+    begin deeper inside, otherwise they would float above the ears. */
 function addTufts(body, detail, [x, y, z], length, thickness) {
+  const deeper = detail.isNear ? 0 : 0.08;
   for (const side of [1, -1]) {
-    body.addShape(new THREE.ConeGeometry(1, 1, detail.isNear ? 6 : 3), BLACK, [side * x, y, z],
-      [thickness, length, thickness], [-0.15, 0, side * -0.2]);
+    body.addShape(new THREE.ConeGeometry(1, 1, detail.isNear ? 6 : 3), BLACK,
+      [side * x, y - deeper / 2, z], [thickness, length + deeper, thickness],
+      [-0.15, 0, side * -0.2]);
   }
 }
 
@@ -410,7 +464,7 @@ function buildYoungLynx(detail) {
     ]).finish(YOUNG_LYNX_SIZE, YOUNG_LYNX_JOINTS.face);
   }
   const body = new Body();
-  const cell = (detail.isNear ? 0.06 : 0.075) * detail.cell;
+  const cell = 0.06 * detail.cell;
   body.useJoint(HEAD, neck, (x, y, z) => {
     return smoothStep(0, 0.3, z - neck[1] + 0.5 * (y - neck[0]));
   });

@@ -131,16 +131,20 @@ const TRANSLATIONS = {
     'So many lynxes rise out of the ground': 'So viele Luchse erheben sich aus dem Boden',
     // Device test
     'Device test': 'Gerätetest',
-    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
-      'Misst, wie viele Tiere dieses Gerät flüssig zeigt. Dauert etwa 15 Sekunden.',
-    'On an iPad, switch off Low Power Mode first.':
-      'Auf dem iPad vorher den Stromsparmodus ausschalten.',
+    'Measures how fast the graphics are and how many animals this device shows smoothly.':
+      'Misst, wie schnell die Grafik ist und wie viele Tiere dieses Gerät flüssig zeigt.',
+    'Takes about half a minute.': 'Dauert etwa eine halbe Minute.',
+    'First close other programs and, on an iPad, switch off Low Power Mode.':
+      'Vorher andere Programme schließen und auf dem iPad den Stromsparmodus ausschalten.',
     'Start the test': 'Test starten',
+    'Measuring the graphics …': 'Messe die Grafik …',
     'Testing {number} animals …': 'Teste {number} Tiere …',
-    'Smooth up to {smooth} animals, usable up to {usable}.':
-      'Flüssig bis {smooth} Tiere, brauchbar bis {usable}.',
-    'Smooth up to {smooth} animals.': 'Flüssig bis {smooth} Tiere.',
-    'Usable up to {usable} animals.': 'Brauchbar bis {usable} Tiere.',
+    'Graphics: about {number} frames/s at {width} × {height} pixels.':
+      'Grafik: etwa {number} Bilder/s bei {width} × {height} Pixeln.',
+    'Smooth up to about {smooth} animals.': 'Flüssig bis etwa {smooth} Tiere.',
+    'Usable up to about {usable} animals.': 'Brauchbar bis etwa {usable} Tiere.',
+    'Even {number} animals are smooth on this device.':
+      'Selbst {number} Tiere zeigt dieses Gerät flüssig.',
     'Even {number} animals are not smooth on this device.':
       'Schon {number} Tiere ruckeln auf diesem Gerät.',
     'Animals': 'Tiere',
@@ -254,16 +258,20 @@ const TRANSLATIONS = {
     'Lightning strikes so many lynxes': 'Un rayo alcanza a tantos linces',
     'So many lynxes rise out of the ground': 'Tantos linces surgen del suelo',
     'Device test': 'Prueba del dispositivo',
-    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
-      'Mide cuántos animales muestra este dispositivo con fluidez. Dura unos 15 segundos.',
-    'On an iPad, switch off Low Power Mode first.':
-      'En un iPad, desactivar antes el modo de bajo consumo.',
+    'Measures how fast the graphics are and how many animals this device shows smoothly.':
+      'Mide la velocidad de los gráficos y cuántos animales muestra este dispositivo con fluidez.',
+    'Takes about half a minute.': 'Dura aproximadamente medio minuto.',
+    'First close other programs and, on an iPad, switch off Low Power Mode.':
+      'Cerrar antes otros programas y, en un iPad, desactivar el modo de bajo consumo.',
     'Start the test': 'Iniciar la prueba',
+    'Measuring the graphics …': 'Midiendo los gráficos…',
     'Testing {number} animals …': 'Probando {number} animales…',
-    'Smooth up to {smooth} animals, usable up to {usable}.':
-      'Fluido hasta {smooth} animales, aceptable hasta {usable}.',
-    'Smooth up to {smooth} animals.': 'Fluido hasta {smooth} animales.',
-    'Usable up to {usable} animals.': 'Aceptable hasta {usable} animales.',
+    'Graphics: about {number} frames/s at {width} × {height} pixels.':
+      'Gráficos: unos {number} fotogramas/s con {width} × {height} píxeles.',
+    'Smooth up to about {smooth} animals.': 'Fluido hasta unos {smooth} animales.',
+    'Usable up to about {usable} animals.': 'Aceptable hasta unos {usable} animales.',
+    'Even {number} animals are smooth on this device.':
+      'Este dispositivo muestra con fluidez incluso {number} animales.',
     'Even {number} animals are not smooth on this device.':
       'Este dispositivo ya va a tirones con {number} animales.',
     'Animals': 'Animales',
@@ -378,16 +386,20 @@ const TRANSLATIONS = {
     'Lightning strikes so many lynxes': 'La foudre frappe autant de lynx',
     'So many lynxes rise out of the ground': 'Autant de lynx sortent du sol',
     'Device test': 'Test de l’appareil',
-    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
-      'Mesure combien d’animaux cet appareil affiche de façon fluide. Dure environ 15 secondes.',
-    'On an iPad, switch off Low Power Mode first.':
-      'Sur un iPad, désactiver d’abord le mode économie d’énergie.',
+    'Measures how fast the graphics are and how many animals this device shows smoothly.':
+      'Mesure la vitesse des graphismes et combien d’animaux cet appareil affiche de façon fluide.',
+    'Takes about half a minute.': 'Dure environ une demi-minute.',
+    'First close other programs and, on an iPad, switch off Low Power Mode.':
+      'Fermer d’abord les autres programmes et, sur iPad, désactiver le mode économie d’énergie.',
     'Start the test': 'Lancer le test',
+    'Measuring the graphics …': 'Mesure des graphismes…',
     'Testing {number} animals …': 'Test avec {number} animaux…',
-    'Smooth up to {smooth} animals, usable up to {usable}.':
-      'Fluide jusqu’à {smooth} animaux, utilisable jusqu’à {usable}.',
-    'Smooth up to {smooth} animals.': 'Fluide jusqu’à {smooth} animaux.',
-    'Usable up to {usable} animals.': 'Utilisable jusqu’à {usable} animaux.',
+    'Graphics: about {number} frames/s at {width} × {height} pixels.':
+      'Graphismes\u00a0: environ {number} images/s en {width} × {height} pixels.',
+    'Smooth up to about {smooth} animals.': 'Fluide jusqu’à environ {smooth} animaux.',
+    'Usable up to about {usable} animals.': 'Utilisable jusqu’à environ {usable} animaux.',
+    'Even {number} animals are smooth on this device.':
+      'Cet appareil affiche de façon fluide même {number} animaux.',
     'Even {number} animals are not smooth on this device.':
       'L’image saccade déjà avec {number} animaux sur cet appareil.',
     'Animals': 'Animaux',
@@ -498,15 +510,20 @@ const TRANSLATIONS = {
     'Lightning strikes so many lynxes': '闪电击中这么多只猞猁',
     'So many lynxes rise out of the ground': '这么多只猞猁从地下钻出来',
     'Device test': '设备测试',
-    'Measures how many animals this device shows smoothly. Takes about 15 seconds.':
-      '测量此设备能流畅显示多少只动物，大约需要 15 秒。',
-    'On an iPad, switch off Low Power Mode first.': '在 iPad 上请先关闭低电量模式。',
+    'Measures how fast the graphics are and how many animals this device shows smoothly.':
+      '测量图形速度，以及此设备能流畅显示多少只动物。',
+    'Takes about half a minute.': '大约需要半分钟。',
+    'First close other programs and, on an iPad, switch off Low Power Mode.':
+      '请先关闭其他程序；在 iPad 上还请关闭低电量模式。',
     'Start the test': '开始测试',
+    'Measuring the graphics …': '正在测量图形速度……',
     'Testing {number} animals …': '正在测试 {number} 只动物……',
-    'Smooth up to {smooth} animals, usable up to {usable}.':
-      '{smooth} 只动物以内流畅，{usable} 只以内可用。',
-    'Smooth up to {smooth} animals.': '{smooth} 只动物以内流畅。',
-    'Usable up to {usable} animals.': '{usable} 只动物以内可用。',
+    'Graphics: about {number} frames/s at {width} × {height} pixels.':
+      '图形：{width} × {height} 像素时约 {number} 帧/秒。',
+    'Smooth up to about {smooth} animals.': '大约 {smooth} 只动物以内流畅。',
+    'Usable up to about {usable} animals.': '大约 {usable} 只动物以内可用。',
+    'Even {number} animals are smooth on this device.':
+      '此设备显示 {number} 只动物时仍然流畅。',
     'Even {number} animals are not smooth on this device.':
       '此设备显示 {number} 只动物时就已卡顿。',
     'Animals': '动物',

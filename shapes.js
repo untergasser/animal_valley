@@ -338,6 +338,29 @@ function frontOf(parts, softness, x, y) {
   return z;
 }
 
+/** The first place on the surface that one meets from start, going against this direction. */
+function placeOnSurface(parts, softness, start, direction) {
+  const place = start.clone();
+  for (let round = 0; round < 60; round += 1) {
+    const distance = meltedDistance(parts, softness, place.x, place.y, place.z);
+    place.addScaledVector(direction, -0.7 * distance);
+  }
+  return place;
+}
+
+/** The direction that points straight away from the surface at this place. */
+function awayFromSurface(parts, softness, { x, y, z }) {
+  const STEP = 0.002;
+  const distanceAt = (stepX, stepY, stepZ) => {
+    return meltedDistance(parts, softness, x + stepX, y + stepY, z + stepZ);
+  };
+  return new THREE.Vector3(
+    distanceAt(STEP, 0, 0) - distanceAt(-STEP, 0, 0),
+    distanceAt(0, STEP, 0) - distanceAt(0, -STEP, 0),
+    distanceAt(0, 0, STEP) - distanceAt(0, 0, -STEP),
+  ).normalize();
+}
+
 /** Near the border between two parts, their colors are mixed. */
 function meltedColor(parts, x, y, z) {
   const distances = parts.map((part) => part.distance(x, y, z));

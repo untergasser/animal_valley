@@ -43,6 +43,11 @@ try {
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.autoUpdate = false;  // only bushes and trees have such shadows, see restart()
+// While the page is in the background, a tablet may take away its graphics memory. Afterwards
+// Three.js sends everything again, but these shadows have to be calculated once more
+byId('view').addEventListener('webglcontextrestored', () => {
+  renderer.shadowMap.needsUpdate = true;
+});
 
 // It starts at a place where one soon sees lynxes hunting, at least in the run with seed 1
 const camera = new THREE.PerspectiveCamera(46, 1, 0.5, 2000);
@@ -86,16 +91,23 @@ const SLOW_PICTURE = 0.04;    // seconds
 let quality = 0;              // the number of the row in QUALITIES
 let slowPictures = 0;         // goes up with every slow picture and down with every fast one
 
+/** pixelRatio and plants: see QUALITIES. */
+function setPictureSize(width, height, { pixelRatio, plants }) {
+  renderer.setPixelRatio(pixelRatio);
+  renderer.setSize(width, height, false);
+  camera.aspect = width / height;
+  camera.fov = width < height ? 60 : 46;
+  // The place at which the camera looks is a bit below the middle, so that one sees the mountains
+  camera.setViewOffset(width, height, 0, -0.14 * height, width, height);
+  thinOut(plants);
+}
+
 /** Adapts the picture to the size of the window and to the quality. */
 function fitToWindow() {
-  const { innerWidth, innerHeight } = window;
-  renderer.setPixelRatio(QUALITIES[quality].pixelRatio);
-  renderer.setSize(innerWidth, innerHeight, false);
-  camera.aspect = innerWidth / innerHeight;
-  camera.fov = innerWidth < innerHeight ? 60 : 46;
-  // The place at which the camera looks is a bit below the middle, so that one sees the mountains
-  camera.setViewOffset(innerWidth, innerHeight, 0, -0.14 * innerHeight, innerWidth, innerHeight);
-  thinOut(QUALITIES[quality].plants);
+  if (deviceTest !== null && deviceTest.isFirstPart) {
+    return;                   // this part of the test needs a picture of its own size
+  }
+  setPictureSize(window.innerWidth, window.innerHeight, QUALITIES[quality]);
   drawChart();
 }
 
@@ -135,6 +147,7 @@ function addReading() {
 
 /** Starts again with the chosen settings. The same seed gives the same run. */
 function restart() {
+  leaveTest();
   model = new Model(changes, seed);
   prepareAnimals(model);
   stopStorm();
@@ -275,8 +288,8 @@ function drawFrame(now) {
   if (isHalted) {
     return;
   }
-  watchQuality(seconds);
   if (deviceTest === null) {
+    watchQuality(seconds);
     showNextPicture(seconds);
   } else {
     showTestPicture(now);
@@ -721,6 +734,11 @@ function showValue({ key, text }, value) {
   }
 }
 
+/** The settings of the valley, also while the device test shows its own animals. */
+function settingsOfValley() {
+  return deviceTest === null ? model.settings : deviceTest.model.settings;
+}
+
 /** Builds one slider: name and value above it, perhaps a hint below it. Without needsRestart, the
     model takes over a new value at once. */
 function createSlider(slider, needsRestart) {
@@ -744,7 +762,7 @@ function createSlider(slider, needsRestart) {
     changes[key] = valueAt(slider, Number(input.value));
     showValue(slider, changes[key]);
     if (!needsRestart) {
-      model.settings[key] = changes[key];
+      settingsOfValley()[key] = changes[key];
     }
   });
 
@@ -794,7 +812,7 @@ function setHunting(isOn) {
   if (!isOn) {
     for (const key of ['hareHunting', 'lynxHunting']) {
       delete changes[key];
-      model.settings[key] = DEFAULTS[key];
+      settingsOfValley()[key] = DEFAULTS[key];
     }
     showSettings();
   }
@@ -961,6 +979,23 @@ byId('toggle_settings').addEventListener('click', () => {
   openSettings(isOpen);
 });
 
+/** Hides all windows, so that only the valley is left, or shows them again. See base.css. */
+function toggleWindows() {
+  const areHidden = document.body.classList.toggle('only_valley');
+  if (areHidden) {
+    document.activeElement.blur();      // otherwise the Enter key still presses a hidden button
+  }
+}
+
+// The key B. Held down it counts only once, otherwise the windows would flicker
+document.addEventListener('keydown', (event) => {
+  const isB = event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey && !event.altKey;
+  const isWriting = event.target.closest('input[type="text"]') !== null;
+  if (isB && !event.repeat && !isWriting && !byId('confirm').open) {
+    toggleWindows();
+  }
+});
+
 window.addEventListener('resize', () => {
   fitToWindow();
   if (isNarrow() && !byId('curves').hidden) {
@@ -976,42 +1011,132 @@ new ResizeObserver(() => {
 }).observe(byId('bottom'));
 
 
-// ----- Device test: the same valley, but with a fixed number of animals -----
+// ----- Device test: how fast are the graphics, and how many animals are smooth? -----
 
-const TEST_NUMBERS = [250, 500, 1000, 2000, 4000];        // numbers of animals, one after another
+// First part: it draws the same picture again and again, on every device in this size. So the
+// results of different devices can be compared
+const PICTURE_WIDTH = 1920;   // pixels
+const PICTURE_HEIGHT = 1080;
+const BLOCK_TIME = 100;       // ms, at least. For a single picture, some clocks are too coarse
+const COMPARED_BLOCKS = 5;    // it ends when so many blocks are as fast as those before them
+const STEADY = 0.05;          // by this share they may differ
+const MOST_BLOCKS = 60;       // then it ends in any case
+
+// Second part: more and more animals in the window as it is, until the pictures jerk
+const FIRST_NUMBER = 1000;    // animals
+const SMALLEST_NUMBER = 250;
+const LARGEST_NUMBER = 32000; // movement.js has room for so many
+const ACCURACY = 0.2;         // the limit is known when so many more animals are too many
 const WARM_UP = 700;          // ms before it measures
 const TEST_TIME = 2700;       // ms for each number, with the warm-up
-const SMOOTH = 50;            // frames per second
+const SMOOTH = 48;            // frames per second. Some screens only show 50
 const USABLE = 28;            // frames per second
-const TOO_SLOW = 20;          // frames per second. Then it does not try more animals
+
 let deviceTest = null;        // the running test, or null
-let testResults = [];         // of the last test: { animals, framesPerSecond, computingTime }
+let testResults = null;       // of the last test, or null
 
 byId('start_test').addEventListener('click', () => {
   stopStorm();
   deviceTest = {
-    results: [],
+    isFirstPart: true,
+    pictures: 1,              // first part: it draws blocks of so many pictures
+    blocks: [],               // and notes how many ms a picture has taken in each of them
+    framesPerSecond: 0,       // the result of the first part
+    numbers: [],              // second part: { animals, framesPerSecond, computingTime, tries }
     model,                    // comes back after the test, like the view
     partOfStep,
     cameraPlace: camera.position.clone(),
     target: orbit.target.clone(),
   };
   orbit.reset();
+  orbit.enabled = false;
   byId('start_test').disabled = true;
   byId('message').hidden = true;
-  startTestNumber(performance.now());
+  showTestModel(new Model({}, 1));
+  setPictureSize(PICTURE_WIDTH, PICTURE_HEIGHT, { pixelRatio: 1, plants: 1 });
+  drawValley(0, 0, 1);
 });
 
-/** Goes on with the next number of animals. */
-function startTestNumber(now) {
-  const animals = TEST_NUMBERS[deviceTest.results.length];
-  Object.assign(deviceTest, { animals, start: now, last: now, frameTimes: [], computingTime: 0 });
-  model = new Model({
-    ...changes, haresAtStart: animals * 0.95, lynxesAtStart: animals * 0.05,
-  }, 1);
+function showTestModel(testModel) {
+  model = testModel;
   prepareAnimals(model);
   showMeadow();
   showTest();
+}
+
+/** Like showNextPicture(), but it measures the time. */
+function showTestPicture(now) {
+  if (deviceTest.isFirstPart) {
+    measureGraphics(now);
+  } else {
+    measureAnimals(now);
+  }
+}
+
+/** Draws so many pictures as fast as possible, without waiting for the screen. A graphics card may
+    leave out a picture that nobody sees. So one pixel of each is copied to a buffer. At the end,
+    the browser reads a pixel itself. For this it has to wait until all pictures are finished. */
+function drawPictures(number) {
+  const context = renderer.getContext();
+  const { PIXEL_PACK_BUFFER, RGBA, UNSIGNED_BYTE } = context;
+  const buffer = context.createBuffer();
+  context.bindBuffer(PIXEL_PACK_BUFFER, buffer);
+  context.bufferData(PIXEL_PACK_BUFFER, 4, context.STREAM_READ);
+  for (let i = 0; i < number; i += 1) {
+    renderer.render(scene, camera);
+    context.readPixels(0, 0, 1, 1, RGBA, UNSIGNED_BYTE, 0);
+  }
+  context.bindBuffer(PIXEL_PACK_BUFFER, null);
+  context.deleteBuffer(buffer);
+  context.readPixels(0, 0, 1, 1, RGBA, UNSIGNED_BYTE, new Uint8Array(4));
+}
+
+/** The one in the middle when the numbers are sorted. A single hitch does not change it. */
+function middleOf(numbers) {
+  const sorted = [...numbers].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+/** True if the last blocks of pictures were as fast as those before them. */
+function isSteady(blocks) {
+  if (blocks.length < 2 * COMPARED_BLOCKS) {
+    return false;
+  }
+  const last = middleOf(blocks.slice(-COMPARED_BLOCKS));
+  const before = middleOf(blocks.slice(-2 * COMPARED_BLOCKS, -COMPARED_BLOCKS));
+  return Math.abs(last - before) < STEADY * last;
+}
+
+/** First part: measures one block of pictures. */
+function measureGraphics(now) {
+  const { pictures, blocks } = deviceTest;
+  const start = performance.now();
+  drawPictures(pictures);
+  const time = performance.now() - start;
+  if (time < BLOCK_TIME) {
+    deviceTest.pictures *= 2;
+    return;
+  }
+  blocks.push(time / pictures);
+
+  if (isSteady(blocks) || blocks.length >= MOST_BLOCKS) {
+    deviceTest.framesPerSecond = 1000 / middleOf(blocks.slice(-COMPARED_BLOCKS));
+    deviceTest.isFirstPart = false;
+    fitToWindow();
+    startTestNumber(FIRST_NUMBER, now);
+  }
+}
+
+/** Second part: the valley with this number of animals. Nobody is born, so it stays the same. */
+function startTestNumber(animals, now) {
+  Object.assign(deviceTest, { animals, start: now, last: now, frameTimes: [], computingTime: 0 });
+  showTestModel(new Model({
+    haresAtStart: animals * 0.95,
+    lynxesAtStart: animals * 0.05,
+    hareLitter: 0,
+    lynxLitter: 0,
+    immigrants: 0,
+  }, 1, animals));
 }
 
 /** Puts new animals in place of those that have died. */
@@ -1020,8 +1145,7 @@ function refillAnimals(animals, number, maxAge) {
   model.addManyAnimals(animals, missing, maxAge);
 }
 
-/** Like showNextPicture(), but it measures the time. */
-function showTestPicture(now) {
+function measureAnimals(now) {
   const { animals, start, last, frameTimes } = deviceTest;
   const isMeasuring = now - start > WARM_UP;
   if (isMeasuring) {
@@ -1046,77 +1170,151 @@ function showTestPicture(now) {
 
 /** Notes the result for this number of animals, then goes on with the next one or ends. */
 function finishTestNumber(now) {
-  const { animals, frameTimes, computingTime, results } = deviceTest;
+  const { animals, frameTimes, computingTime, numbers } = deviceTest;
   const totalTime = frameTimes.reduce((sum, time) => sum + time, 0);
-  const framesPerSecond = (1000 * frameTimes.length) / totalTime;
-  results.push({
-    animals, framesPerSecond, computingTime: computingTime / frameTimes.length,
+  noteResult(numbers, {
+    animals,
+    framesPerSecond: (1000 * frameTimes.length) / totalTime,
+    computingTime: computingTime / frameTimes.length,
   });
-  if (framesPerSecond < TOO_SLOW || results.length === TEST_NUMBERS.length) {
-    endTest();
-  } else {
-    startTestNumber(now);
+
+  let next = nextTestNumber(numbers, SMOOTH);
+  if (next === null && findLimit(numbers, SMOOTH).enough === 0) {
+    next = nextTestNumber(numbers, USABLE);       // nothing is smooth on this device
+  }
+  if (next !== null) {
+    startTestNumber(next, now);
+    return;
+  }
+  testResults = { framesPerSecond: deviceTest.framesPerSecond, numbers };
+  leaveTest();
+}
+
+/** Adds a result to the list. If there were two tries with a number, the better one counts. */
+function noteResult(numbers, result) {
+  const earlier = numbers.find(({ animals }) => animals === result.animals);
+  if (earlier === undefined) {
+    numbers.push({ ...result, tries: 1 });
+    return;
+  }
+  earlier.tries += 1;
+  if (result.framesPerSecond > earlier.framesPerSecond) {
+    Object.assign(earlier, result);
   }
 }
 
-/** Brings back the valley and the view from before the test. */
-function endTest() {
-  testResults = deviceTest.results;
+/** The limit is between two numbers of animals: with "enough", the device still shows so many
+    frames per second, with "tooMany" it does not. If fewer animals were too slow before, that does
+    not count: then something else has slowed down the device. */
+function findLimit(numbers, leastFramesPerSecond) {
+  let enough = 0;
+  for (const { animals, framesPerSecond } of numbers) {
+    if (framesPerSecond >= leastFramesPerSecond) {
+      enough = Math.max(enough, animals);
+    }
+  }
+  let tooMany = Infinity;
+  for (const { animals } of numbers) {
+    if (animals > enough) {
+      tooMany = Math.min(tooMany, animals);
+    }
+  }
+  return { enough, tooMany };
+}
+
+/** The next number of animals to try, or null if the limit is known. At first, the number is
+    doubled or halved. Then it tries one in between, until both are close together. At the end,
+    the larger one gets a second try, in case that something else has slowed down the device. */
+function nextTestNumber(numbers, leastFramesPerSecond) {
+  const { enough, tooMany } = findLimit(numbers, leastFramesPerSecond);
+  if (tooMany === Infinity) {
+    return enough < LARGEST_NUMBER ? 2 * enough : null;
+  }
+  if (enough === 0 && tooMany > SMALLEST_NUMBER) {
+    return tooMany / 2;
+  }
+  if (enough > 0 && tooMany > (1 + ACCURACY) * enough) {
+    return 10 * Math.round(Math.sqrt(enough * tooMany) / 10);
+  }
+  const { tries } = numbers.find(({ animals }) => animals === tooMany);
+  return tries === 1 ? tooMany : null;
+}
+
+/** Ends the test, also in the middle. Brings back the valley and the view from before. */
+function leaveTest() {
+  if (deviceTest === null) {
+    return;
+  }
   model = deviceTest.model;
   partOfStep = deviceTest.partOfStep;
   camera.position.copy(deviceTest.cameraPlace);
   orbit.target.copy(deviceTest.target);
+  orbit.enabled = true;
   deviceTest = null;
   byId('start_test').disabled = false;
+  fitToWindow();
   showMeadow();
   showTest();
 }
 
-/** The largest number of animals with at least so many frames per second, or 0. */
-function mostAnimals(leastFramesPerSecond) {
-  const enough = testResults.filter((result) => result.framesPerSecond >= leastFramesPerSecond);
-  return enough.length > 0 ? enough.at(-1).animals : 0;
+/** Only the first two digits, the test is not more exact: 4760 becomes 4800. */
+function roundedText(number) {
+  const step = 10 ** (Math.floor(Math.log10(number)) - 1);
+  return numberText(Math.round(number / step) * step, 1);
 }
 
-/** The result of the test in one sentence. */
-function testSummary() {
-  const smooth = mostAnimals(SMOOTH);
-  const usable = mostAnimals(USABLE);
-  const numbers = { smooth: numberText(smooth), usable: numberText(usable) };
-  if (smooth > 0 && usable > smooth) {
-    return translate('Smooth up to {smooth} animals, usable up to {usable}.', numbers);
+/** The result of the first part in one sentence. */
+function graphicsSummary() {
+  return translate('Graphics: about {number} frames/s at {width} × {height} pixels.', {
+    number: roundedText(testResults.framesPerSecond),
+    width: PICTURE_WIDTH,
+    height: PICTURE_HEIGHT,
+  });
+}
+
+/** The result of the second part in one sentence. */
+function animalsSummary() {
+  const smooth = findLimit(testResults.numbers, SMOOTH).enough;
+  const usable = findLimit(testResults.numbers, USABLE).enough;
+  if (smooth >= LARGEST_NUMBER) {
+    return translate('Even {number} animals are smooth on this device.', {
+      number: numberText(LARGEST_NUMBER),
+    });
   }
   if (smooth > 0) {
-    return translate('Smooth up to {smooth} animals.', numbers);
+    return translate('Smooth up to about {smooth} animals.', { smooth: roundedText(smooth) });
   }
   if (usable > 0) {
-    return translate('Usable up to {usable} animals.', numbers);
+    return translate('Usable up to about {usable} animals.', { usable: roundedText(usable) });
   }
   return translate('Even {number} animals are not smooth on this device.', {
-    number: numberText(TEST_NUMBERS[0]),
+    number: numberText(SMALLEST_NUMBER),
   });
 }
 
 /** Shows how far the test is, or its results. */
 function showTest() {
   let text = '';
-  if (deviceTest !== null) {
+  if (deviceTest !== null && deviceTest.isFirstPart) {
+    text = translate('Measuring the graphics …');
+  } else if (deviceTest !== null) {
     text = translate('Testing {number} animals …', { number: numberText(deviceTest.animals) });
-  } else if (testResults.length > 0) {
-    text = testSummary();
+  } else if (testResults !== null) {
+    text = graphicsSummary() + '\n' + animalsSummary();
   }
   byId('test_text').textContent = text;
 
   const table = byId('test_results');
   table.textContent = '';
-  table.hidden = testResults.length === 0;
+  table.hidden = testResults === null;
   if (table.hidden) {
     return;
   }
   addTableRow(table, 'th', [
     translate('Animals'), translate('Frames/s'), translate('Computing time per frame'),
   ]);
-  for (const { animals, framesPerSecond, computingTime } of testResults) {
+  const sorted = [...testResults.numbers].sort((a, b) => a.animals - b.animals);
+  for (const { animals, framesPerSecond, computingTime } of sorted) {
     addTableRow(table, 'td', [
       numberText(animals), numberText(framesPerSecond), numberText(computingTime, 1) + ' ms',
     ]);
@@ -1157,9 +1355,8 @@ function resetAll() {
   changes = {};
   seed = 1;
   speed = 1;
-  deviceTest = null;
-  testResults = [];
-  byId('start_test').disabled = false;
+  leaveTest();
+  testResults = null;
   byId('god_hares').value = 50;
   byId('god_lynxes').value = 50;
   godDeed = null;

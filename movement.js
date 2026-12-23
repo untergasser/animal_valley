@@ -15,8 +15,9 @@
 const FINE_UNTIL = 18;        // up to this distance from the camera, animals have fine bodies
 const MEDIUM_UNTIL = 52;
 
-/** Three crowds for one kind of animal: near the camera, behind that, and far away. */
-function addAnimalCrowds(build, joints, size, moves, facePicture) {
+/** Three crowds for one kind of animal: near the camera, behind that, and far away. most: room for
+    so many far away. */
+function addAnimalCrowds(build, joints, size, moves, facePicture, most = 8000) {
   const add = (detail, limit) => {
     const shape = build(detail);
     const crowd = addCrowd(shape, createFur(joints, size, moves, facePicture), limit);
@@ -26,13 +27,15 @@ function addAnimalCrowds(build, joints, size, moves, facePicture) {
     shape.setAttribute('mood', crowd.mood);
     return crowd;
   };
-  return [add(NEAR, 250), add(FAR, 1200), add(TINY, 8000)];
+  return [add(NEAR, 250), add(FAR, 1200), add(TINY, most)];
 }
 
 const faces = paintFaces();
 const noFace = new THREE.DataTexture(new Uint8Array(4), 1, 1);          // one transparent pixel
 noFace.needsUpdate = true;
-const hareCrowds = addAnimalCrowds(buildHare, HARE_JOINTS, 1, HARE_MOVES, faces.hare);
+// So many hares only appear in the device test, see valley.js
+const hareCrowds = addAnimalCrowds(
+  buildHare, HARE_JOINTS, 1, HARE_MOVES, faces.hare, 32000);
 const youngHareCrowds = addAnimalCrowds(
   buildYoungHare, YOUNG_HARE_JOINTS, YOUNG_HARE_SIZE, HARE_MOVES, faces.youngHare);
 const lynxCrowds = addAnimalCrowds(buildLynx, LYNX_JOINTS, 1, LYNX_MOVES, faces.lynx);
@@ -109,7 +112,7 @@ function addSpots(materialSettings, limit) {
   material.customProgramCacheKey = () => 'spot on the meadow';
   return addCrowd(new THREE.PlaneGeometry(1, 1, 2, 2).rotateX(-Math.PI / 2), material, limit);
 }
-const shadows = addSpots({ color: '#26331a', opacity: 0.6 }, 9000);
+const shadows = addSpots({ color: '#26331a', opacity: 0.6 }, 40000);
 
 /** A shadow below an animal. sin and cos: its direction, see putCopy(). */
 function addShadow(x, z, sin, cos, width, length) {

@@ -8,8 +8,8 @@ https://github.com/untergasser/titration and https://github.com/untergasser/eudi
 Repository: https://github.com/untergasser/animal_valley (GPL-3.0), online with GitHub Pages at
 https://untergasser.github.io/animal_valley/
 
-Status (2026-12-20): prototype. Tested in Firefox 161 and in WebKit (WebKitGTK 2.52), not yet in
-Chrome and not on a real iPad.
+Status (2026-12-22): prototype. Tested in Firefox 161, in Chrome 159 and in WebKit (WebKitGTK
+2.52), not yet on a real iPad.
 
 ## Files
 
@@ -80,8 +80,9 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
    purpose.
 6. **After every change of the model run `npm run stability -- 20`.** The system tips over easily,
    small changes let species die out.
-7. **Draw with `InstancedMesh`.** At the moment 20 to 25 draw calls and 0.41 to 0.62 million
-   triangles with up to 2,100 animals. The number of triangles decides about the speed.
+7. **Draw with `InstancedMesh`.** At the moment 18 to 27 draw calls and 0.4 to 0.71 million
+   triangles with up to 2,100 animals. On a laptop (Intel Iris Xe) with the resolution of an iPad,
+   the grass takes half of the time for a picture and all animals together 4 %.
 8. **iPadOS 16.4 is the oldest that has to work,** because Three.js 0.187 needs Safari 16.4
    (`static { }` blocks). Decided by the user: no changes to Three.js for older ones. No CSS
    `light-dark()`.
@@ -146,6 +147,7 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   they live like all others.
 - A slider limits how many hares can hide in one bush, from 0 to no limit. The default is 5.
 - A slider that is changed shows its default value in brackets.
+- The key B hides all windows above the valley, pressed again it shows them.
 - Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
   animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
   animals look like starved ones, without a weapon and without blood.
@@ -153,17 +155,19 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
 - Starved animals stay for a while.
 - Exactly two ages: young with the proportions of children (large head, large eyes) and adults.
 - Hares look like soft toys: a round body, a large head with full cheeks, short wide ears, large
-  eyes with lashes. They are light brown with a cream belly; white ones were tried and rejected.
-  Skeletons stay white. Lynxes are cute,
+  eyes with lashes, which lie on the fur like slightly bulging lenses. They are light brown with a
+  cream belly; white ones were tried and rejected. Skeletons stay white. Lynxes are cute,
   not creepy, and close to soft toys as well: dark brown fur with darker spots, light belly and
   cheeks, a large round head, black tufts, thick legs with large paws. The grown-up one has a
   short beard and brown eyes with lashes, the young one amber eyes.
 - Start, pause and reset as buttons with symbols, like in the sister projects: the time runs from
   the beginning, a second click on pause goes on. Reset asks in a dialog and then sets everything
   back to the start, only the language stays. "Restart" in the settings keeps the settings.
+- The device test measures the graphics with a picture that is the same on every device. Then it
+  looks for the largest number of animals that is smooth. An accuracy of 20 % is enough.
 
-Everything else (bushes, pass, trapping, phase diagram, device test, the rest of the look) is a
-suggestion by Claude and may be changed.
+Everything else (bushes, pass, trapping, phase diagram, the rest of the look) is a suggestion by
+Claude and may be changed.
 
 ## The model
 
@@ -243,9 +247,9 @@ With `hareHunting=60` the hares die out in 6 of 20 runs, with `100` in 12.
 
 ## Still open
 
-1. Device test on a school iPad (settings, at the very bottom). If it is too slow: fewer triangles
-   in `animals.js` or a smaller `setPixelRatio`. A smaller valley is no way out, species die out
-   there more easily.
+1. Device test on a school iPad (settings, at the very bottom). If it is too slow: less grass,
+   drawing its near tufts first (10 % faster on a laptop) or a smaller `setPixelRatio`. A smaller
+   valley is no way out, species die out there more easily.
 2. Ideal Lotka-Volterra curve on top of the measured one. Estimate its parameters from the
    readings, the sliders are not Lotka-Volterra rates.
 3. Have native speakers check the translations.

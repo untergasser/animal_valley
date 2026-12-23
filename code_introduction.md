@@ -167,6 +167,9 @@ just made does nothing until it has come out of the ground (`isRising`).
     const { lynxes, settings } = this;
     const isFull = lynxes.sinceMeal[i] < settings.lynxFullTime;
     lynxes.action[i] = WALKS;
+    if (this.isRising(lynxes, i)) {
+      return;
+    }
     if (lynxes.busy[i] > 0) {
       lynxes.busy[i] -= STEP_TIME;
       lynxes.action[i] = EATS;
