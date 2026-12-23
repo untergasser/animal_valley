@@ -36,9 +36,10 @@
         Danach stehen alle Regler am Anfang, und der Lauf beginnt von vorn.
       </li>
       <li>
-        Die Regler erscheinen mit dem Knopf „Regler“. Erst einstellen, dann <strong>Neu
-        starten</strong> drücken (unter den Reglern). So gilt die Einstellung von der ersten Sekunde
-        an.
+        Der Knopf mit der Kurve blendet die Kurven ein und aus, der Knopf mit dem Zahnrad die
+        <strong>Einstellungen</strong>. Dort steht das Tempo unter „Allgemein“, die Regler stehen
+        unter „Tiere“, „Tal“ und „Eingriffe“. Erst einstellen, dann <strong>Neu starten</strong>
+        drücken (unter den Reglern). So gilt die Einstellung von der ersten Sekunde an.
       </li>
       <li>
         Bei gleichen Einstellungen läuft die Simulation jedes Mal gleich ab. Eigene Messwerte
@@ -421,10 +422,10 @@
     <h3 id="page">2 Die Seite</h3>
     <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
-        Schema der Seite. Im Hintergrund das Tal mit Bergen. Oben links steht ein Feld mit
-        den Zahlen der Tiere, darunter das Feld mit den Kurven, rechts das Feld mit den
-        Reglern. Unten liegt eine Leiste mit Knöpfen, rechts darüber stehen sechs Knöpfe für
-        die Ansicht. Die Buchstaben A bis H stehen an den Teilen der folgenden Tabelle.">
+        Schema der Seite. Im Hintergrund das Tal mit Bergen. Oben links steht ein Feld mit den
+        Zahlen der Tiere, darunter das Feld mit den Kurven, rechts das Feld mit den Einstellungen
+        und ihren Reitern. Unten liegt eine Leiste mit Knöpfen, rechts darüber stehen sechs Knöpfe
+        für die Ansicht. Die Buchstaben A bis F stehen an den Teilen der folgenden Tabelle.">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
           M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540 132 L 609 76
@@ -438,7 +439,7 @@
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <!-- Numbers, curves and settings -->
+        <!-- Numbers and curves -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
         <circle cx="39" cy="56" r="4" fill="#257de0" />
@@ -449,22 +450,25 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
+        <!-- Settings: head, tabs, language, speed, explanation of the buttons -->
         <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
-        <circle cx="506" cy="52" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
-        <circle cx="486" cy="82" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
-        <circle cx="540" cy="112" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
-        <circle cx="470" cy="142" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
-        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <path stroke="#16211c" stroke-width="7" d="M 452 34 H 514" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 45 H 482" />
+        <path stroke="#1f5a45" stroke-width="2.5" d="M 576 31 L 587 42 M 587 31 L 576 42" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 484 59 H 502 M 512 59 H 524 M 534 59 H 560 M 570 59 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 59 H 474 M 450 67 H 476" />
+        <path stroke="#d5ddd8" d="M 440 69 H 598" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 84 H 480 M 452 103 H 476 M 548 84 H 572" />
+        <rect x="540" y="76" width="46" height="16" rx="3" fill="none" stroke="#a9b8b0" />
+        <path fill="none" stroke="#a9b8b0" d="
+          M 514 95 H 586 V 111 H 514 Z M 532 95 V 111 M 550 95 V 111 M 568 95 V 111" />
+        <rect x="514" y="95" width="18" height="16" fill="#1f5a45" />
+        <path fill="#1f5a45" d="
+          M 455 126 h 7 v 7 h -7 Z M 455 140 h 7 v 7 h -7 Z M 455 154 h 7 v 7 h -7 Z
+          M 455 168 h 7 v 7 h -7 Z M 455 182 h 7 v 7 h -7 Z" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 474 130 H 546 M 474 144 H 560 M 474 158 H 536 M 474 172 H 568 M 474 186 H 552" />
         <!-- Buttons that move the view -->
         <g transform="translate(0 -6)">
           <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
@@ -485,37 +489,33 @@
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="162" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="200" y="256" width="28" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
+          M 99 261 V 269 L 104 265 Z M 139 260 L 132 271 H 137 L 136 280 L 144 268 H 139 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
-          M 106 271 A 6 6 0 1 1 100 265" />
-        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
-        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
-        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
-        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
+          M 106 271 A 6 6 0 1 1 100 265 M 168 262 V 278 H 184 M 172 273 C 173 263, 175 263, 177 269
+          S 180 273, 182 264" />
+        <path fill="#1f5a45" fill-rule="evenodd" transform="translate(204 260) scale(0.83)" d="
+          M 10.1 4.3 L 10.3 1.5 L 13.7 1.5 L 13.9 4.3 L 16.1 5.2 L 18.2 3.4 L 20.6 5.8 L 18.8 7.9 L
+          19.7 10.1 L 22.5 10.3 L 22.5 13.7 L 19.7 13.9 L 18.8 16.1 L 20.6 18.2 L 18.2 20.6 L 16.1
+          18.8 L 13.9 19.7 L 13.7 22.5 L 10.3 22.5 L 10.1 19.7 L 7.9 18.8 L 5.8 20.6 L 3.4 18.2 L
+          5.2 16.1 L 4.3 13.9 L 1.5 13.7 L 1.5 10.3 L 4.3 10.1 L 5.2 7.9 L 3.4 5.8 L 5.8 3.4 L 7.9
+          5.2 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z" />
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
-        <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
-        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
-        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
-        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
+        <text x="138" y="249" class="letter" text-anchor="middle">C</text>
+        <text x="176" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
+        <text x="214" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">F</text>
       </svg>
-      <figcaption>Abbildung 3: Die Seite mit eingeblendeten Kurven und Reglern.</figcaption>
+      <figcaption>Abbildung 3: Die Seite mit eingeblendeten Kurven und Einstellungen.</figcaption>
     </figure>
     <table>
       <thead>
@@ -534,25 +534,25 @@
             lassen die Zeit laufen, halten sie an oder beginnen nach einer Rückfrage ganz von vorn
           </td>
         </tr>
-        <tr><td>C: Tempo</td><td>1-, 2-, 5- oder 10-mal so schnell</td></tr>
         <tr>
-          <td>D: Gewitter</td>
+          <td>C: Gewitter</td>
           <td>Blitze töten die Hälfte der Hasen und die Hälfte der Luchse</td>
         </tr>
         <tr>
-          <td>E: Kurven</td>
+          <td>D: Kurven</td>
           <td>zeigen, wie viele Tiere es in den letzten 20 Minuten gab; am Anfang ausgeblendet</td>
         </tr>
         <tr>
-          <td>F: Regler</td>
+          <td>E: Einstellungen</td>
           <td>
-            ändern Eigenschaften der Tiere und des Tals, schalten den Jagdmodus ein und enthalten
-            den Gott-Modus; am Anfang ausgeblendet
+            haben fünf Reiter: „Allgemein“ mit Sprache, Tempo (1-, 2-, 5- oder 10-mal so schnell)
+            und einer Erklärung aller Knöpfe und Tasten, „Tiere“ und „Tal“ mit den Reglern,
+            „Eingriffe“ mit Fallenjagd, Jagd und Gott-Modus und „Test“ mit dem Gerätetest; am Anfang
+            ausgeblendet
           </td>
         </tr>
-        <tr><td>G: Sprache</td><td>ändert die Sprache der Seite</td></tr>
         <tr>
-          <td>H: Steuerkreuz</td>
+          <td>F: Steuerkreuz</td>
           <td>
             bewegt die Ansicht vor und zurück, dreht sie und holt sie näher heran oder weiter weg,
             solange man den Knopf hält
@@ -561,12 +561,13 @@
       </tbody>
     </table>
     <p>
-      Ist ein Regler verstellt, steht sein Standardwert in Klammern dahinter. Unter den Reglern
-      liegt der <strong>Gott-Modus</strong> mit einem Feld für Hasen und einem für Luchse. Minus: So
-      viele Tiere trifft innerhalb von 2 s der Blitz, ohne Dunkelheit und Regen. Welche es trifft,
-      entscheidet der Zufall. Plus: So viele Tiere erheben sich an zufälligen Orten in 1,5 s aus dem
-      Boden. Wie die Tiere am Anfang sind sie höchstens 60 s alt und zu 80&nbsp;% satt, danach leben
-      sie wie alle anderen.
+      Ist ein Regler verstellt, steht sein Standardwert in Klammern dahinter. Auf dem Handy
+      verdecken die Einstellungen alles andere; das X oben rechts schließt sie wieder. Unter
+      „Eingriffe“ liegt der <strong>Gott-Modus</strong> mit einem Feld für Hasen und einem für
+      Luchse. Minus: So viele Tiere trifft innerhalb von 2 s der Blitz, ohne Dunkelheit und Regen.
+      Welche es trifft, entscheidet der Zufall. Plus: So viele Tiere erheben sich an zufälligen
+      Orten in 1,5 s aus dem Boden, jedes in einem Lichtstrahl. Wie die Tiere am Anfang sind sie
+      höchstens 60 s alt und zu 80&nbsp;% satt, danach leben sie wie alle anderen.
     </p>
     <p>
       Statt des Steuerkreuzes gehen auch die Pfeiltasten und die Tasten + und −. Außerdem lässt sich
@@ -711,7 +712,7 @@
         <li>
           Warten, bis 20 Minuten im Tal vergangen sind (zwei Minuten), und auf „Pause“ drücken.
         </li>
-        <li>„Kurven zeigen“ drücken und die Kurven mit der eigenen Skizze vergleichen.</li>
+        <li>Die Kurven einblenden und mit der eigenen Skizze vergleichen.</li>
         <li>
           Mit der Maus über die Kurven fahren oder darauf tippen. Für jeden Gipfel der Hasen und der
           Luchse die Zeit und die Zahl der Tiere aufschreiben.
@@ -943,8 +944,8 @@
     <section class="experiment" id="experiment-3">
       <h4>Versuch 3: Im Kreis herum</h4>
       <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ und „Phasendiagramm“ drücken und das
-        Tempo 10× wählen.
+        <strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden, „Phasendiagramm“ drücken und
+        das Tempo 10× wählen.
       </p>
       <ol>
         <li>Zusehen, wie sich der Punkt bewegt, bis etwa Minute 20.</li>
@@ -1212,7 +1213,7 @@
     <section class="experiment" id="experiment-4">
       <h4>Versuch 4: Mittelwerte</h4>
       <p>
-        <strong>Aufbau:</strong> Ein Tabellenprogramm öffnen. Zurücksetzen. „Kurven zeigen“ drücken
+        <strong>Aufbau:</strong> Ein Tabellenprogramm öffnen. Zurücksetzen. Die Kurven einblenden
         und das Tempo 10× wählen.
       </p>
       <ol>
@@ -1284,9 +1285,7 @@
 
     <section class="experiment" id="experiment-5">
       <h4>Versuch 5: Blitze</h4>
-      <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 10× wählen.
-      </p>
+      <p><strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 10× wählen.</p>
       <ol>
         <li>
           Kurz nach Minute 10 auf „Pause“ drücken. Die Hasen werden gerade mehr. Aufschreiben, wie
@@ -1467,9 +1466,7 @@
 
     <section class="experiment" id="experiment-6">
       <h4>Versuch 6: Fallenjagd</h4>
-      <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 10× wählen.
-      </p>
+      <p><strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 10× wählen.</p>
       <ol>
         <li>
           „Eingriff: Fallenjagd“ auf 26&nbsp;% stellen. Mit den Pfeiltasten geht es genauer. „Neu
@@ -1643,7 +1640,7 @@
     </section>
 
     <p>
-      Jäger treffen nur die Art, die man auswählt. Dafür muss bei den Reglern der „Jagdmodus“
+      Jäger treffen nur die Art, die man auswählt. Dafür muss unter „Eingriffe“ der „Jagdmodus“
       eingeschaltet sein. Dann erlegt man ein Tier, indem man es antippt. Mit zwei Reglern erlegen
       Jäger außerdem im Mittel so viele Hasen oder Luchse pro Minute, wie eingestellt ist. Welche
       Tiere es trifft, entscheidet der Zufall. Hasen in Büschen finden sie nicht. Erlegte Tiere
@@ -1693,7 +1690,7 @@
     <section class="experiment" id="experiment-7">
       <h4>Versuch 7: Büsche</h4>
       <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 10× wählen.
+        <strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 10× wählen.
         „Einwanderer über den Pass“ auf 0 stellen, damit das Tal geschlossen ist.
       </p>
       <ol>
@@ -1763,7 +1760,7 @@
     <section class="experiment" id="experiment-8">
       <h4>Versuch 8: Große und kleine Würfe</h4>
       <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 10× wählen.
+        <strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 10× wählen.
         Vorher vermuten: Was geschieht mit beiden Arten, wenn Häsinnen mehr Junge bekommen? Und wenn
         Luchsinnen mehr bekommen?
       </p>
@@ -1843,7 +1840,7 @@
 
     <section class="experiment" id="experiment-9">
       <h4>Versuch 9: 50 Hasen <span class="level">erhöhtes Niveau</span></h4>
-      <p><strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 5× wählen.</p>
+      <p><strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 5× wählen.</p>
       <ol>
         <li>
           „Hasen am Anfang“ auf 50, „Luchse am Anfang“ auf 0 und „Einwanderer über den Pass“ auf 0
@@ -2045,9 +2042,7 @@
 
     <section class="experiment" id="experiment-10">
       <h4>Versuch 10: Gleiche Regeln, anderer Zufall</h4>
-      <p>
-        <strong>Aufbau:</strong> Zurücksetzen. „Kurven zeigen“ drücken und das Tempo 10× wählen.
-      </p>
+      <p><strong>Aufbau:</strong> Zurücksetzen. Die Kurven einblenden und das Tempo 10× wählen.</p>
       <ol>
         <li>
           Bis Minute 20 laufen lassen. Den höchsten Gipfel der Hasen zwischen Minute 14 und 19

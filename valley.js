@@ -590,11 +590,12 @@ function limitText(value) {
   return numberText(value);
 }
 
-// key: the name in DEFAULTS, see model.js. text: how the value is shown. noLimitAt: at this
-// position, the right end of the slider, the model gets Infinity.
+// place: where they stand in the settings, see index.html. key: the name in DEFAULTS, see model.js.
+// text: how the value is shown. noLimitAt: at this position, the right end of the slider, the model
+// gets Infinity.
 const SLIDER_GROUPS = [
   {
-    heading: 'Hare',
+    heading: 'Hare', place: 'tab_animals',
     sliders: [
       {
         key: 'hareLitter', label: 'Young per litter, at most',
@@ -613,7 +614,7 @@ const SLIDER_GROUPS = [
     ],
   },
   {
-    heading: 'Lynx',
+    heading: 'Lynx', place: 'tab_animals',
     sliders: [
       {
         key: 'lynxLitter', label: 'Young per litter, at most',
@@ -632,7 +633,7 @@ const SLIDER_GROUPS = [
     ],
   },
   {
-    heading: 'Valley',
+    place: 'tab_valley',
     sliders: [
       {
         key: 'grassTime', label: 'Eaten grass grows again in',
@@ -642,12 +643,6 @@ const SLIDER_GROUPS = [
         key: 'haresPerBush', label: 'Hiding places in one bush',
         min: 0, max: 21, step: 1, noLimitAt: 21, text: limitText,
         hint: 'So many hares can hide in it at the same time',
-      },
-      {
-        key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second
-        min: 0, max: 0.02, step: 0.0005,
-        text: (value) => perMinuteText(percentText(1 - (1 - value) ** 60)),
-        hint: 'Affects hares and lynxes equally',
       },
       {
         key: 'immigrants', label: 'Immigrants over the pass',
@@ -661,7 +656,18 @@ const SLIDER_GROUPS = [
     ],
   },
   {
-    heading: 'Hunting',
+    place: 'intervention_sliders',
+    sliders: [
+      {
+        key: 'trapping', label: 'Intervention: trapping',     // the model needs it per second
+        min: 0, max: 0.02, step: 0.0005,
+        text: (value) => perMinuteText(percentText(1 - (1 - value) ** 60)),
+        hint: 'Affects hares and lynxes equally',
+      },
+    ],
+  },
+  {
+    heading: 'Hunting', place: 'intervention_sliders',
     isHunting: true,
     sliders: [
       {
@@ -675,7 +681,7 @@ const SLIDER_GROUPS = [
     ],
   },
   {
-    heading: 'After a restart',
+    heading: 'After a restart', place: 'tab_valley',
     needsRestart: true,
     sliders: [
       {
@@ -782,23 +788,25 @@ function createHuntingSwitch() {
   const caption = document.createElement('label');
   caption.className = 'switch';
   caption.append(checkbox, createText('span', 'Hunting mode'));
+  caption.append(createText('small', 'Tap an animal to shoot it'));
   return caption;
 }
 
-/** All groups of sliders from SLIDER_GROUPS, each with its heading. */
+/** All groups of sliders from SLIDER_GROUPS, most of them with a heading. */
 function createSliders() {
-  for (const { heading, sliders, needsRestart, isHunting } of SLIDER_GROUPS) {
-    byId('sliders').append(createText('h2', heading));
+  for (const { heading, place, sliders, needsRestart, isHunting } of SLIDER_GROUPS) {
+    if (heading) {
+      byId(place).append(createText('h3', heading));
+    }
     const group = document.createElement('div');
     for (const slider of sliders) {
       group.append(createSlider(slider, needsRestart));
     }
     if (isHunting) {
       group.id = 'hunting_sliders';
-      const hint = createText('small', 'Tap an animal to shoot it');
-      byId('sliders').append(createHuntingSwitch(), hint);
+      byId(place).append(createHuntingSwitch());
     }
-    byId('sliders').append(group);
+    byId(place).append(group);
   }
 }
 
@@ -855,7 +863,7 @@ function numberIn(field) {
 
 let godDeed = null;           // what the god mode has done last: { species, number }, or null
 
-/** Writes below the fields what the god mode has done last, for example "Hares +50". */
+/** Writes next to the heading what the god mode has done last, for example "Hares +50". */
 function showGodDeed() {
   let text = '';
   if (godDeed !== null) {
@@ -875,6 +883,7 @@ function playGod(species, number) {
   godDeed = null;
   if (number > 0) {
     godDeed = { species, number: model.raiseAnimals(animals, number) };
+    sendBeams(animals, godDeed.number, speed);
   } else if (number < 0) {
     godDeed = { species, number: -model.strikeAnimals(animals, -number) };
   }
@@ -899,7 +908,7 @@ listenToGod('Hares', byId('god_hares'), byId('strike_hares'), byId('raise_hares'
 listenToGod('Lynxes', byId('god_lynxes'), byId('strike_lynxes'), byId('raise_lynxes'));
 
 
-// ----- Toolbar -----
+// ----- Toolbar and speed -----
 
 const SPEEDS = [1, 2, 5, 10];            // so many times faster than the clock
 
@@ -943,41 +952,50 @@ byId('storm').addEventListener('click', () => {
   }
 });
 
-/** In a narrow window there is only room for the curves or the settings. */
-const isNarrow = () => window.innerWidth < 1000;
-
 function openSettings(isOpen) {
   byId('settings').hidden = !isOpen;
   setPressed(byId('toggle_settings'), isOpen);
+  drawChart();                          // the curves may get more or less room
 }
 
 function openCurves(isOpen) {
   byId('curves').hidden = !isOpen;
   setPressed(byId('toggle_curves'), isOpen);
-  showCurvesButton();
   drawChart();
 }
 
-/** The button says what it does: show the curves or hide them. */
-function showCurvesButton() {
-  byId('toggle_curves').textContent =
-    translate(byId('curves').hidden ? 'Show curves' : 'Hide curves');
+/** Only a wide window has room for both. Otherwise base.css hides the curves until the settings
+    are closed. */
+function areCurvesCovered() {
+  return getComputedStyle(byId('curves')).visibility === 'hidden';
 }
 
 byId('toggle_curves').addEventListener('click', () => {
-  const isOpen = byId('curves').hidden;
-  if (isOpen && isNarrow()) {
+  if (areCurvesCovered()) {
     openSettings(false);
+    openCurves(true);
+  } else {
+    openCurves(byId('curves').hidden);
   }
-  openCurves(isOpen);
 });
-byId('toggle_settings').addEventListener('click', () => {
-  const isOpen = byId('settings').hidden;
-  if (isOpen && isNarrow()) {
-    openCurves(false);
+byId('toggle_settings').addEventListener('click', () => openSettings(byId('settings').hidden));
+byId('close_settings').addEventListener('click', () => openSettings(false));
+
+/** Shows one tab of the settings. The buttons at the bottom belong to the sliders, so they are only
+    there if the tab has some. */
+function openTab(id) {
+  for (const button of byId('tabs').children) {
+    const isChosen = button.dataset.tab === id;
+    setPressed(button, isChosen);
+    byId(button.dataset.tab).hidden = !isChosen;
   }
-  openSettings(isOpen);
-});
+  byId('settings_foot').hidden = byId(id).querySelector('.slider') === null;
+  byId('settings_body').scrollTop = 0;
+}
+
+for (const button of byId('tabs').children) {
+  button.addEventListener('click', () => openTab(button.dataset.tab));
+}
 
 /** Hides all windows, so that only the valley is left, or shows them again. See base.css. */
 function toggleWindows() {
@@ -996,12 +1014,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('resize', () => {
-  fitToWindow();
-  if (isNarrow() && !byId('curves').hidden) {
-    openSettings(false);
-  }
-});
+window.addEventListener('resize', fitToWindow);
 
 // Curves and settings end above the toolbar, which may have several rows
 new ResizeObserver(() => {
@@ -1338,7 +1351,6 @@ function showAllTexts() {
   showNumbers();
   showMessage();
   showSpeed();
-  showCurvesButton();
   showCopyButton();
   showSettings();
   showGodDeed();
@@ -1364,6 +1376,7 @@ function resetAll() {
   chooseChart('time');
   openCurves(false);
   openSettings(false);
+  openTab('tab_general');
   // Whoever wants less motion presses start
   setRunning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   restart();

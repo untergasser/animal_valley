@@ -8,7 +8,7 @@ https://github.com/untergasser/titration and https://github.com/untergasser/eudi
 Repository: https://github.com/untergasser/animal_valley (GPL-3.0), online with GitHub Pages at
 https://untergasser.github.io/animal_valley/
 
-Status (2026-12-22): prototype. Tested in Firefox 161, in Chrome 159 and in WebKit (WebKitGTK
+Status (2026-12-23): version 1.0.0. Tested in Firefox 161, in Chrome 159 and in WebKit (WebKitGTK
 2.52), not yet on a real iPad.
 
 ## Files
@@ -22,7 +22,7 @@ Status (2026-12-22): prototype. Tested in Firefox 161, in Chrome 159 and in WebK
 - `faces.js`: faces and eyes, painted with a canvas and projected onto the heads
 - `animals.js`: bodies of hare, lynx, their young and the skeleton, and how their parts move
 - `movement.js`: turns the places of the model into hops and steps, draws all animals
-- `storm.js`: the thunderstorm: darkness, rain and lightning
+- `storm.js`: the thunderstorm: darkness, rain and lightning. Beams of light of the god mode
 - `navigation.js`: six buttons at the bottom right and keys that move the view
 - `hunting.js`: the hunting mode: which animal a tap hits. The hunters of the two sliders are in
   `model.js`
@@ -142,12 +142,18 @@ Only for another version of Three.js: set it in `package.json`, then `npm instal
   it, the model stays as it is: lynxes step aside (`makeRoom` in `movement.js`), a hare only
   comes down where no other one rests (`takeOff`), in a bush on a free place of this bush.
 - Navigation with buttons: forward, back, turn, zoom in and out. Dragging works as before.
-- God mode below the sliders: one field for hares and one for lynxes. Minus lets lightning strike
+- God mode in the settings: one field for hares and one for lynxes. Minus lets lightning strike
   so many animals, without rain. Plus lets so many rise out of the ground at random places, then
-  they live like all others.
+  they live like all others. A beam of light falls from the sky on each of them. It fades in and
+  out softly, and many beams are thinner and weaker, so that the whole picture never flashes.
 - A slider limits how many hares can hide in one bush, from 0 to no limit. The default is 5.
 - A slider that is changed shows its default value in brackets.
 - The key B hides all windows above the valley, pressed again it shows them.
+- The toolbar has symbols only: a curve for the curves, a gear for the settings. The settings have
+  one column with tabs and an X at the top right. Above the tabs are title and version, the first
+  tab has language, speed and an explanation of all buttons and keys. The settings grow with the
+  window (`--settings-font`), so that they are never cramped and mostly nothing has to be scrolled.
+- The version stands in `index.html`, `package.json` and `package-lock.json`.
 - Hunting mode: off at the start, it has to be switched on in the settings first. Then a tap on an
   animal shoots it, and two sliders send out hunters, one for hares and one for lynxes. Shot
   animals look like starved ones, without a weapon and without blood.

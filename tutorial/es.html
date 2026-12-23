@@ -36,7 +36,9 @@
         Después, todos los controles vuelven al inicio y la serie empieza de nuevo.
       </li>
       <li>
-        Los controles aparecen con el botón «Ajustes». Primero ajustarlos y después pulsar
+        El botón con la curva muestra u oculta las curvas; el botón con la rueda dentada, los
+        <strong>ajustes</strong>. Allí la velocidad está en «General», y los controles, en
+        «Animales», «Valle» e «Intervenciones». Primero mover los controles y después pulsar
         <strong>Reiniciar</strong> (debajo de los controles). Así el ajuste vale desde el primer
         segundo.
       </li>
@@ -430,9 +432,9 @@
     <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
         Esquema de la página. Al fondo, el valle con montañas. Arriba a la izquierda hay un
-        recuadro con los números de animales, debajo el recuadro con las curvas y a la
-        derecha el de los ajustes. Abajo hay una barra con botones y, encima a la derecha,
-        seis botones para la vista. Las letras de la A a la H marcan las partes de la tabla
+        recuadro con los números de animales, debajo el recuadro con las curvas y a la derecha el
+        de los ajustes con sus pestañas. Abajo hay una barra con botones y, encima a la derecha,
+        seis botones para la vista. Las letras de la A a la F marcan las partes de la tabla
         siguiente.">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
@@ -447,7 +449,7 @@
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <!-- Numbers, curves and settings -->
+        <!-- Numbers and curves -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
         <circle cx="39" cy="56" r="4" fill="#257de0" />
@@ -458,22 +460,25 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
+        <!-- Settings: head, tabs, language, speed, explanation of the buttons -->
         <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
-        <circle cx="506" cy="52" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
-        <circle cx="486" cy="82" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
-        <circle cx="540" cy="112" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
-        <circle cx="470" cy="142" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
-        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <path stroke="#16211c" stroke-width="7" d="M 452 34 H 514" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 45 H 482" />
+        <path stroke="#1f5a45" stroke-width="2.5" d="M 576 31 L 587 42 M 587 31 L 576 42" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 484 59 H 502 M 512 59 H 524 M 534 59 H 560 M 570 59 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 59 H 474 M 450 67 H 476" />
+        <path stroke="#d5ddd8" d="M 440 69 H 598" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 84 H 480 M 452 103 H 476 M 548 84 H 572" />
+        <rect x="540" y="76" width="46" height="16" rx="3" fill="none" stroke="#a9b8b0" />
+        <path fill="none" stroke="#a9b8b0" d="
+          M 514 95 H 586 V 111 H 514 Z M 532 95 V 111 M 550 95 V 111 M 568 95 V 111" />
+        <rect x="514" y="95" width="18" height="16" fill="#1f5a45" />
+        <path fill="#1f5a45" d="
+          M 455 126 h 7 v 7 h -7 Z M 455 140 h 7 v 7 h -7 Z M 455 154 h 7 v 7 h -7 Z
+          M 455 168 h 7 v 7 h -7 Z M 455 182 h 7 v 7 h -7 Z" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 474 130 H 546 M 474 144 H 560 M 474 158 H 536 M 474 172 H 568 M 474 186 H 552" />
         <!-- Buttons that move the view -->
         <g transform="translate(0 -6)">
           <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
@@ -494,35 +499,31 @@
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="162" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="200" y="256" width="28" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
+          M 99 261 V 269 L 104 265 Z M 139 260 L 132 271 H 137 L 136 280 L 144 268 H 139 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
-          M 106 271 A 6 6 0 1 1 100 265" />
-        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
-        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
-        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
-        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
+          M 106 271 A 6 6 0 1 1 100 265 M 168 262 V 278 H 184 M 172 273 C 173 263, 175 263, 177 269
+          S 180 273, 182 264" />
+        <path fill="#1f5a45" fill-rule="evenodd" transform="translate(204 260) scale(0.83)" d="
+          M 10.1 4.3 L 10.3 1.5 L 13.7 1.5 L 13.9 4.3 L 16.1 5.2 L 18.2 3.4 L 20.6 5.8 L 18.8 7.9 L
+          19.7 10.1 L 22.5 10.3 L 22.5 13.7 L 19.7 13.9 L 18.8 16.1 L 20.6 18.2 L 18.2 20.6 L 16.1
+          18.8 L 13.9 19.7 L 13.7 22.5 L 10.3 22.5 L 10.1 19.7 L 7.9 18.8 L 5.8 20.6 L 3.4 18.2 L
+          5.2 16.1 L 4.3 13.9 L 1.5 13.7 L 1.5 10.3 L 4.3 10.1 L 5.2 7.9 L 3.4 5.8 L 5.8 3.4 L 7.9
+          5.2 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z" />
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
-        <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
-        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
-        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
-        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
+        <text x="138" y="249" class="letter" text-anchor="middle">C</text>
+        <text x="176" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
+        <text x="214" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">F</text>
       </svg>
       <figcaption>Figura 3: La página con las curvas y los ajustes a la vista.</figcaption>
     </figure>
@@ -541,27 +542,27 @@
           <td>B: iniciar, pausa, restablecer</td>
           <td>dejan correr el tiempo, lo detienen o empiezan de cero después de una pregunta</td>
         </tr>
-        <tr><td>C: velocidad</td><td>1, 2, 5 o 10 veces más rápido</td></tr>
         <tr>
-          <td>D: tormenta</td>
+          <td>C: tormenta</td>
           <td>los rayos matan a la mitad de las liebres y a la mitad de los linces</td>
         </tr>
         <tr>
-          <td>E: curvas</td>
+          <td>D: curvas</td>
           <td>
             muestran cuántos animales ha habido en los últimos 20 minutos; ocultas al principio
           </td>
         </tr>
         <tr>
-          <td>F: ajustes</td>
+          <td>E: ajustes</td>
           <td>
-            cambian propiedades de los animales y del valle, activan el modo de caza y contienen
-            el modo dios; ocultos al principio
+            tienen cinco pestañas: «General», con el idioma, la velocidad (1, 2, 5 o 10 veces más
+            rápido) y una explicación de todos los botones y las teclas; «Animales» y «Valle», con
+            los controles; «Intervenciones», con la caza con trampas, la caza y el modo dios, y
+            «Prueba», con la prueba del dispositivo; ocultos al principio
           </td>
         </tr>
-        <tr><td>G: idioma</td><td>cambia el idioma de la página</td></tr>
         <tr>
-          <td>H: botones de la vista</td>
+          <td>F: botones de la vista</td>
           <td>
             mueven la vista adelante y atrás, la giran y la acercan o alejan mientras se mantiene
             pulsado un botón
@@ -570,12 +571,13 @@
       </tbody>
     </table>
     <p>
-      Si se cambia un control, su valor predeterminado aparece detrás entre paréntesis. Debajo de
-      los controles está el <strong>modo dios</strong>, con un campo para liebres y otro para
+      Si se cambia un control, su valor predeterminado aparece detrás entre paréntesis. En un
+      teléfono, los ajustes tapan todo lo demás; la X de arriba a la derecha los cierra. En
+      «Intervenciones» está el <strong>modo dios</strong>, con un campo para liebres y otro para
       linces. Menos: un rayo alcanza a tantos animales en 2 s, sin oscuridad ni lluvia. El azar
-      decide a cuáles. Más: tantos animales surgen del suelo en lugares al azar en 1,5 s. Como los
-      animales del inicio, tienen como máximo 60 s de edad y una saciedad del 80&nbsp;%; después
-      viven como todos los demás.
+      decide a cuáles. Más: tantos animales surgen del suelo en lugares al azar en 1,5 s, cada uno
+      en un rayo de luz. Como los animales del inicio, tienen como máximo 60 s de edad y una
+      saciedad del 80&nbsp;%; después viven como todos los demás.
     </p>
     <p>
       En lugar de estos botones sirven también las teclas de flecha y las teclas + y −. Además, la
@@ -725,7 +727,7 @@
         <li>
           Esperar hasta que hayan pasado 20 minutos en el valle (dos minutos) y pulsar «Pausa».
         </li>
-        <li>Pulsar «Mostrar curvas» y comparar las curvas con el esbozo propio.</li>
+        <li>Mostrar las curvas y compararlas con el esbozo propio.</li>
         <li>
           Pasar el ratón por las curvas o tocarlas. Para cada pico de las liebres y de los linces,
           anotar el tiempo y el número de animales.
@@ -960,7 +962,7 @@
     <section class="experiment" id="experiment-3">
       <h4>Experimento 3: En círculo</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y «Diagrama de fases» y
+        <strong>Montaje:</strong> Restablecer. Mostrar las curvas, pulsar «Diagrama de fases» y
         elegir la velocidad 10×.
       </p>
       <ol>
@@ -1230,7 +1232,7 @@
     <section class="experiment" id="experiment-4">
       <h4>Experimento 4: Medias</h4>
       <p>
-        <strong>Montaje:</strong> Abrir una hoja de cálculo. Restablecer. Pulsar «Mostrar curvas» y
+        <strong>Montaje:</strong> Abrir una hoja de cálculo. Restablecer. Mostrar las curvas y
         elegir la velocidad 10×.
       </p>
       <ol>
@@ -1305,9 +1307,7 @@
 
     <section class="experiment" id="experiment-5">
       <h4>Experimento 5: Rayos</h4>
-      <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
-      </p>
+      <p><strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 10×.</p>
       <ol>
         <li>
           Pulsar «Pausa» poco después del minuto 10. Las liebres están aumentando. Anotar cuántas
@@ -1491,9 +1491,7 @@
 
     <section class="experiment" id="experiment-6">
       <h4>Experimento 6: Caza con trampas</h4>
-      <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
-      </p>
+      <p><strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 10×.</p>
       <ol>
         <li>
           Poner «Intervención: caza con trampas» en el 26&nbsp;%. Con las teclas de flecha es más
@@ -1671,8 +1669,8 @@
     </section>
 
     <p>
-      Los cazadores solo alcanzan a la especie que se elige. Para ello hay que activar en los
-      ajustes el «Modo de caza». Entonces se abate un animal tocándolo. Con dos controles, además,
+      Los cazadores solo alcanzan a la especie que se elige. Para ello hay que activar el «Modo de
+      caza» en «Intervenciones». Entonces se abate un animal tocándolo. Con dos controles, además,
       unos cazadores abaten en promedio tantas liebres o tantos linces por minuto como se haya
       puesto. A qué animales alcanzan, lo decide el azar. No encuentran a las liebres que están en
       arbustos. Los animales abatidos tienen el mismo aspecto que los muertos por inanición. Así se
@@ -1722,8 +1720,8 @@
     <section class="experiment" id="experiment-7">
       <h4>Experimento 7: Arbustos</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
-        Poner «Inmigrantes por el paso de montaña» en 0 para que el valle esté cerrado.
+        <strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 10×. Poner
+        «Inmigrantes por el paso de montaña» en 0 para que el valle esté cerrado.
       </p>
       <ol>
         <li>
@@ -1792,9 +1790,9 @@
     <section class="experiment" id="experiment-8">
       <h4>Experimento 8: Camadas grandes y pequeñas</h4>
       <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
-        Antes, hacer una suposición: ¿qué pasa con ambas especies si las liebres tienen más crías?
-        ¿Y si las tienen los linces?
+        <strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 10×. Antes,
+        hacer una suposición: ¿qué pasa con ambas especies si las liebres tienen más crías? ¿Y si
+        las tienen los linces?
       </p>
       <ol>
         <li>
@@ -1869,9 +1867,7 @@
 
     <section class="experiment" id="experiment-9">
       <h4>Experimento 9: 50 liebres <span class="level">nivel avanzado</span></h4>
-      <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 5×.
-      </p>
+      <p><strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 5×.</p>
       <ol>
         <li>
           Poner «Liebres al inicio» en 50, «Linces al inicio» en 0 y «Inmigrantes por el paso de
@@ -2074,9 +2070,7 @@
 
     <section class="experiment" id="experiment-10">
       <h4>Experimento 10: Las mismas reglas, otro azar</h4>
-      <p>
-        <strong>Montaje:</strong> Restablecer. Pulsar «Mostrar curvas» y elegir la velocidad 10×.
-      </p>
+      <p><strong>Montaje:</strong> Restablecer. Mostrar las curvas y elegir la velocidad 10×.</p>
       <ol>
         <li>
           Dejar correr hasta el minuto 20. Buscar el pico más alto de las liebres entre los minutos

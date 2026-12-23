@@ -30,6 +30,10 @@ body {
   --lynx: #f47230;
   --storm: #7a4fd6;               /* thunderstorms in the curves */
   --bottom-height: 100px;         /* toolbar and footer, set by valley.js */
+  /* The settings grow with the window: size of the letters, width and gap between two sliders */
+  --settings-font: clamp(14px, min(1.95vh, 1.9vw), 18px);
+  --settings-width: min(26 * var(--settings-font), 100vw - 32px);
+  --settings-gap: clamp(3px, 2vh - 9.5px, 18px);
 
   height: 100vh;
   padding: 0;
@@ -113,7 +117,8 @@ body {
   padding: 0;
 }
 
-.symbol svg {
+.symbol svg,
+.help svg {
   display: block;
   width: 24px;
   height: 24px;
@@ -121,11 +126,13 @@ body {
   fill: currentColor;
 }
 
-.symbol .arrow {                  /* circular arrow for resetting */
+/* Symbols that consist of lines, also where <use> shows them again */
+.line {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.4;
   stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .buttons {
@@ -261,6 +268,7 @@ body {
 
 #message {
   position: fixed;
+  z-index: 1;                     /* its button must not lie below the curves */
   top: 38%;
   left: 50%;
   max-width: min(420px, 90vw);
@@ -398,24 +406,11 @@ body {
   }
 }
 
-@media (max-height: 600px) {
-  .simulation:has(#settings:not([hidden])) #pad {
-    display: none;
-  }
-}
 
-
-/* Phones: two rows of buttons and one line of links, so that the curves do not touch the title */
+/* Phones: one row of buttons and one line of links, so that the curves do not touch the title */
 @media (max-width: 480px) {
-  #toolbar button,
-  #toolbar select {
-    padding: 0 9px;
-    font-size: 15px;
-  }
-
   #toolbar .symbol {
     width: 42px;
-    padding: 0;
   }
 
   .simulation footer {
@@ -433,27 +428,43 @@ body {
 }
 
 
-/* ----- Settings on the right ----- */
+/* ----- Settings on the right: one column with tabs. Sizes in em grow with the window, see
+   --settings-font ----- */
 #settings {
   position: fixed;
   top: 14px;
   right: 16px;
-  bottom: calc(var(--bottom-height) + 102px);               /* above the buttons of #pad */
-  width: min(340px, calc(100vw - 32px));
-  padding: 14px 16px;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  width: var(--settings-width);
+  max-height: calc(100% - 14px - var(--bottom-height) - 102px);     /* above the buttons of #pad */
   border-radius: 10px;
   background: var(--surface);
-  -webkit-overflow-scrolling: touch;
+  font-size: var(--settings-font);
+  line-height: 1.4;
+}
+
+#settings button,
+#settings select {
+  min-height: max(44px, 2.5em);   /* large enough for fingers */
+}
+
+#settings .symbol {
+  width: max(46px, 2.6em);
 }
 
 #settings h2 {
-  margin: 18px 0 4px;
-  font-size: 18px;
-  line-height: 1.45;
+  margin: 0;
+  font-size: 1.4em;
+  line-height: 1.2;
 }
 
-#settings h2:first-child {
+#settings h3 {
+  margin: 0.8em 0 0.2em;
+  font-size: 1.1em;
+}
+
+#settings_body > div > h3:first-child {
   margin-top: 0;
 }
 
@@ -461,44 +472,110 @@ body {
 #settings small {
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 0.92em;
 }
 
-#settings .buttons {
-  margin: 10px 0 4px;
-}
-
-@media (max-height: 600px) {
-  #settings {
-    bottom: var(--bottom-height);
-  }
-}
-
-.slider {
-  padding: 6px 0;
-}
-
-.switch {
+/* Head, tabs and foot stay, only the body between them can be scrolled */
+#settings_head {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;               /* large enough for fingers */
-  font-size: 15px;
-  cursor: pointer;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.7em 0.7em 0.3em 1.1em;
 }
 
-.switch input {
-  width: 24px;
-  height: 24px;
+#settings_body {
+  padding: 0.8em 1.1em;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+#settings_foot {
+  flex-wrap: nowrap;
+  padding: 0.7em 1.1em;
+  border-top: 1px solid var(--line);
+}
+
+#settings_foot button {
+  flex: auto;                     /* all in one row, a long text gets two lines */
+  min-width: min-content;
+  padding: 0 0.5em;
+  line-height: 1.15;
+}
+
+/* The chosen tab is underlined */
+#tabs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.6em;
+  border-bottom: 1px solid var(--line);
+}
+
+#tabs button {
+  padding: 0 0.5em;
+  border: solid transparent;
+  border-width: 3px 0;
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+}
+
+#tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--text);
+}
+
+/* Language and speed: the name on the left, the choice on the right */
+.choice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5em;
+}
+
+/* What the buttons and keys do */
+.help {
+  margin: 0 0 0.5em;
+  padding: 0;
+  list-style: none;
+}
+
+.help li {
+  display: grid;
+  grid-template-columns: 3.7em 1fr;
+  gap: 0.7em;
+  align-items: center;
+  min-height: 1.95em;
+}
+
+.help li > :first-child {
+  display: flex;
+  justify-content: center;
+  gap: 0.25em;
+}
+
+.help svg {
+  width: 1.35em;
+  height: 1.35em;
   margin: 0;
-  accent-color: var(--accent);
+}
+
+.help kbd {
+  min-width: 1.7em;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  text-align: center;
+}
+
+/* One slider: name and value, below them the slider and perhaps a hint */
+.slider {
+  margin-bottom: var(--settings-gap);
 }
 
 .slider label {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  font-size: 15px;
+  gap: 0.7em;
 }
 
 .slider output {
@@ -518,13 +595,51 @@ body {
   font-weight: 400;
 }
 
-/* God mode: name of the species, minus, number, plus */
+.slider input {
+  display: block;
+  width: 100%;
+  height: 1.9em;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+#settings .slider small {
+  display: block;
+  margin-top: -0.4em;             /* nearer to its slider than to the next one */
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  min-height: 44px;               /* large enough for fingers */
+  cursor: pointer;
+}
+
+.switch input,
+.switch span {
+  flex-shrink: 0;                 /* only the hint may have two lines */
+}
+
+.switch input {
+  width: 1.5em;
+  height: 1.5em;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* God mode: the heading and what has been done last. Below: species, minus, number, plus */
+.headline {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+}
+
 .god {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: 8px 0;
-  font-size: 15px;
+  gap: 0.5em;
+  margin: 0.5em 0;
 }
 
 .god label {
@@ -532,9 +647,9 @@ body {
 }
 
 .god input {
-  width: 84px;
-  min-height: 44px;               /* large enough for fingers */
-  padding: 0 8px;
+  width: 5em;
+  min-height: max(44px, 2.5em);   /* large enough for fingers */
+  padding: 0 0.5em;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
@@ -543,34 +658,30 @@ body {
 }
 
 #settings #god_text {
-  min-height: 21px;               /* so nothing jumps when the text appears */
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
-.slider input {
-  width: 100%;
-  height: 32px;
-  margin: 0;
-  accent-color: var(--accent);
+#start_test {
+  margin: 0.8em 0;
 }
 
 #test_text {
-  min-height: 42px;               /* two lines, so one sees at once that the test has begun */
+  min-height: 2.8em;              /* two lines, so one sees at once that the test has begun */
   white-space: pre-line;
 }
 
 #test_results {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 0.5em;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 0.92em;
   font-variant-numeric: tabular-nums;
 }
 
 #test_results th,
 #test_results td {
-  padding: 4px 0;
+  padding: 0.3em 0;
   border-top: 1px solid var(--line);
   font-weight: 400;
   text-align: right;
@@ -582,6 +693,60 @@ body {
 
 #test_results :first-child {
   text-align: left;
+}
+
+/* Next to the open settings, title, message and curves get the rest of the window */
+.simulation:has(#settings:not([hidden])) :is(header, #curves) {
+  max-width: calc(100vw - var(--settings-width) - 48px);
+}
+
+.simulation:has(#settings:not([hidden])) #message {
+  left: calc(50vw - var(--settings-width) / 2 - 8px);
+  max-width: min(420px, 100vw - var(--settings-width) - 48px);
+}
+
+/* High windows: the buttons that move the view stay below the settings */
+@media (min-height: 900px) {
+  .simulation {
+    --settings-font: clamp(14px, min(1.7vh, 1.9vw), 20px);
+  }
+}
+
+/* In lower ones they step aside, so that the settings can reach down to the toolbar */
+@media (max-height: 899px) {
+  #settings {
+    max-height: calc(100% - 14px - var(--bottom-height));
+  }
+
+  .simulation:has(#settings:not([hidden])) #pad {
+    right: calc(var(--settings-width) + 32px);
+  }
+}
+
+@media (max-height: 899px) and (max-width: 1250px) {
+  .simulation:has(#settings:not([hidden])):has(#curves:not([hidden])) #pad {
+    display: none;
+  }
+}
+
+/* On phones the settings cover everything else until they are closed */
+@media (max-width: 759px) {
+  .simulation {
+    --settings-font: 16px;
+  }
+
+  #tabs {
+    padding: 0 0.4em;
+    font-size: 14px;
+  }
+
+  #tabs button {
+    padding: 0 3px;
+  }
+
+  .simulation:has(#settings:not([hidden])) :is(header, #message, #curves, #pad) {
+    visibility: hidden;
+  }
 }
 
 

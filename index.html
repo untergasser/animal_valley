@@ -58,40 +58,57 @@
   </section>
 
   <div id="bottom">
+    <!-- The symbols have names, so that the settings can show them again -->
     <nav id="toolbar" aria-label="Controls" data-label>
       <div class="group" role="group" aria-label="Playback" data-label>
         <button id="play" class="symbol" type="button" aria-label="Start" data-label>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 7 4 V 20 L 20 12 Z" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path id="play_symbol" d="M 7 4 V 20 L 20 12 Z" />
+          </svg>
         </button>
         <button id="pause" class="symbol" type="button" aria-label="Pause" data-label>
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M 6 4 H 10 V 20 H 6 Z M 14 4 H 18 V 20 H 14 Z" />
+            <path id="pause_symbol" d="M 6 4 H 10 V 20 H 6 Z M 14 4 H 18 V 20 H 14 Z" />
           </svg>
         </button>
       </div>
       <button id="reset" class="symbol" type="button" aria-label="Reset everything" data-label>
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path class="arrow" d="M 19 13 A 7 7 0 1 1 12 6" />
-          <path d="M 11 1.5 V 10.5 L 17 6 Z" />
+          <g id="reset_symbol">
+            <path class="line" d="M 19 13 A 7 7 0 1 1 12 6" />
+            <path d="M 11 1.5 V 10.5 L 17 6 Z" />
+          </g>
         </svg>
       </button>
-      <div id="speeds" class="group" role="group" aria-label="Speed" data-label></div>
       <button id="storm" class="symbol" type="button" data-label
         title="Thunderstorm: lightning kills half of all hares and half of all lynxes"
         aria-label="Thunderstorm: lightning kills half of all hares and half of all lynxes">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M 13.5 2 L 5 13.5 H 11 L 9.5 22 L 19 9.5 H 12.5 Z" />
+          <path id="storm_symbol" d="M 13.5 2 L 5 13.5 H 11 L 9.5 22 L 19 9.5 H 12.5 Z" />
         </svg>
       </button>
-      <button id="toggle_curves" type="button" aria-pressed="false"></button>
-      <button id="toggle_settings" type="button" aria-pressed="false" data-text>Settings</button>
-      <select id="language" aria-label="Language" data-label autocomplete="off">
-        <option value="de" lang="de">Deutsch</option>
-        <option value="en" lang="en">English</option>
-        <option value="es" lang="es">Español</option>
-        <option value="fr" lang="fr">Français</option>
-        <option value="zh" lang="zh-Hans">中文</option>
-      </select>
+      <button id="toggle_curves" class="symbol" type="button" aria-pressed="false" data-label
+        title="Curves" aria-label="Curves">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path id="curves_symbol" class="line" d="
+            M 3.5 3.5 V 20.5 H 21 M 7.5 15.5 C 9.5 5, 11.5 5, 13.5 11 S 17.5 16, 20 6.5" />
+        </svg>
+      </button>
+      <button id="toggle_settings" class="symbol" type="button" aria-pressed="false" data-label
+        title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path id="settings_symbol" fill-rule="evenodd" d="
+            M 10.1 4.3 L 10.3 1.5 L 13.7 1.5 L 13.9 4.3
+            L 16.1 5.2 L 18.2 3.4 L 20.6 5.8 L 18.8 7.9
+            L 19.7 10.1 L 22.5 10.3 L 22.5 13.7 L 19.7 13.9
+            L 18.8 16.1 L 20.6 18.2 L 18.2 20.6 L 16.1 18.8
+            L 13.9 19.7 L 13.7 22.5 L 10.3 22.5 L 10.1 19.7
+            L 7.9 18.8 L 5.8 20.6 L 3.4 18.2 L 5.2 16.1
+            L 4.3 13.9 L 1.5 13.7 L 1.5 10.3 L 4.3 10.1
+            L 5.2 7.9 L 3.4 5.8 L 5.8 3.4 L 7.9 5.2 Z
+            M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z" />
+        </svg>
+      </button>
     </nav>
 
     <!-- data-folder: one page per language, the tutorial is used next to the simulation.
@@ -127,7 +144,7 @@
     <button class="symbol" type="button" data-move="left" data-label
       title="Turn left" aria-label="Turn left">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="arrow" d="M 18 20 V 13 A 5 5 0 0 0 13 8 H 9" />
+        <path class="line" d="M 18 20 V 13 A 5 5 0 0 0 13 8 H 9" />
         <path d="M 3 8 L 10 3 V 13 Z" />
       </svg>
     </button>
@@ -140,74 +157,171 @@
     <button class="symbol" type="button" data-move="right" data-label
       title="Turn right" aria-label="Turn right">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path class="arrow" d="M 6 20 V 13 A 5 5 0 0 1 11 8 H 15" />
+        <path class="line" d="M 6 20 V 13 A 5 5 0 0 1 11 8 H 15" />
         <path d="M 21 8 L 14 3 V 13 Z" />
       </svg>
     </button>
   </div>
 
-  <aside id="settings" aria-label="Settings" data-label hidden>
-    <div id="sliders"></div>
-    <div class="buttons">
+  <!-- One column with tabs. The sliders come from valley.js -->
+  <aside id="settings" aria-labelledby="settings_title" hidden>
+    <div id="settings_head">
+      <div>
+        <h2 id="settings_title" data-text>Settings</h2>
+        <p><span data-text>Version</span> 1.0.0</p>
+      </div>
+      <button id="close_settings" class="symbol" type="button" data-label
+        title="Close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="line" d="M 5 5 L 19 19 M 19 5 L 5 19" />
+        </svg>
+      </button>
+    </div>
+    <div id="tabs" role="group" aria-labelledby="settings_title">
+      <button type="button" data-tab="tab_general" data-text>General</button>
+      <button type="button" data-tab="tab_animals" data-text>Animals</button>
+      <button type="button" data-tab="tab_valley" data-text>Valley</button>
+      <button type="button" data-tab="tab_interventions" data-text>Interventions</button>
+      <button type="button" data-tab="tab_test" data-text>Test</button>
+    </div>
+
+    <div id="settings_body">
+      <div id="tab_general">
+        <div class="choice">
+          <label for="language" data-text>Language</label>
+          <select id="language" autocomplete="off">
+            <option value="de" lang="de">Deutsch</option>
+            <option value="en" lang="en">English</option>
+            <option value="es" lang="es">Español</option>
+            <option value="fr" lang="fr">Français</option>
+            <option value="zh" lang="zh-Hans">中文</option>
+          </select>
+        </div>
+        <div class="choice">
+          <span id="speeds_name" data-text>Speed</span>
+          <div id="speeds" class="group" role="group" aria-labelledby="speeds_name"></div>
+        </div>
+
+        <h3 data-text>Buttons and keys</h3>
+        <ul class="help">
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#play_symbol" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pause_symbol" /></svg>
+            </span>
+            <span data-text>Start and pause</span>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#reset_symbol" /></svg>
+            </span>
+            <span data-text>Reset everything</span>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#storm_symbol" /></svg>
+            </span>
+            <span data-text>Thunderstorm, kills half of all animals</span>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#curves_symbol" /></svg>
+            </span>
+            <span data-text>Show or hide the curves</span>
+          </li>
+          <li>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#settings_symbol" /></svg>
+            </span>
+            <span data-text>Show or hide the settings</span>
+          </li>
+          <li>
+            <span><kbd>↑</kbd> <kbd>↓</kbd></span> <span data-text>Forward and back</span>
+          </li>
+          <li>
+            <span><kbd>←</kbd> <kbd>→</kbd></span> <span data-text>Turn left and right</span>
+          </li>
+          <li><span><kbd>+</kbd> <kbd>−</kbd></span> <span data-text>Zoom in and out</span></li>
+          <li><span><kbd>B</kbd></span> <span data-text>Show or hide all windows</span></li>
+        </ul>
+        <p data-text>The arrows, + and − are also buttons at the bottom right.</p>
+      </div>
+
+      <div id="tab_animals" hidden></div>
+      <div id="tab_valley" hidden></div>
+
+      <div id="tab_interventions" hidden>
+        <div id="intervention_sliders"></div>
+        <div class="headline">
+          <h3 data-text>God mode</h3>
+          <p id="god_text" role="status"></p>
+        </div>
+        <p>
+          <span data-text>Minus: lightning strikes so many animals, without rain.</span>
+          <span data-text>
+            Plus: so many animals rise out of the ground anywhere on the meadow.
+          </span>
+        </p>
+        <div class="god">
+          <label for="god_hares" data-text>Hares</label>
+          <button id="strike_hares" class="symbol" type="button" data-label
+            title="Lightning strikes so many hares"
+            aria-label="Lightning strikes so many hares">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M 4 10.5 H 20 V 13.5 H 4 Z" />
+            </svg>
+          </button>
+          <input id="god_hares" type="text" inputmode="numeric" autocomplete="off" value="50">
+          <button id="raise_hares" class="symbol" type="button" data-label
+            title="So many hares rise out of the ground"
+            aria-label="So many hares rise out of the ground">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M 4 10.5 H 20 V 13.5 H 4 Z M 10.5 4 H 13.5 V 20 H 10.5 Z" />
+            </svg>
+          </button>
+        </div>
+        <div class="god">
+          <label for="god_lynxes" data-text>Lynxes</label>
+          <button id="strike_lynxes" class="symbol" type="button" data-label
+            title="Lightning strikes so many lynxes"
+            aria-label="Lightning strikes so many lynxes">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M 4 10.5 H 20 V 13.5 H 4 Z" />
+            </svg>
+          </button>
+          <input id="god_lynxes" type="text" inputmode="numeric" autocomplete="off" value="50">
+          <button id="raise_lynxes" class="symbol" type="button" data-label
+            title="So many lynxes rise out of the ground"
+            aria-label="So many lynxes rise out of the ground">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M 4 10.5 H 20 V 13.5 H 4 Z M 10.5 4 H 13.5 V 20 H 10.5 Z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="tab_test" hidden>
+        <h3 data-text>Device test</h3>
+        <p>
+          <span data-text>
+            Measures how fast the graphics are and how many animals this device shows smoothly.
+          </span>
+          <span data-text>Takes about half a minute.</span>
+          <span data-text>
+            First close other programs and, on an iPad, switch off Low Power Mode.
+          </span>
+        </p>
+        <button id="start_test" type="button" data-text>Start the test</button>
+        <p id="test_text" role="status"></p>
+        <table id="test_results" hidden></table>
+      </div>
+    </div>
+
+    <div id="settings_foot" class="buttons" hidden>
       <button id="restart" type="button" data-text>Restart</button>
       <button id="other_run" type="button" data-text>Another random run</button>
       <button id="defaults" type="button" data-text>Default values</button>
     </div>
-
-    <h2 data-text>God mode</h2>
-    <p>
-      <span data-text>Minus: lightning strikes so many animals, without rain.</span>
-      <span data-text>Plus: so many animals rise out of the ground anywhere on the meadow.</span>
-    </p>
-    <div class="god">
-      <label for="god_hares" data-text>Hares</label>
-      <button id="strike_hares" class="symbol" type="button" data-label
-        title="Lightning strikes so many hares"
-        aria-label="Lightning strikes so many hares">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 4 10.5 H 20 V 13.5 H 4 Z" /></svg>
-      </button>
-      <input id="god_hares" type="text" inputmode="numeric" autocomplete="off" value="50">
-      <button id="raise_hares" class="symbol" type="button" data-label
-        title="So many hares rise out of the ground"
-        aria-label="So many hares rise out of the ground">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M 4 10.5 H 20 V 13.5 H 4 Z M 10.5 4 H 13.5 V 20 H 10.5 Z" />
-        </svg>
-      </button>
-    </div>
-    <div class="god">
-      <label for="god_lynxes" data-text>Lynxes</label>
-      <button id="strike_lynxes" class="symbol" type="button" data-label
-        title="Lightning strikes so many lynxes"
-        aria-label="Lightning strikes so many lynxes">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M 4 10.5 H 20 V 13.5 H 4 Z" /></svg>
-      </button>
-      <input id="god_lynxes" type="text" inputmode="numeric" autocomplete="off" value="50">
-      <button id="raise_lynxes" class="symbol" type="button" data-label
-        title="So many lynxes rise out of the ground"
-        aria-label="So many lynxes rise out of the ground">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M 4 10.5 H 20 V 13.5 H 4 Z M 10.5 4 H 13.5 V 20 H 10.5 Z" />
-        </svg>
-      </button>
-    </div>
-    <p id="god_text" role="status"></p>
-
-    <h2 data-text>Device test</h2>
-    <p>
-      <span data-text>
-        Measures how fast the graphics are and how many animals this device shows smoothly.
-      </span>
-      <span data-text>Takes about half a minute.</span>
-      <span data-text>
-        First close other programs and, on an iPad, switch off Low Power Mode.
-      </span>
-    </p>
-    <div class="buttons">
-      <button id="start_test" type="button" data-text>Start the test</button>
-    </div>
-    <p id="test_text" role="status"></p>
-    <table id="test_results" hidden></table>
   </aside>
 
   <!-- The first button gets the focus: the safe answer. Escape cancels as well. -->

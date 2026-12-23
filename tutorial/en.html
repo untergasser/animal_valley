@@ -36,7 +36,9 @@
         After that all sliders are back at the start, and the run begins again.
       </li>
       <li>
-        The sliders appear with the button “Settings”. First set them, then press
+        The button with the curve shows or hides the curves, the button with the gear the
+        <strong>settings</strong>. There you find the speed under “General” and the sliders under
+        “Animals”, “Valley” and “Interventions”. First set the sliders, then press
         <strong>Restart</strong> (below the sliders). So the setting is valid from the first second.
       </li>
       <li>
@@ -421,11 +423,11 @@
     <h3 id="page">2 The page</h3>
     <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
-        Diagram of the page. In the background the valley with mountains. At the top left
-        there is a box with the numbers of animals, below it the box with the curves, on the
-        right the box with the settings. At the bottom there is a bar with buttons, above it
-        on the right six buttons for the view. The letters A to H mark the parts in the
-        following table.">
+        Diagram of the page. In the background the valley with mountains. At the top left there is
+        a box with the numbers of animals, below it the box with the curves, on the right the box
+        with the settings and their tabs. At the bottom there is a bar with buttons, above it on
+        the right six buttons for the view. The letters A to F mark the parts in the following
+        table.">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
           M 11 150 L 70 74 L 120 128 L 196 52 L 252 122 L 330 62 L 400 138 L 470 80 L 540 132 L 609 76
@@ -439,7 +441,7 @@
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <!-- Numbers, curves and settings -->
+        <!-- Numbers and curves -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
         <circle cx="39" cy="56" r="4" fill="#257de0" />
@@ -450,22 +452,25 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
+        <!-- Settings: head, tabs, language, speed, explanation of the buttons -->
         <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
-        <circle cx="506" cy="52" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
-        <circle cx="486" cy="82" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
-        <circle cx="540" cy="112" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
-        <circle cx="470" cy="142" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
-        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <path stroke="#16211c" stroke-width="7" d="M 452 34 H 514" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 45 H 482" />
+        <path stroke="#1f5a45" stroke-width="2.5" d="M 576 31 L 587 42 M 587 31 L 576 42" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 484 59 H 502 M 512 59 H 524 M 534 59 H 560 M 570 59 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 59 H 474 M 450 67 H 476" />
+        <path stroke="#d5ddd8" d="M 440 69 H 598" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 84 H 480 M 452 103 H 476 M 548 84 H 572" />
+        <rect x="540" y="76" width="46" height="16" rx="3" fill="none" stroke="#a9b8b0" />
+        <path fill="none" stroke="#a9b8b0" d="
+          M 514 95 H 586 V 111 H 514 Z M 532 95 V 111 M 550 95 V 111 M 568 95 V 111" />
+        <rect x="514" y="95" width="18" height="16" fill="#1f5a45" />
+        <path fill="#1f5a45" d="
+          M 455 126 h 7 v 7 h -7 Z M 455 140 h 7 v 7 h -7 Z M 455 154 h 7 v 7 h -7 Z
+          M 455 168 h 7 v 7 h -7 Z M 455 182 h 7 v 7 h -7 Z" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 474 130 H 546 M 474 144 H 560 M 474 158 H 536 M 474 172 H 568 M 474 186 H 552" />
         <!-- Buttons that move the view -->
         <g transform="translate(0 -6)">
           <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
@@ -486,35 +491,31 @@
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="162" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="200" y="256" width="28" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
+          M 99 261 V 269 L 104 265 Z M 139 260 L 132 271 H 137 L 136 280 L 144 268 H 139 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
-          M 106 271 A 6 6 0 1 1 100 265" />
-        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
-        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
-        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
-        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
+          M 106 271 A 6 6 0 1 1 100 265 M 168 262 V 278 H 184 M 172 273 C 173 263, 175 263, 177 269
+          S 180 273, 182 264" />
+        <path fill="#1f5a45" fill-rule="evenodd" transform="translate(204 260) scale(0.83)" d="
+          M 10.1 4.3 L 10.3 1.5 L 13.7 1.5 L 13.9 4.3 L 16.1 5.2 L 18.2 3.4 L 20.6 5.8 L 18.8 7.9 L
+          19.7 10.1 L 22.5 10.3 L 22.5 13.7 L 19.7 13.9 L 18.8 16.1 L 20.6 18.2 L 18.2 20.6 L 16.1
+          18.8 L 13.9 19.7 L 13.7 22.5 L 10.3 22.5 L 10.1 19.7 L 7.9 18.8 L 5.8 20.6 L 3.4 18.2 L
+          5.2 16.1 L 4.3 13.9 L 1.5 13.7 L 1.5 10.3 L 4.3 10.1 L 5.2 7.9 L 3.4 5.8 L 5.8 3.4 L 7.9
+          5.2 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z" />
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
-        <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
-        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
-        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
-        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
+        <text x="138" y="249" class="letter" text-anchor="middle">C</text>
+        <text x="176" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
+        <text x="214" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">F</text>
       </svg>
       <figcaption>Figure 3: The page with curves and settings shown.</figcaption>
     </figure>
@@ -534,25 +535,25 @@
           <td>B: start, pause, reset</td>
           <td>let the time run, halt it, or begin again from scratch after a question</td>
         </tr>
-        <tr><td>C: speed</td><td>1, 2, 5 or 10 times as fast</td></tr>
         <tr>
-          <td>D: thunderstorm</td>
+          <td>C: thunderstorm</td>
           <td>lightning kills half of all hares and half of all lynxes</td>
         </tr>
         <tr>
-          <td>E: curves</td>
+          <td>D: curves</td>
           <td>show how many animals there were in the last 20 minutes; hidden at the start</td>
         </tr>
         <tr>
-          <td>F: settings</td>
+          <td>E: settings</td>
           <td>
-            change properties of the animals and the valley, switch on the hunting mode and
-            contain the god mode; hidden at the start
+            have five tabs: “General” with the language, the speed (1, 2, 5 or 10 times as fast) and
+            an explanation of all buttons and keys, “Animals” and “Valley” with the sliders,
+            “Interventions” with trapping, hunting and the god mode, and “Test” with the device
+            test; hidden at the start
           </td>
         </tr>
-        <tr><td>G: language</td><td>changes the language of the page</td></tr>
         <tr>
-          <td>H: buttons for the view</td>
+          <td>F: buttons for the view</td>
           <td>
             move the view forward and back, turn it and zoom in or out as long as a button is held
           </td>
@@ -560,12 +561,13 @@
       </tbody>
     </table>
     <p>
-      If a slider is changed, its default value follows in brackets. Below the sliders is the
+      If a slider is changed, its default value follows in brackets. On a phone, the settings cover
+      everything else; the X at the top right closes them again. Under “Interventions” there is the
       <strong>god mode</strong>, with one field for hares and one for lynxes. Minus: lightning
       strikes so many animals within 2 s, without darkness and rain. Chance decides which ones.
-      Plus: so many animals rise out of the ground at random places within 1.5 s. Like the animals
-      at the start, they are at most 60 s old and their satiation is 80%, then they live like all
-      others.
+      Plus: so many animals rise out of the ground at random places within 1.5 s, each in a beam of
+      light. Like the animals at the start, they are at most 60 s old and their satiation is 80%,
+      then they live like all others.
     </p>
     <p>
       The arrow keys and the keys + and − do the same as these buttons. The view can also be turned
@@ -707,7 +709,7 @@
       <p><strong>Setup:</strong> Reset. Choose the speed 10×.</p>
       <ol>
         <li>Wait until 20 minutes have passed in the valley (two minutes), and press “Pause”.</li>
-        <li>Press “Show curves” and compare the curves with your own sketch.</li>
+        <li>Show the curves and compare them with your own sketch.</li>
         <li>
           Move the mouse over the curves or tap them. For every peak of the hares and of the lynxes,
           write down the time and the number of animals.
@@ -936,7 +938,7 @@
     <section class="experiment" id="experiment-3">
       <h4>Experiment 3: Round in circles</h4>
       <p>
-        <strong>Setup:</strong> Reset. Press “Show curves” and “Phase diagram” and choose the speed
+        <strong>Setup:</strong> Reset. Show the curves, press “Phase diagram” and choose the speed
         10×.
       </p>
       <ol>
@@ -1202,8 +1204,7 @@
     <section class="experiment" id="experiment-4">
       <h4>Experiment 4: Means</h4>
       <p>
-        <strong>Setup:</strong> Open a spreadsheet. Reset. Press “Show curves” and choose the speed
-        10×.
+        <strong>Setup:</strong> Open a spreadsheet. Reset. Show the curves and choose the speed 10×.
       </p>
       <ol>
         <li>Wait until 25 minutes have passed (two and a half minutes), and press “Pause”.</li>
@@ -1270,7 +1271,7 @@
 
     <section class="experiment" id="experiment-5">
       <h4>Experiment 5: Lightning</h4>
-      <p><strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 10×.</p>
+      <p><strong>Setup:</strong> Reset. Show the curves and choose the speed 10×.</p>
       <ol>
         <li>
           Press “Pause” shortly after minute 10. The hares are just increasing. Write down how many
@@ -1451,7 +1452,7 @@
 
     <section class="experiment" id="experiment-6">
       <h4>Experiment 6: Trapping</h4>
-      <p><strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 10×.</p>
+      <p><strong>Setup:</strong> Reset. Show the curves and choose the speed 10×.</p>
       <ol>
         <li>
           Set “Intervention: trapping” to 26%. The arrow keys are more precise. Press “Restart” and
@@ -1624,10 +1625,10 @@
 
     <p>
       Hunters only hit the species that is chosen. For this, the “Hunting mode” has to be switched
-      on in the settings. Then you shoot an animal by tapping it. With two sliders, hunters also
-      shoot as many hares or lynxes per minute on average as is set. Chance decides which animals
-      are hit. They do not find hares in bushes. Shot animals look like starved ones. So you can
-      investigate yourself what happens if only the predators or only the prey are hunted.
+      on under “Interventions”. Then you shoot an animal by tapping it. With two sliders, hunters
+      also shoot as many hares or lynxes per minute on average as is set. Chance decides which
+      animals are hit. They do not find hares in bushes. Shot animals look like starved ones. So you
+      can investigate yourself what happens if only the predators or only the prey are hunted.
     </p>
 
     <section class="task" id="task-5">
@@ -1672,7 +1673,7 @@
     <section class="experiment" id="experiment-7">
       <h4>Experiment 7: Bushes</h4>
       <p>
-        <strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 10×. Set “Immigrants
+        <strong>Setup:</strong> Reset. Show the curves and choose the speed 10×. Set “Immigrants
         over the pass” to 0, so that the valley is closed.
       </p>
       <ol>
@@ -1742,9 +1743,9 @@
     <section class="experiment" id="experiment-8">
       <h4>Experiment 8: Large and small litters</h4>
       <p>
-        <strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 10×. First make a
-        guess: what happens to both species if female hares have more young? And if female lynxes
-        have more?
+        <strong>Setup:</strong> Reset. Show the curves and choose the speed 10×. First make a guess:
+        what happens to both species if female hares have more young? And if female lynxes have
+        more?
       </p>
       <ol>
         <li>
@@ -1816,7 +1817,7 @@
 
     <section class="experiment" id="experiment-9">
       <h4>Experiment 9: 50 hares <span class="level">advanced level</span></h4>
-      <p><strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 5×.</p>
+      <p><strong>Setup:</strong> Reset. Show the curves and choose the speed 5×.</p>
       <ol>
         <li>
           Set “Hares at the start” to 50, “Lynxes at the start” to 0 and “Immigrants over the pass”
@@ -2016,7 +2017,7 @@
 
     <section class="experiment" id="experiment-10">
       <h4>Experiment 10: Same rules, different chance</h4>
-      <p><strong>Setup:</strong> Reset. Press “Show curves” and choose the speed 10×.</p>
+      <p><strong>Setup:</strong> Reset. Show the curves and choose the speed 10×.</p>
       <ol>
         <li>
           Let it run until minute 20. Find the highest peak of the hares between minute 14 and 19

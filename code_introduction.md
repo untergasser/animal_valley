@@ -24,7 +24,7 @@ In several files, all written in JavaScript. Open them in a text editor:
 | `animals.js` | the bodies of hare, lynx, their young and the skeleton, and how their parts move |
 | `faces.js` | faces and eyes, painted like a picture and projected onto the heads |
 | `movement.js` | turns the places of the model into hops and steps, draws all animals |
-| `storm.js` | the thunderstorm: darkness, rain and lightning |
+| `storm.js` | the thunderstorm: darkness, rain and lightning. Beams of light of the god mode |
 | `navigation.js` | the buttons and keys that move the view |
 | `hunting.js` | the hunting mode: which animal a tap hits |
 | `translations.js` | the texts in German, Spanish, French and Chinese |
@@ -299,10 +299,11 @@ With trapping, every animal gets into a trap in every step with the chance
 `trapping * STEP_TIME`. A tap in the hunting mode goes to `hunting.js`: `findTarget` looks for the
 animal that is nearest to the finger on the screen, and `model.shoot()` lets it die.
 
-The god mode at the bottom of the settings uses the same trick as the thunderstorm:
-`strikeAnimals` chooses exactly as many animals as the field says, and lightning strikes them
-without rain. `raiseAnimals` puts new animals anywhere on the meadow, as at the start, and they
-come out of the ground. Like the hunters, both only draw random numbers when somebody uses them.
+The god mode in the settings uses the same trick as the thunderstorm: `strikeAnimals` chooses
+exactly as many animals as the field says, and lightning strikes them without rain. `raiseAnimals`
+puts new animals anywhere on the meadow, as at the start, and they come out of the ground. Like the
+hunters, both only draw random numbers when somebody uses them. The beam of light that falls on each
+new animal is only a picture: `storm.js` draws it, and the model knows nothing about it.
 
 ## 7. From the model to the picture
 

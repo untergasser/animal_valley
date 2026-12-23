@@ -92,8 +92,8 @@ function paintSoftSpot() {
 }
 const softSpotPicture = paintSoftSpot();
 
-/** Copies of a soft spot that lie on the meadow and follow its hills. materialSettings: color and
-    so on for the material. */
+/** Copies of a soft spot that lie on the meadow and follow its hills. Their height counts from the
+    ground. materialSettings: color and so on for the material. */
 function addSpots(materialSettings, limit) {
   const material = new THREE.MeshBasicMaterial({
     map: softSpotPicture, transparent: true, depthWrite: false, ...materialSettings,
@@ -105,7 +105,7 @@ function addSpots(materialSettings, limit) {
       .replace('void main() {', MEADOW + 'void main() {')
       .replace('#include <project_vertex>', `
         vec4 onGround = instanceMatrix * vec4(transformed, 1.0);
-        onGround.y = floorHeight(onGround.xz) + 0.05;
+        onGround.y += floorHeight(onGround.xz) + 0.05;
         vec4 mvPosition = viewMatrix * onGround;
         gl_Position = projectionMatrix * mvPosition;`);
   };

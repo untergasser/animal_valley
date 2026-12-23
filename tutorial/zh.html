@@ -27,7 +27,7 @@
     <ul>
       <li>在单独的窗口中打开<a href="../index.html" target="_blank">模拟</a>，并把它放在教程旁边，或者在两个标签页之间切换。</li>
       <li>每个实验都从<strong>重置</strong>开始，即带圆形箭头的按钮。之后所有滑块都回到初始位置，模拟从头开始。</li>
-      <li>点“设置”按钮会出现滑块。先调好滑块，再按<strong>重新开始</strong>（在滑块下方）。这样设置从第一秒起就生效。</li>
+      <li>带曲线图标的按钮显示或隐藏曲线，带齿轮图标的按钮显示或隐藏<strong>设置</strong>。其中速度在“通用”里，滑块在“动物”、“山谷”和“干预”里。先调好滑块，再按<strong>重新开始</strong>（在滑块下方）。这样设置从第一秒起就生效。</li>
       <li>设置相同时，模拟每次的过程都一样。所以自己测得的数值与结果一致，只会有很小的读数差异。</li>
       <li>随机性的影响很大。因此在自己的运行结果旁边，常常还列出随机数各不相同的 20 次运行的平均值。</li>
       <li>标有<span class="level">提高水平</span>的部分只适用于提高课程，其他部分适用于基础课程和提高课程。</li>
@@ -293,7 +293,7 @@
     <h3 id="page">2 页面</h3>
     <figure>
       <svg viewBox="0 0 620 344" role="img" aria-label="
-        页面示意图。 背景是群山环绕的山谷。 左上角的方框显示动物数量， 下面的方框显示曲线， 右侧的方框是设置。 底部是一排按钮， 其右上方是六个视图按钮。 字母 A 到 H
+        页面示意图。 背景是群山环绕的山谷。 左上角的方框显示动物数量， 下面的方框显示曲线， 右侧的方框是带标签页的设置。 底部是一排按钮， 其右上方是六个视图按钮。 字母 A 到 F
         标出下表中的各个部分。">
         <rect x="10" y="8" width="600" height="328" fill="#b9d3dc" stroke="#3a4750" />
         <path fill="#8d8f92" d="
@@ -308,7 +308,7 @@
         <ellipse cx="376" cy="222" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="402" cy="214" rx="6" ry="4" fill="#cfa678" />
         <ellipse cx="300" cy="236" rx="6" ry="4" fill="#cfa678" />
-        <!-- Numbers, curves and settings -->
+        <!-- Numbers and curves -->
         <rect class="box" x="22" y="20" width="150" height="66" rx="6" />
         <path stroke="#16211c" stroke-width="7" d="M 34 36 H 124" />
         <circle cx="39" cy="56" r="4" fill="#257de0" />
@@ -319,22 +319,25 @@
           M 34 172 C 54 140, 74 146, 94 170 S 134 184, 154 152 S 200 150, 230 174" />
         <path class="curve lynxes" d="
           M 34 214 C 60 214, 74 186, 100 192 S 130 222, 160 214 S 196 186, 230 206" />
+        <!-- Settings: head, tabs, language, speed, explanation of the buttons -->
         <rect class="box" x="440" y="20" width="158" height="180" rx="6" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 52 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 52 H 506" />
-        <circle cx="506" cy="52" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 82 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 82 H 486" />
-        <circle cx="486" cy="82" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 112 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 112 H 540" />
-        <circle cx="540" cy="112" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 142 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 142 H 470" />
-        <circle cx="470" cy="142" r="6" fill="#53625a" />
-        <path stroke="#d5ddd8" stroke-width="4" d="M 452 172 H 586" />
-        <path stroke="#1f5a45" stroke-width="4" d="M 452 172 H 556" />
-        <circle cx="556" cy="172" r="6" fill="#53625a" />
+        <path stroke="#16211c" stroke-width="7" d="M 452 34 H 514" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 45 H 482" />
+        <path stroke="#1f5a45" stroke-width="2.5" d="M 576 31 L 587 42 M 587 31 L 576 42" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 484 59 H 502 M 512 59 H 524 M 534 59 H 560 M 570 59 H 586" />
+        <path stroke="#1f5a45" stroke-width="4" d="M 452 59 H 474 M 450 67 H 476" />
+        <path stroke="#d5ddd8" d="M 440 69 H 598" />
+        <path stroke="#53625a" stroke-width="4" d="M 452 84 H 480 M 452 103 H 476 M 548 84 H 572" />
+        <rect x="540" y="76" width="46" height="16" rx="3" fill="none" stroke="#a9b8b0" />
+        <path fill="none" stroke="#a9b8b0" d="
+          M 514 95 H 586 V 111 H 514 Z M 532 95 V 111 M 550 95 V 111 M 568 95 V 111" />
+        <rect x="514" y="95" width="18" height="16" fill="#1f5a45" />
+        <path fill="#1f5a45" d="
+          M 455 126 h 7 v 7 h -7 Z M 455 140 h 7 v 7 h -7 Z M 455 154 h 7 v 7 h -7 Z
+          M 455 168 h 7 v 7 h -7 Z M 455 182 h 7 v 7 h -7 Z" />
+        <path stroke="#a9b8b0" stroke-width="4" d="
+          M 474 130 H 546 M 474 144 H 560 M 474 158 H 536 M 474 172 H 568 M 474 186 H 552" />
         <!-- Buttons that move the view -->
         <g transform="translate(0 -6)">
           <rect class="box" x="520" y="212" width="24" height="22" rx="4" />
@@ -355,35 +358,31 @@
         <rect class="box" x="50" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="86" y="256" width="28" height="28" rx="4" />
         <rect class="box" x="124" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="152" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="180" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="208" y="256" width="34" height="28" rx="4" />
-        <rect class="box" x="252" y="256" width="28" height="28" rx="4" />
-        <rect class="box" x="290" y="256" width="96" height="28" rx="4" />
-        <rect class="box" x="396" y="256" width="66" height="28" rx="4" />
-        <rect class="box" x="472" y="256" width="78" height="28" rx="4" />
+        <rect class="box" x="162" y="256" width="28" height="28" rx="4" />
+        <rect class="box" x="200" y="256" width="28" height="28" rx="4" />
         <path fill="#1f5a45" d="
           M 31 263 V 277 L 42 270 Z M 59 263 H 62 V 277 H 59 Z M 66 263 H 69 V 277 H 66 Z
-          M 99 261 V 269 L 104 265 Z M 267 260 L 260 271 H 265 L 264 280 L 272 268 H 267 Z" />
+          M 99 261 V 269 L 104 265 Z M 139 260 L 132 271 H 137 L 136 280 L 144 268 H 139 Z" />
         <path fill="none" stroke="#1f5a45" stroke-width="2" d="
-          M 106 271 A 6 6 0 1 1 100 265" />
-        <text x="138" y="275" text-anchor="middle" style="font-size: 12px">1×</text>
-        <text x="166" y="275" text-anchor="middle" style="font-size: 12px">2×</text>
-        <text x="194" y="275" text-anchor="middle" style="font-size: 12px">5×</text>
-        <text x="225" y="275" text-anchor="middle" style="font-size: 12px">10×</text>
+          M 106 271 A 6 6 0 1 1 100 265 M 168 262 V 278 H 184 M 172 273 C 173 263, 175 263, 177 269
+          S 180 273, 182 264" />
+        <path fill="#1f5a45" fill-rule="evenodd" transform="translate(204 260) scale(0.83)" d="
+          M 10.1 4.3 L 10.3 1.5 L 13.7 1.5 L 13.9 4.3 L 16.1 5.2 L 18.2 3.4 L 20.6 5.8 L 18.8 7.9 L
+          19.7 10.1 L 22.5 10.3 L 22.5 13.7 L 19.7 13.9 L 18.8 16.1 L 20.6 18.2 L 18.2 20.6 L 16.1
+          18.8 L 13.9 19.7 L 13.7 22.5 L 10.3 22.5 L 10.1 19.7 L 7.9 18.8 L 5.8 20.6 L 3.4 18.2 L
+          5.2 16.1 L 4.3 13.9 L 1.5 13.7 L 1.5 10.3 L 4.3 10.1 L 5.2 7.9 L 3.4 5.8 L 5.8 3.4 L 7.9
+          5.2 Z M 8.5 12 A 3.5 3.5 0 1 0 15.5 12 A 3.5 3.5 0 1 0 8.5 12 Z" />
         <rect x="11" y="306" width="598" height="29" fill="#ffffff" />
         <path stroke="#a9b8b0" stroke-width="5" d="
           M 190 321 H 262 M 276 321 H 330 M 344 321 H 430" />
         <text x="184" y="58" class="letter" text-anchor="middle">A</text>
         <text x="68" y="249" class="letter" text-anchor="middle">B</text>
-        <text x="183" y="249" class="letter" text-anchor="middle">C</text>
-        <text x="266" y="249" class="letter" text-anchor="middle">D</text>
-        <text x="338" y="249" class="letter" text-anchor="middle">E</text>
-        <text x="254" y="148" class="letter" text-anchor="middle">E</text>
-        <text x="429" y="249" class="letter" text-anchor="middle">F</text>
-        <text x="428" y="38" class="letter" text-anchor="middle">F</text>
-        <text x="490" y="249" class="letter" text-anchor="middle">G</text>
-        <text x="508" y="233" class="letter" text-anchor="middle">H</text>
+        <text x="138" y="249" class="letter" text-anchor="middle">C</text>
+        <text x="176" y="249" class="letter" text-anchor="middle">D</text>
+        <text x="254" y="148" class="letter" text-anchor="middle">D</text>
+        <text x="214" y="249" class="letter" text-anchor="middle">E</text>
+        <text x="428" y="38" class="letter" text-anchor="middle">E</text>
+        <text x="508" y="233" class="letter" text-anchor="middle">F</text>
       </svg>
       <figcaption>图 3：显示曲线和设置时的页面。</figcaption>
     </figure>
@@ -394,15 +393,13 @@
       <tbody>
         <tr><td>A：数量</td><td>显示山谷中的时间和现有的动物数量，包括幼崽和怀孕的雌性</td></tr>
         <tr><td>B：开始、暂停、重置</td><td>让时间运行、停下来，或在询问之后完全从头开始</td></tr>
-        <tr><td>C：速度</td><td>1、2、5 或 10 倍速</td></tr>
-        <tr><td>D：雷暴</td><td>闪电杀死一半雪兔和一半猞猁</td></tr>
-        <tr><td>E：曲线</td><td>显示最近 20 分钟内有多少动物；起初是隐藏的</td></tr>
-        <tr><td>F：设置</td><td>改变动物和山谷的特性，可开启狩猎模式，并包含上帝模式；起初是隐藏的</td></tr>
-        <tr><td>G：语言</td><td>改变页面的语言</td></tr>
-        <tr><td>H：视图按钮</td><td>按住按钮时，视图前进、后退、转动、放大或缩小</td></tr>
+        <tr><td>C：雷暴</td><td>闪电杀死一半雪兔和一半猞猁</td></tr>
+        <tr><td>D：曲线</td><td>显示最近 20 分钟内有多少动物；起初是隐藏的</td></tr>
+        <tr><td>E：设置</td><td>有五个标签页：“通用”里有语言、速度（1、2、5 或 10 倍速）以及所有按钮和按键的说明，“动物”和“山谷”里有滑块，“干预”里有陷阱捕猎、狩猎和上帝模式，“测试”里有设备测试；起初是隐藏的</td></tr>
+        <tr><td>F：视图按钮</td><td>按住按钮时，视图前进、后退、转动、放大或缩小</td></tr>
       </tbody>
     </table>
-    <p>滑块被改动后，它的默认值会显示在后面的括号里。滑块下方是<strong>上帝模式</strong>，雪兔和猞猁各有一个输入框。减号：闪电在 2 秒内击中这么多只动物，没有黑暗也不下雨，击中哪些由随机性决定。加号：这么多只动物在 1.5 秒内从随机位置的地下钻出来。和开始时的动物一样，它们的年龄不超过 60 秒，饱食度为 80%，之后和其他动物一样生活。</p>
+    <p>滑块被改动后，它的默认值会显示在后面的括号里。在手机上，设置会遮住其他所有内容；点右上角的 X 即可关闭设置。“干预”里有<strong>上帝模式</strong>，雪兔和猞猁各有一个输入框。减号：闪电在 2 秒内击中这么多只动物，没有黑暗也不下雨，击中哪些由随机性决定。加号：这么多只动物在 1.5 秒内从随机位置的地下钻出来，每只都有一束光照在身上。和开始时的动物一样，它们的年龄不超过 60 秒，饱食度为 80%，之后和其他动物一样生活。</p>
     <p>方向键以及 + 键和 − 键的作用与这些按钮相同。此外，视图还可以旋转（用鼠标或一根手指拖动）、放大（用鼠标滚轮或两根手指）和移动（用鼠标右键或两根手指拖动）。按键盘上的 B 键会隐藏所有窗口和按钮，只留下山谷；再按一次，它们又会出现。</p>
 
     <section class="experiment" id="experiment-1">
@@ -485,7 +482,7 @@
       <p><strong>准备：</strong>重置。选择速度 10×。</p>
       <ol>
         <li>等到山谷中过去 20 分钟（实际两分钟），按“暂停”。</li>
-        <li>按“显示曲线”，把曲线与自己的草图比较。</li>
+        <li>显示曲线，并与自己的草图比较。</li>
         <li>把鼠标移到曲线上，或点按曲线。记下雪兔和猞猁每个高峰的时间和动物数量。</li>
       </ol>
       <ol class="questions">
@@ -676,7 +673,7 @@
 
     <section class="experiment" id="experiment-3">
       <h4>实验 3：绕着圈走</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”和“相图”，选择速度 10×。</p>
+      <p><strong>准备：</strong>重置。显示曲线，按“相图”，选择速度 10×。</p>
       <ol>
         <li>观察圆点怎样移动，直到大约第 20 分钟。</li>
         <li>把线描下来，并用箭头标出圆点移动的方向。</li>
@@ -882,7 +879,7 @@
 
     <section class="experiment" id="experiment-4">
       <h4>实验 4：平均值</h4>
-      <p><strong>准备：</strong>打开一个电子表格。重置。按“显示曲线”，选择速度 10×。</p>
+      <p><strong>准备：</strong>打开一个电子表格。重置。显示曲线，选择速度 10×。</p>
       <ol>
         <li>等到过去 25 分钟（实际两分半钟），按“暂停”。</li>
         <li>按“复制测量值”，粘贴到表格中。共有三列：时间（秒）、雪兔、猞猁。如果所有内容都在一列里，可以用“分列”功能，分隔符选逗号。</li>
@@ -923,7 +920,7 @@
 
     <section class="experiment" id="experiment-5">
       <h4>实验 5：闪电</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 10×。</p>
       <ol>
         <li>在第 10 分钟过后不久按“暂停”。这时雪兔正在增多。记下有多少雪兔和猞猁。</li>
         <li>选择速度 1×，引发雷暴。时间随即继续运行。五秒后再数一次。</li>
@@ -1065,7 +1062,7 @@
 
     <section class="experiment" id="experiment-6">
       <h4>实验 6：陷阱捕猎</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 10×。</p>
       <ol>
         <li>把“人为干预：陷阱捕猎”设为 26%。用方向键可以调得更准。按“重新开始”，运行到第 25 分钟。</li>
         <li>像实验 4 那样计算第 5 到 25 分钟的平均值。</li>
@@ -1222,7 +1219,7 @@
     </section>
 
     <p>
-      猎人只猎杀选定的物种。为此必须先在设置中开启“狩猎模式”。这时点按一只动物就会把它猎杀。此外，用两个滑块可以让猎人平均每分钟猎杀设定数量的雪兔或猞猁。哪些动物被击中由随机性决定。他们找不到灌木里的雪兔。被猎杀的动物看起来和饿死的一样。这样就可以自己研究，只猎杀捕食者或只猎杀猎物时会发生什么。
+      猎人只猎杀选定的物种。为此必须先在“干预”里开启“狩猎模式”。这时点按一只动物就会把它猎杀。此外，用两个滑块可以让猎人平均每分钟猎杀设定数量的雪兔或猞猁。哪些动物被击中由随机性决定。他们找不到灌木里的雪兔。被猎杀的动物看起来和饿死的一样。这样就可以自己研究，只猎杀捕食者或只猎杀猎物时会发生什么。
     </p>
 
     <section class="task" id="task-5">
@@ -1253,7 +1250,7 @@
 
     <section class="experiment" id="experiment-7">
       <h4>实验 7：灌木</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。把“经山口迁入的动物”设为 0，使山谷封闭。</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 10×。把“经山口迁入的动物”设为 0，使山谷封闭。</p>
       <ol>
         <li>把“可藏身的灌木”设为 0，按“重新开始”。运行到两个物种都消失为止。记下发生的时间。</li>
         <li>用 108、234 和 540 丛灌木重复一遍，但每次运行到第 25 分钟。记下从第 5 分钟起数量在哪些数值之间波动。</li>
@@ -1292,7 +1289,7 @@
 
     <section class="experiment" id="experiment-8">
       <h4>实验 8：幼崽多与幼崽少</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。先猜一猜：如果雌兔生下更多幼崽，两个物种会怎样？如果母猞猁生下更多呢？</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 10×。先猜一猜：如果雌兔生下更多幼崽，两个物种会怎样？如果母猞猁生下更多呢？</p>
       <ol>
         <li>把雪兔的“每胎幼崽数上限”设为 4，按“重新开始”。像实验 4 那样求出第 5 到 25 分钟的平均值。</li>
         <li>用 12 重复一遍。</li>
@@ -1340,7 +1337,7 @@
 
     <section class="experiment" id="experiment-9">
       <h4>实验 9：50 只雪兔 <span class="level">提高水平</span></h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 5×。</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 5×。</p>
       <ol>
         <li>把“开始时的雪兔”设为 50，“开始时的猞猁”设为 0，“经山口迁入的动物”设为 0。按“重新开始”，运行到第 10 分钟。</li>
         <li>从曲线上读出 20、40、60 直到 180 秒后的雪兔数量。</li>
@@ -1496,7 +1493,7 @@
 
     <section class="experiment" id="experiment-10">
       <h4>实验 10：规则相同，随机数不同</h4>
-      <p><strong>准备：</strong>重置。按“显示曲线”，选择速度 10×。</p>
+      <p><strong>准备：</strong>重置。显示曲线，选择速度 10×。</p>
       <ol>
         <li>运行到第 20 分钟。找出第 14 到 19 分钟之间雪兔的最高峰，记下时间，再记下第 20 分钟雪兔和猞猁的数量。</li>
         <li>按“换一组随机数”（在滑块下方），再重复三次。全班可以分工：按五次按钮的人看到的是第 6 次运行。</li>
